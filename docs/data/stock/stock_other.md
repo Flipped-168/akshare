@@ -247,7 +247,7 @@ print(stock_rank_lxsz_ths_df)
 | 收盘价   | float64 | 注意单位：元 |
 | 最高价   | float64 | 注意单位：元 |
 | 最低价   | float64 | 注意单位：元 |
-| 连涨天数  | int64   | -       |
+| 连跌天数  | int64   | -       |
 | 连续涨跌幅 | float64 | 注意单位：% |
 | 累计换手率 | float64 | 注意单位：% |
 | 所属行业  | str     | -       |
@@ -264,7 +264,7 @@ print(stock_rank_lxxd_ths_df)
 数据示例
 
 ```
-     序号   股票代码  股票简称  收盘价 最高价  最低价  连涨天数 连续涨跌幅 累计换手率 所属行业
+     序号   股票代码  股票简称  收盘价 最高价  最低价  连跌天数 连续涨跌幅 累计换手率 所属行业
 0        1  603038  华立股份   8.02  19.60   7.75    14 -55.30  178.79    建筑材料
 1        2  605180  华生科技   7.38  16.87   7.38    14 -56.64  265.53    纺织制造
 2        3  605255  天普股份   9.82  22.00   9.82    12 -52.24   73.00   汽车零部件
@@ -722,61 +722,6 @@ print(stock_rank_xzjp_ths_df)
 
 ## ESG 评级
 
-(stock_esg_rate_sina)=
-### ESG 评级数据
-
-接口：stock_esg_rate_sina
-
-目标地址：https://finance.sina.com.cn/esg/grade.shtml
-
-描述：新浪财经-ESG评级中心-ESG评级-ESG评级数据
-
-限量：单次返回所有数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称    | 类型     | 描述 |
-|-------|--------|----|
-| 成分股代码 | str    | -  |
-| 评级机构  | str    | -  |
-| 评级    | str    | -  |
-| 评级季度  | str    | -  |
-| 标识    | str    | -  |
-| 交易市场  | str    | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-stock_esg_rate_sina_df = ak.stock_esg_rate_sina()
-print(stock_esg_rate_sina_df)
-```
-
-数据示例
-
-```
-    成分股代码              评级机构     评级    评级季度             标识 交易市场
-0      SZ000001             中财绿金院     A-  2022Q4            NaN   cn
-1      SZ000001              商道融绿     B+  2022Q4            NaN   cn
-2      SZ000001                盟浪      A  2022Q2            NaN   cn
-3      SZ000001               中诚信    AA-  2023Q3            NaN   cn
-4      SZ000001  晨星Sustainalytics  24.96  2022Q4  Comprehensive   cn
-         ...               ...    ...     ...            ...  ...
-46888   HK02361                盟浪      -  2022Q2            NaN   hk
-46889   HK02361               中诚信     BB  2023Q3            NaN   hk
-46890   HK02361  晨星Sustainalytics      -  2022Q4                  hk
-46891   HK02361                妙盈      -  2022Q2            NaN   hk
-46892   HK02361             华测CTI      -  2022Q1            NaN   hk
-[46893 rows x 6 columns]
-```
-
 (stock_esg_msci_sina)=
 ### MSCI
 
@@ -923,7 +868,6 @@ print(stock_esg_rft_sina_df)
 | 治理总评   | str    | -  |
 | 评分日期   | object | -  |
 
-
 接口示例
 
 ```python
@@ -1010,4 +954,42 @@ print(stock_esg_hz_sina_df)
 5162  2023-04-30  688086.SH   cn  *ST紫晶  57.11  ...   CC  63.37   CC  47.49      C
 5163  2023-04-30  000038.SZ   cn  *ST大通  56.95  ...   CC  65.05  CCC  49.79      C
 [5164 rows x 12 columns]
+```
+
+(stock_a_code_to_symbol)=
+### 股票代码加市场前缀
+
+函数：stock_a_code_to_symbol
+
+目标地址：https://akshare.akfamily.xyz
+
+描述：为沪深京股票代码加上市场前缀：以 6 或 900 开头的返回 sh 前缀，以 4、8、92 开头的返回 bj 前缀，其余返回 sz 前缀；本函数不联网，是配合新浪、腾讯接口使用的工具函数，返回字符串，不属于数据接口
+
+限量：单次返回一个带前缀的代码
+
+输入参数
+
+| 名称     | 类型  | 描述                   |
+|--------|-----|----------------------|
+| symbol | str | symbol="600000"；股票代码 |
+
+输出参数
+
+| 名称 | 类型  | 描述    |
+|----|-----|-------|
+| -  | str | 见数据示例 |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_a_code_to_symbol_str = ak.stock_a_code_to_symbol(symbol="600000")
+print(stock_a_code_to_symbol_str)
+```
+
+数据示例
+
+```
+sh600000
 ```

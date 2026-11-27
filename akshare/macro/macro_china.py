@@ -5,22 +5,15 @@ Date: 2025/11/12 15:20
 Desc: 宏观数据-中国
 """
 
-import datetime
-import json
 import math
 import ssl
-import time
 
 import pandas as pd
-import requests
-from curl_cffi import requests as curl_requests
 from requests.adapters import HTTPAdapter
 from urllib3.poolmanager import PoolManager
 
-from akshare.macro.cons import (
-    JS_CHINA_ENERGY_DAILY_URL,
-)
-from akshare.utils import demjson
+from akshare.utils import jsonish
+from akshare.utils import http
 from akshare.utils.tqdm import get_tqdm
 
 
@@ -42,70 +35,8 @@ class TLSAdapter(HTTPAdapter):
         )
 
 
-def __macro_china_base_func(symbol: str, params: dict) -> pd.DataFrame:
-    """
-    金十数据中心-经济指标-美国-基础函数
-    https://datacenter.jin10.com/economic
-    :return: 美国经济指标数据
-    :rtype: pandas.DataFrame
-    """
-    import warnings
-
-    warnings.filterwarnings(action="ignore", category=FutureWarning)
-    headers = {
-        "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/107.0.0.0 Safari/537.36",
-        "x-app-id": "rU6QIu7JHe2gOUeR",
-        "x-csrf-token": "x-csrf-token",
-        "x-version": "1.0.0",
-    }
-    url = "https://datacenter-api.jin10.com/reports/list_v2"
-    params = params
-    big_df = pd.DataFrame()
-    while True:
-        r = requests.get(url, params=params, headers=headers)
-        data_json = r.json()
-        if not data_json["data"]["values"]:
-            break
-        temp_df = pd.DataFrame(data_json["data"]["values"])
-        big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-        last_date_str = temp_df.iat[-1, 0]
-        last_date_str = (
-            (
-                datetime.datetime.strptime(last_date_str, "%Y-%m-%d")
-                - datetime.timedelta(days=1)
-            )
-            .date()
-            .isoformat()
-        )
-        params.update({"max_date": f"{last_date_str}"})
-    big_df.columns = [
-        "日期",
-        "今值",
-        "预测值",
-        "前值",
-    ]
-    big_df["商品"] = symbol
-    big_df = big_df[
-        [
-            "商品",
-            "日期",
-            "今值",
-            "预测值",
-            "前值",
-        ]
-    ]
-    big_df["日期"] = pd.to_datetime(big_df["日期"], errors="coerce").dt.date
-    big_df["今值"] = pd.to_numeric(big_df["今值"], errors="coerce")
-    big_df["预测值"] = pd.to_numeric(big_df["预测值"], errors="coerce")
-    big_df["前值"] = pd.to_numeric(big_df["前值"], errors="coerce")
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
-    return big_df
-
-
 # 企业商品价格指数
-def macro_china_qyspjg() -> pd.DataFrame:
+def macro_china_cgpi() -> pd.DataFrame:
     """
     东方财富-经济数据一览-中国-企业商品价格指数
     https://data.eastmoney.com/cjsj/qyspjg.html
@@ -128,10 +59,10 @@ def macro_china_qyspjg() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "REPORT_DATE": "-",
             "TIME": "月份",
@@ -148,7 +79,6 @@ def macro_china_qyspjg() -> pd.DataFrame:
             "ENERGY_BASE_SAME": "煤油电-同比增长",
             "ENERGY_BASE_SEQUENTIAL": "煤油电-环比增长",
         },
-        inplace=True,
     )
 
     temp_df = temp_df[
@@ -222,19 +152,20 @@ def macro_china_fdi() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "当月-同比增长",
-        "当月-环比增长",
-        "累计",
-        "累计-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "ACTUAL_FOREIGN": "当月",
+            "ACTUAL_FOREIGN_SAME": "当月-同比增长",
+            "ACTUAL_FOREIGN_SEQUENTIAL": "当月-环比增长",
+            "ACTUAL_FOREIGN_ACCUMULATE": "累计",
+            "FOREIGN_ACCUMULATE_SAME": "累计-同比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -250,35 +181,37 @@ def macro_china_fdi() -> pd.DataFrame:
     temp_df["当月-环比增长"] = pd.to_numeric(temp_df["当月-环比增长"], errors="coerce")
     temp_df["累计"] = pd.to_numeric(temp_df["累计"], errors="coerce")
     temp_df["累计-同比增长"] = pd.to_numeric(temp_df["累计-同比增长"], errors="coerce")
-    temp_df.sort_values(["月份"], ignore_index=True, inplace=True)
+    temp_df = temp_df.sort_values(["月份"], ignore_index=True)
     return temp_df
 
 
 # 中国社会融资规模数据
-def macro_china_shrzgm() -> pd.DataFrame:
+def macro_china_social_financing() -> pd.DataFrame:
     """
     商务数据中心-国内贸易-社会融资规模增量统计
     https://data.mofcom.gov.cn/gnmy/shrzgm.shtml
     :return: 社会融资规模增量统计
     :rtype: pandas.DataFrame
     """
-    session = requests.Session()
+    session = http.Session()
     session.mount(prefix="https://", adapter=TLSAdapter())
     url = "https://data.mofcom.gov.cn/datamofcom/front/gnmy/shrzgmQuery"
     r = session.post(url)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json)
-    temp_df.columns = [
-        "月份",
-        "其中-未贴现银行承兑汇票",
-        "其中-委托贷款",
-        "其中-委托贷款外币贷款",
-        "其中-人民币贷款",
-        "其中-企业债券",
-        "社会融资规模增量",
-        "其中-非金融企业境内股票融资",
-        "其中-信托贷款",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "date": "月份",
+            "ndbab": "其中-未贴现银行承兑汇票",
+            "entrustloan": "其中-委托贷款",
+            "forcloan": "其中-委托贷款外币贷款",
+            "rmblaon": "其中-人民币贷款",
+            "bibae": "其中-企业债券",
+            "tiosfs": "社会融资规模增量",
+            "sfinfe": "其中-非金融企业境内股票融资",
+            "trustloan": "其中-信托贷款",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -310,8 +243,8 @@ def macro_china_shrzgm() -> pd.DataFrame:
     temp_df["其中-非金融企业境内股票融资"] = pd.to_numeric(
         temp_df["其中-非金融企业境内股票融资"], errors="coerce"
     )
-    temp_df.sort_values(["月份"], inplace=True)
-    temp_df.reset_index(drop=True, inplace=True)
+    temp_df = temp_df.sort_values(["月份"])
+    temp_df = temp_df.reset_index(drop=True)
     return temp_df
 
 
@@ -355,9 +288,7 @@ def macro_china_urban_unemployment() -> pd.DataFrame:
         "showType": "1",
         "rootId": "fc982599aa684be7969d7b90b1bd0e84",
     }
-    r = curl_requests.post(
-        url, json=payload, headers=headers, impersonate="chrome", timeout=30
-    )
+    r = http.curl_post(url, json=payload, headers=headers, impersonate="chrome")
     data_json = r.json()
     if not data_json.get("success") or "data" not in data_json:
         return pd.DataFrame(columns=["date", "item", "value"])
@@ -374,685 +305,9 @@ def macro_china_urban_unemployment() -> pd.DataFrame:
                     indicator_clean = value_item["i_showname"].replace(" (%)", "")
                     data_list.append([month_clean, indicator_clean, rate])
     temp_df = pd.DataFrame(data_list, columns=["date", "item", "value"])
-    temp_df.sort_values(by=["date"], ascending=True, inplace=True)
-    temp_df.reset_index(drop=True, inplace=True)
+    temp_df = temp_df.sort_values(by=["date"], ascending=True)
+    temp_df = temp_df.reset_index(drop=True)
     return temp_df
-
-
-# 金十数据中心-经济指标-中国-国民经济运行状况-经济状况-中国GDP年率报告
-def macro_china_gdp_yearly() -> pd.DataFrame:
-    """
-    金十数据中心-中国 GDP 年率报告，数据区间从 20110120-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_gdp_yoy
-    :return: 中国 GDP 年率报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "57",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国GDP年率报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国CPI年率报告
-def macro_china_cpi_yearly() -> pd.DataFrame:
-    """
-    中国年度 CPI 数据，数据区间从 19860201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_cpi_yoy
-    :return: 中国年度 CPI 数据
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "56",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国CPI年率报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国CPI月率报告
-def macro_china_cpi_monthly() -> pd.DataFrame:
-    """
-    中国月度 CPI 数据，数据区间从 19960201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_cpi_mom
-    :return: 中国月度 CPI 数据
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "72",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国CPI月率报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国PPI年率报告
-def macro_china_ppi_yearly() -> pd.DataFrame:
-    """
-    中国年度 PPI 数据，数据区间从 19950801-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_ppi_yoy
-    :return: 中国年度 PPI 数据
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "60",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国PPI年率报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-贸易状况-以美元计算出口年率报告
-def macro_china_exports_yoy() -> pd.DataFrame:
-    """
-    中国以美元计算出口年率报告，数据区间从 19820201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_exports_yoy
-    :return: 中国以美元计算出口年率报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "66",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(
-        symbol="中国以美元计算出口年率报告", params=params
-    )
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-贸易状况-以美元计算进口年率
-def macro_china_imports_yoy() -> pd.DataFrame:
-    """
-    中国以美元计算进口年率报告，数据区间从 19960201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_imports_yoy
-    https://cdn.jin10.com/dc/reports/dc_chinese_imports_yoy_all.js?v=1578754588
-    :return: 中国以美元计算进口年率报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "77",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(
-        symbol="中国以美元计算进口年率报告", params=params
-    )
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-贸易状况-以美元计算贸易帐（亿美元）
-def macro_china_trade_balance() -> pd.DataFrame:
-    """
-    中国以美元计算贸易帐报告，数据区间从 19810201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_trade_balance
-    https://cdn.jin10.com/dc/reports/dc_chinese_trade_balance_all.js?v=1578754677
-    :return: 中国以美元计算贸易帐报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "61",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国以美元计算贸易帐报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-产业指标-规模以上工业增加值年率
-def macro_china_industrial_production_yoy() -> pd.DataFrame:
-    """
-    中国规模以上工业增加值年率报告，数据区间从19900301-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_industrial_production_yoy
-    https://cdn.jin10.com/dc/reports/dc_chinese_industrial_production_yoy_all.js?v=1578754779
-    :return: 中国规模以上工业增加值年率报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "58",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(
-        symbol="中国规模以上工业增加值年率报告", params=params
-    )
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-产业指标-官方制造业PMI
-def macro_china_pmi_yearly() -> pd.DataFrame:
-    """
-    中国年度 PMI 数据，数据区间从 20050201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_manufacturing_pmi
-    :return: 中国年度 PMI 数据
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "category": "ec",
-        "attr_id": "65",
-        "max_date": "",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国官方制造业PMI", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-产业指标-财新制造业PMI终值
-def macro_china_cx_pmi_yearly() -> pd.DataFrame:
-    """
-    中国年度财新 PMI 数据，数据区间从 20120120-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_caixin_manufacturing_pmi
-    :return: 中国年度财新 PMI 数据
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "73",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国财新制造业PMI终值报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-产业指标-财新服务业PMI
-def macro_china_cx_services_pmi_yearly() -> pd.DataFrame:
-    """
-    中国财新服务业PMI报告，数据区间从 20120405-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_caixin_services_pmi
-    https://cdn.jin10.com/dc/reports/dc_chinese_caixin_services_pmi_all.js?v=1578818109
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "67",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国财新服务业PMI报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-产业指标-中国官方非制造业PMI
-def macro_china_non_man_pmi() -> pd.DataFrame:
-    """
-    中国官方非制造业 PMI，数据区间从 20160101-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_non_manufacturing_pmi
-    :return: 中国官方非制造业 PMI
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "75",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国官方非制造业PMI报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-金融指标-外汇储备（亿美元）
-def macro_china_fx_reserves_yearly() -> pd.DataFrame:
-    """
-    中国年度外汇储备数据，数据区间从 20140115-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_fx_reserves
-    :return: 中国年度外汇储备数据
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "76",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国外汇储备报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-金融指标-M2货币供应年率
-def macro_china_m2_yearly() -> pd.DataFrame:
-    """
-    中国年度 M2 数据，数据区间从 19980201-至今
-    https://datacenter.jin10.com/reportType/dc_chinese_m2_money_supply_yoy
-    :return: 中国年度 M2 数据
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {
-        "max_date": "",
-        "category": "ec",
-        "attr_id": "59",
-        "_": str(int(round(t * 1000))),
-    }
-    temp_df = __macro_china_base_func(symbol="中国M2货币供应年率报告", params=params)
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-金融指标-上海银行业同业拆借报告
-def macro_china_shibor_all() -> pd.DataFrame:
-    """
-    上海银行业同业拆借报告，数据区间从20170317-至今
-    https://datacenter.jin10.com/reportType/dc_shibor
-    https://cdn.jin10.com/dc/reports/dc_shibor_all.js?v=1578755058
-    :return: 上海银行业同业拆借报告-今值(%)
-    :rtype: pandas.DataFrame
-    """
-    import numpy as np
-
-    t = time.time()
-    params = {"_": t}
-    res = requests.get(
-        url="https://cdn.jin10.com/data_center/reports/il_1.json", params=params
-    )
-    json_data = res.json()
-    temp_df = pd.DataFrame(json_data["values"]).T
-    big_df = pd.DataFrame()
-    temp_df.fillna(value="--", inplace=True)
-    big_df["O/N-定价"] = temp_df["O/N"].apply(lambda x: x[0])
-    big_df["O/N-涨跌幅"] = temp_df["O/N"].apply(lambda x: x[1])
-    big_df["1W-定价"] = temp_df["1W"].apply(lambda x: x[0])
-    big_df["1W-涨跌幅"] = temp_df["1W"].apply(lambda x: x[1])
-    big_df["2W-定价"] = temp_df["2W"].apply(lambda x: x[0])
-    big_df["2W-涨跌幅"] = temp_df["2W"].apply(lambda x: x[1])
-    big_df["1M-定价"] = temp_df["1M"].apply(lambda x: x[0])
-    big_df["1M-涨跌幅"] = temp_df["1M"].apply(lambda x: x[1])
-    big_df["3M-定价"] = temp_df["3M"].apply(lambda x: x[0])
-    big_df["3M-涨跌幅"] = temp_df["3M"].apply(lambda x: x[1])
-    big_df["6M-定价"] = temp_df["6M"].apply(lambda x: x[0])
-    big_df["6M-涨跌幅"] = temp_df["6M"].apply(lambda x: x[1])
-    big_df["9M-定价"] = temp_df["9M"].apply(lambda x: x[0])
-    big_df["9M-涨跌幅"] = temp_df["9M"].apply(lambda x: x[1])
-    big_df["1Y-定价"] = temp_df["1Y"].apply(lambda x: x[0])
-    big_df["1Y-涨跌幅"] = temp_df["1Y"].apply(lambda x: x[1])
-    big_df = big_df.apply(lambda x: x.replace("-", np.nan))
-    big_df = big_df.apply(lambda x: x.replace([None], np.nan))
-    for item in big_df.columns:
-        big_df[item] = pd.to_numeric(big_df[item], errors="coerce")
-    big_df.sort_index(inplace=True)
-    big_df.reset_index(inplace=True)
-    big_df.rename(columns={"index": "日期"}, inplace=True)
-    return big_df
-
-
-# 金十数据中心-经济指标-中国-金融指标-人民币香港银行同业拆息
-def macro_china_hk_market_info() -> pd.DataFrame:
-    """
-    香港同业拆借报告，数据区间从 20170320-至今
-    https://datacenter.jin10.com/reportType/dc_hk_market_info
-    https://cdn.jin10.com/dc/reports/dc_hk_market_info_all.js?v=1578755471
-    :return: 香港同业拆借报告-今值(%)
-    :rtype: pandas.DataFrame
-    """
-    import numpy as np
-
-    t = time.time()
-    params = {"_": t}
-    res = requests.get(
-        url="https://cdn.jin10.com/data_center/reports/il_2.json", params=params
-    )
-    json_data = res.json()
-    temp_df = pd.DataFrame(json_data["values"]).T
-    big_df = pd.DataFrame()
-    temp_df.fillna(value="--", inplace=True)
-    big_df["1W-定价"] = temp_df["1W"].apply(lambda x: x[0])
-    big_df["1W-涨跌幅"] = temp_df["1W"].apply(lambda x: x[1])
-    big_df["2W-定价"] = temp_df["2W"].apply(lambda x: x[0])
-    big_df["2W-涨跌幅"] = temp_df["2W"].apply(lambda x: x[1])
-    big_df["1M-定价"] = temp_df["1M"].apply(lambda x: x[0])
-    big_df["1M-涨跌幅"] = temp_df["1M"].apply(lambda x: x[1])
-    big_df["3M-定价"] = temp_df["3M"].apply(lambda x: x[0])
-    big_df["3M-涨跌幅"] = temp_df["3M"].apply(lambda x: x[1])
-    big_df["6M-定价"] = temp_df["6M"].apply(lambda x: x[0])
-    big_df["6M-涨跌幅"] = temp_df["6M"].apply(lambda x: x[1])
-    big_df["1Y-定价"] = temp_df["1Y"].apply(lambda x: x[0])
-    big_df["1Y-涨跌幅"] = temp_df["1Y"].apply(lambda x: x[1])
-    big_df["ON-定价"] = temp_df["ON"].apply(lambda x: x[0])
-    big_df["ON-涨跌幅"] = temp_df["ON"].apply(lambda x: x[1])
-    big_df["2M-定价"] = temp_df["2M"].apply(lambda x: x[0])
-    big_df["2M-涨跌幅"] = temp_df["2M"].apply(lambda x: x[1])
-    big_df = big_df.apply(lambda x: x.replace("-", np.nan))
-    big_df = big_df.apply(lambda x: x.replace([None], np.nan))
-    for item in big_df.columns:
-        big_df[item] = pd.to_numeric(big_df[item], errors="coerce")
-    big_df.sort_index(inplace=True)
-    big_df.reset_index(inplace=True)
-    big_df.rename(columns={"index": "日期"}, inplace=True)
-    return big_df
-
-
-# 金十数据中心-经济指标-中国-其他-中国日度沿海六大电库存数据
-def macro_china_daily_energy() -> pd.DataFrame:
-    """
-    中国日度沿海六大电库存数据，数据区间从20160101-至今
-    https://datacenter.jin10.com/reportType/dc_qihuo_energy_report
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    res = requests.get(
-        JS_CHINA_ENERGY_DAILY_URL.format(
-            str(int(round(t * 1000))), str(int(round(t * 1000)) + 90)
-        )
-    )
-    json_data = json.loads(res.text[res.text.find("{") : res.text.rfind("}") + 1])
-    date_list = [item["date"] for item in json_data["list"]]
-    value_list = [
-        item["datas"]["沿海六大电厂库存动态报告"] for item in json_data["list"]
-    ]
-    value_df = pd.DataFrame(value_list)
-    value_df.columns = json_data["kinds"]
-    value_df.index = pd.to_datetime(date_list)
-    temp_df = value_df[["沿海六大电库存", "日耗", "存煤可用天数"]]
-    temp_df.name = "energy"
-    temp_df = temp_df.astype(float)
-    temp_df.reset_index(inplace=True)
-    temp_df.rename(columns={"index": "日期"}, inplace=True)
-    temp_df["日期"] = pd.to_datetime(temp_df["日期"], errors="coerce").dt.date
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-其他-中国人民币汇率中间价报告
-def macro_china_rmb() -> pd.DataFrame:
-    """
-    中国人民币汇率中间价报告，数据区间从 20170103-至今
-    https://datacenter.jin10.com/reportType/dc_rmb_data
-    :return: 中国人民币汇率中间价报告
-    :rtype: pandas.DataFrame
-    """
-    t = time.time()
-    params = {"_": t}
-    res = requests.get(
-        "https://cdn.jin10.com/data_center/reports/exchange_rate.json",
-        params=params,
-    )
-    json_data = res.json()
-    temp_df = pd.DataFrame(json_data["values"]).T
-    big_df = pd.DataFrame()
-    temp_df.fillna(value="--", inplace=True)
-    big_df["美元/人民币_中间价"] = temp_df["美元/人民币"].apply(lambda x: x[0])
-    big_df["美元/人民币_涨跌幅"] = temp_df["美元/人民币"].apply(lambda x: x[1])
-    big_df["欧元/人民币_中间价"] = temp_df["欧元/人民币"].apply(lambda x: x[0])
-    big_df["欧元/人民币_涨跌幅"] = temp_df["欧元/人民币"].apply(lambda x: x[1])
-    big_df["100日元/人民币_中间价"] = temp_df["100日元/人民币"].apply(lambda x: x[0])
-    big_df["100日元/人民币_涨跌幅"] = temp_df["100日元/人民币"].apply(lambda x: x[1])
-    big_df["港元/人民币_中间价"] = temp_df["港元/人民币"].apply(lambda x: x[0])
-    big_df["港元/人民币_涨跌幅"] = temp_df["港元/人民币"].apply(lambda x: x[1])
-    big_df["英镑/人民币_中间价"] = temp_df["英镑/人民币"].apply(lambda x: x[0])
-    big_df["英镑/人民币_涨跌幅"] = temp_df["英镑/人民币"].apply(lambda x: x[1])
-    big_df["澳元/人民币_中间价"] = temp_df["澳元/人民币"].apply(lambda x: x[0])
-    big_df["澳元/人民币_涨跌幅"] = temp_df["澳元/人民币"].apply(lambda x: x[1])
-    big_df["新西兰元/人民币_中间价"] = temp_df["新西兰元/人民币"].apply(lambda x: x[0])
-    big_df["新西兰元/人民币_涨跌幅"] = temp_df["新西兰元/人民币"].apply(lambda x: x[1])
-    big_df["新加坡元/人民币_中间价"] = temp_df["新加坡元/人民币"].apply(lambda x: x[0])
-    big_df["新加坡元/人民币_涨跌幅"] = temp_df["新加坡元/人民币"].apply(lambda x: x[1])
-    big_df["瑞郎/人民币_中间价"] = temp_df["瑞郎/人民币"].apply(lambda x: x[0])
-    big_df["瑞郎/人民币_涨跌幅"] = temp_df["瑞郎/人民币"].apply(lambda x: x[1])
-    big_df["加元/人民币_中间价"] = temp_df["加元/人民币"].apply(lambda x: x[0])
-    big_df["加元/人民币_涨跌幅"] = temp_df["加元/人民币"].apply(lambda x: x[1])
-    big_df["人民币/马来西亚林吉特_中间价"] = temp_df["人民币/马来西亚林吉特"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/马来西亚林吉特_涨跌幅"] = temp_df["人民币/马来西亚林吉特"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/俄罗斯卢布_中间价"] = temp_df["人民币/俄罗斯卢布"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/俄罗斯卢布_涨跌幅"] = temp_df["人民币/俄罗斯卢布"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/南非兰特_中间价"] = temp_df["人民币/南非兰特"].apply(lambda x: x[0])
-    big_df["人民币/南非兰特_涨跌幅"] = temp_df["人民币/南非兰特"].apply(lambda x: x[1])
-    big_df["人民币/韩元_中间价"] = temp_df["人民币/韩元"].apply(lambda x: x[0])
-    big_df["人民币/韩元_涨跌幅"] = temp_df["人民币/韩元"].apply(lambda x: x[1])
-    big_df["人民币/阿联酋迪拉姆_中间价"] = temp_df["人民币/阿联酋迪拉姆"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/阿联酋迪拉姆_涨跌幅"] = temp_df["人民币/阿联酋迪拉姆"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/沙特里亚尔_中间价"] = temp_df["人民币/沙特里亚尔"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/沙特里亚尔_涨跌幅"] = temp_df["人民币/沙特里亚尔"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/匈牙利福林_中间价"] = temp_df["人民币/匈牙利福林"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/匈牙利福林_涨跌幅"] = temp_df["人民币/匈牙利福林"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/波兰兹罗提_中间价"] = temp_df["人民币/波兰兹罗提"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/波兰兹罗提_涨跌幅"] = temp_df["人民币/波兰兹罗提"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/丹麦克朗_中间价"] = temp_df["人民币/丹麦克朗"].apply(lambda x: x[0])
-    big_df["人民币/丹麦克朗_涨跌幅"] = temp_df["人民币/丹麦克朗"].apply(lambda x: x[1])
-    big_df["人民币/瑞典克朗_中间价"] = temp_df["人民币/瑞典克朗"].apply(lambda x: x[0])
-    big_df["人民币/瑞典克朗_涨跌幅"] = temp_df["人民币/瑞典克朗"].apply(lambda x: x[1])
-    big_df["人民币/挪威克朗_中间价"] = temp_df["人民币/挪威克朗"].apply(lambda x: x[0])
-    big_df["人民币/挪威克朗_涨跌幅"] = temp_df["人民币/挪威克朗"].apply(lambda x: x[1])
-    big_df["人民币/土耳其里拉_中间价"] = temp_df["人民币/土耳其里拉"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/土耳其里拉_涨跌幅"] = temp_df["人民币/土耳其里拉"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/墨西哥比索_中间价"] = temp_df["人民币/墨西哥比索"].apply(
-        lambda x: x[0]
-    )
-    big_df["人民币/墨西哥比索_涨跌幅"] = temp_df["人民币/墨西哥比索"].apply(
-        lambda x: x[1]
-    )
-    big_df["人民币/泰铢_定价"] = temp_df["人民币/泰铢"].apply(lambda x: x[0])
-    big_df["人民币/泰铢_涨跌幅"] = temp_df["人民币/泰铢"].apply(lambda x: x[1])
-    big_df = big_df.apply(lambda x: x.replace("-", pd.NA))
-    big_df = big_df.apply(lambda x: x.replace([None], pd.NA))
-    big_df.sort_index(inplace=True)
-    big_df.fillna(0, inplace=True)
-    big_df = big_df.astype("float")
-    big_df.reset_index(inplace=True)
-    big_df.rename(columns={"index": "日期"}, inplace=True)
-    return big_df
-
-
-# 金十数据中心-经济指标-中国-其他-深圳融资融券报告
-def macro_china_market_margin_sz() -> pd.DataFrame:
-    """
-    深圳融资融券报告，数据区间从20100331-至今
-    https://datacenter.jin10.com/reportType/dc_market_margin_sz
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {"_": t}
-    res = requests.get(
-        url="https://cdn.jin10.com/data_center/reports/fs_2.json", params=params
-    )
-    json_data = res.json()
-    temp_df = pd.DataFrame(json_data["values"]).T
-    temp_df.columns = [
-        "融资买入额",
-        "融资余额",
-        "融券卖出量",
-        "融券余量",
-        "融券余额",
-        "融资融券余额",
-    ]
-    temp_df.sort_index(inplace=True)
-    temp_df.index = pd.to_datetime(temp_df.index)
-    temp_df = temp_df.astype("float")
-    temp_df.reset_index(inplace=True)
-    temp_df.rename(columns={"index": "日期"}, inplace=True)
-    temp_df["日期"] = pd.to_datetime(temp_df["日期"], errors="coerce").dt.date
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-其他-上海融资融券报告
-def macro_china_market_margin_sh() -> pd.DataFrame:
-    """
-    上海融资融券报告，数据区间从 20100331-至今
-    https://datacenter.jin10.com/reportType/dc_market_margin_sse
-    :return: pandas.DataFrame
-    """
-    url = "https://cdn.jin10.com/data_center/reports/fs_1.json"
-    t = time.time()
-    params = {"_": t}
-    r = requests.get(url, params=params)
-    json_data = r.json()
-    temp_df = pd.DataFrame(json_data["values"]).T
-    temp_df.reset_index(inplace=True)
-    temp_df.columns = [
-        "日期",
-        "融资买入额",
-        "融资余额",
-        "融券卖出量",
-        "融券余量",
-        "融券余额",
-        "融资融券余额",
-    ]
-    temp_df.sort_values(by=["日期"], inplace=True, ignore_index=True)
-    temp_df["日期"] = pd.to_datetime(temp_df["日期"], errors="coerce").dt.date
-    temp_df["融资买入额"] = pd.to_numeric(temp_df["融资买入额"], errors="coerce")
-    temp_df["融资余额"] = pd.to_numeric(temp_df["融资余额"], errors="coerce")
-    temp_df["融券卖出量"] = pd.to_numeric(temp_df["融券卖出量"], errors="coerce")
-    temp_df["融券余量"] = pd.to_numeric(temp_df["融券余量"], errors="coerce")
-    temp_df["融券余额"] = pd.to_numeric(temp_df["融券余额"], errors="coerce")
-    temp_df["融资融券余额"] = pd.to_numeric(temp_df["融资融券余额"], errors="coerce")
-    return temp_df
-
-
-# 金十数据中心-经济指标-中国-其他-上海黄金交易所报告
-def macro_china_au_report() -> pd.DataFrame:
-    """
-    上海黄金交易所报告，数据区间从20100331-至今
-    https://datacenter.jin10.com/reportType/dc_sge_report
-    :return: pandas.DataFrame
-    """
-    t = time.time()
-    params = {"_": t}
-    res = requests.get(
-        url="https://cdn.jin10.com/data_center/reports/sge.json", params=params
-    )
-    json_data = res.json()
-    big_df = pd.DataFrame()
-    for item in json_data["values"].keys():
-        temp_df = pd.DataFrame(json_data["values"][item])
-        temp_df["date"] = item
-        temp_df.columns = [
-            "商品",
-            "开盘价",
-            "最高价",
-            "最低价",
-            "收盘价",
-            "涨跌",
-            "涨跌幅",
-            "加权平均价",
-            "成交量",
-            "成交金额",
-            "持仓量",
-            "交收方向",
-            "交收量",
-            "日期",
-        ]
-        big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df = big_df[
-        [
-            "日期",
-            "商品",
-            "开盘价",
-            "最高价",
-            "最低价",
-            "收盘价",
-            "涨跌",
-            "涨跌幅",
-            "加权平均价",
-            "成交量",
-            "成交金额",
-            "持仓量",
-            "交收方向",
-            "交收量",
-        ]
-    ]
-    big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
-    big_df.sort_values(["日期"], inplace=True, ignore_index=True)
-    big_df["持仓量"] = pd.to_numeric(big_df["持仓量"], errors="coerce")
-    big_df["交收量"] = pd.to_numeric(big_df["交收量"], errors="coerce")
-    return big_df
-
-
-# 中国-利率-贷款报价利率
-def macro_china_lpr() -> pd.DataFrame:
-    """
-    LPR品种详细数据
-    https://data.eastmoney.com/cjsj/globalRateLPR.html
-    :return: LPR品种详细数据
-    :rtype: pandas.DataFrame
-    """
-    import warnings
-
-    warnings.filterwarnings(action="ignore", category=FutureWarning)
-
-    url = "https://datacenter-web.eastmoney.com/api/data/v1/get"
-    params = {
-        "reportName": "RPTA_WEB_RATE",
-        "columns": "ALL",
-        "sortColumns": "TRADE_DATE",
-        "sortTypes": "-1",
-        "token": "894050c76af8597a853f5b408b759f5d",
-        "pageNumber": "1",
-        "pageSize": "500",
-        "p": "1",
-        "pageNo": "1",
-        "pageNum": "1",
-    }
-    r = requests.get(url, params=params)
-    data_json = r.json()
-    total_page = data_json["result"]["pages"]
-    big_df = pd.DataFrame()
-    tqdm = get_tqdm()
-    for page in tqdm(range(1, total_page + 1), leave=False):
-        params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
-        data_json = r.json()
-        temp_df = pd.DataFrame(data_json["result"]["data"])
-        big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-
-    big_df["TRADE_DATE"] = pd.to_datetime(big_df["TRADE_DATE"], errors="coerce").dt.date
-    big_df["LPR1Y"] = pd.to_numeric(big_df["LPR1Y"], errors="coerce")
-    big_df["LPR5Y"] = pd.to_numeric(big_df["LPR5Y"], errors="coerce")
-    big_df["RATE_1"] = pd.to_numeric(big_df["RATE_1"], errors="coerce")
-    big_df["RATE_2"] = pd.to_numeric(big_df["RATE_2"], errors="coerce")
-    big_df.sort_values(by=["TRADE_DATE"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
-    return big_df
 
 
 # 中国-新房价指数
@@ -1085,20 +340,21 @@ def macro_china_new_house_price(
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "日期",
-        "城市",
-        "新建商品住宅价格指数-同比",
-        "新建商品住宅价格指数-环比",
-        "新建商品住宅价格指数-定基",
-        "二手住宅价格指数-同比",
-        "二手住宅价格指数-环比",
-        "二手住宅价格指数-定基",
-        "-",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "CITY": "城市",
+            "FIRST_COMHOUSE_SAME": "新建商品住宅价格指数-同比",
+            "FIRST_COMHOUSE_SEQUENTIAL": "新建商品住宅价格指数-环比",
+            "FIRST_COMHOUSE_BASE": "新建商品住宅价格指数-定基",
+            "SECOND_HOUSE_SAME": "二手住宅价格指数-同比",
+            "SECOND_HOUSE_SEQUENTIAL": "二手住宅价格指数-环比",
+            "SECOND_HOUSE_BASE": "二手住宅价格指数-定基",
+        }
+    )
     temp_df = temp_df[
         [
             "日期",
@@ -1130,15 +386,15 @@ def macro_china_new_house_price(
     temp_df["二手住宅价格指数-定基"] = pd.to_numeric(
         temp_df["二手住宅价格指数-定基"], errors="coerce"
     )
-    temp_df.sort_values(["日期"], ignore_index=True, inplace=True)
+    temp_df = temp_df.sort_values(["日期"], ignore_index=True)
     return temp_df
 
 
 # 中国-企业景气及企业家信心指数
 def macro_china_enterprise_boom_index() -> pd.DataFrame:
     """
-    https://data.eastmoney.com/cjsj/qyjqzs.html
     中国-企业景气及企业家信心指数
+    https://data.eastmoney.com/cjsj/qyjqzs.html
     :return: 企业景气及企业家信心指数
     :rtype: pandas.DataFrame
     """
@@ -1157,19 +413,20 @@ def macro_china_enterprise_boom_index() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "季度",
-        "企业景气指数-指数",
-        "企业家信心指数-指数",
-        "企业景气指数-同比",
-        "企业景气指数-环比",
-        "企业家信心指数-同比",
-        "企业家信心指数-环比",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "季度",
+            "BOOM_INDEX": "企业景气指数-指数",
+            "FAITH_INDEX": "企业家信心指数-指数",
+            "BOOM_INDEX_SAME": "企业景气指数-同比",
+            "BOOM_INDEX_SEQUENTIAL": "企业景气指数-环比",
+            "FAITH_INDEX_SAME": "企业家信心指数-同比",
+            "FAITH_INDEX_SEQUENTIAL": "企业家信心指数-环比",
+        }
+    )
     temp_df = temp_df[
         [
             "季度",
@@ -1224,11 +481,18 @@ def macro_china_national_tax_receipts() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = ["-", "季度", "税收收入合计", "较上年同期", "季度环比"]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "季度",
+            "TAX_INCOME": "税收收入合计",
+            "TAX_INCOME_SAME": "较上年同期",
+            "TAX_INCOME_SEQUENTIAL": "季度环比",
+        }
+    )
     temp_df = temp_df[["季度", "税收收入合计", "较上年同期", "季度环比"]]
 
     temp_df["税收收入合计"] = pd.to_numeric(temp_df["税收收入合计"], errors="coerce")
@@ -1258,18 +522,32 @@ def macro_china_bank_financing() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    temp_df = temp_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    temp_df = temp_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     temp_df["日期"] = pd.to_datetime(temp_df["日期"]).dt.date
     temp_df["最新值"] = pd.to_numeric(temp_df["最新值"])
@@ -1279,8 +557,8 @@ def macro_china_bank_financing() -> pd.DataFrame:
     temp_df["近1年涨跌幅"] = pd.to_numeric(temp_df["近1年涨跌幅"])
     temp_df["近2年涨跌幅"] = pd.to_numeric(temp_df["近2年涨跌幅"])
     temp_df["近3年涨跌幅"] = pd.to_numeric(temp_df["近3年涨跌幅"])
-    temp_df.sort_values(["日期"], inplace=True)
-    temp_df.reset_index(inplace=True, drop=True)
+    temp_df = temp_df.sort_values(["日期"])
+    temp_df = temp_df.reset_index(drop=True)
     return temp_df
 
 
@@ -1304,18 +582,32 @@ def macro_china_insurance_income() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    temp_df = temp_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    temp_df = temp_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     temp_df["日期"] = pd.to_datetime(temp_df["日期"]).dt.date
     temp_df["最新值"] = pd.to_numeric(temp_df["最新值"])
@@ -1325,8 +617,8 @@ def macro_china_insurance_income() -> pd.DataFrame:
     temp_df["近1年涨跌幅"] = pd.to_numeric(temp_df["近1年涨跌幅"])
     temp_df["近2年涨跌幅"] = pd.to_numeric(temp_df["近2年涨跌幅"])
     temp_df["近3年涨跌幅"] = pd.to_numeric(temp_df["近3年涨跌幅"])
-    temp_df.sort_values(["日期"], inplace=True)
-    temp_df.reset_index(inplace=True, drop=True)
+    temp_df = temp_df.sort_values(["日期"])
+    temp_df = temp_df.reset_index(drop=True)
     return temp_df
 
 
@@ -1350,19 +642,33 @@ def macro_china_mobile_number() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.drop_duplicates(inplace=True)
-    temp_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    temp_df = temp_df.drop_duplicates()
+    temp_df = temp_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    temp_df = temp_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     temp_df["日期"] = pd.to_datetime(temp_df["日期"]).dt.date
     temp_df["最新值"] = pd.to_numeric(temp_df["最新值"])
@@ -1372,8 +678,8 @@ def macro_china_mobile_number() -> pd.DataFrame:
     temp_df["近1年涨跌幅"] = pd.to_numeric(temp_df["近1年涨跌幅"])
     temp_df["近2年涨跌幅"] = pd.to_numeric(temp_df["近2年涨跌幅"])
     temp_df["近3年涨跌幅"] = pd.to_numeric(temp_df["近3年涨跌幅"])
-    temp_df.sort_values(["日期"], inplace=True)
-    temp_df.reset_index(inplace=True, drop=True)
+    temp_df = temp_df.sort_values(["日期"])
+    temp_df = temp_df.reset_index(drop=True)
     return temp_df
 
 
@@ -1397,27 +703,41 @@ def macro_china_vegetable_basket() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1427,8 +747,8 @@ def macro_china_vegetable_basket() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1452,27 +772,41 @@ def macro_china_agricultural_product() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1482,8 +816,8 @@ def macro_china_agricultural_product() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1507,27 +841,41 @@ def macro_china_agricultural_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1537,8 +885,8 @@ def macro_china_agricultural_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1562,27 +910,41 @@ def macro_china_energy_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1592,8 +954,8 @@ def macro_china_energy_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1617,27 +979,41 @@ def macro_china_commodity_price_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1647,63 +1023,8 @@ def macro_china_commodity_price_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
-    return big_df
-
-
-def macro_global_sox_index() -> pd.DataFrame:
-    """
-    费城半导体指数
-    https://data.eastmoney.com/cjsj/hyzs_list_EMI00055562.html
-    :return: 费城半导体指数
-    :rtype: pandas.DataFrame
-    """
-    url = "https://datacenter-web.eastmoney.com/api/data/v1/get"
-    params = {
-        "sortColumns": "REPORT_DATE",
-        "sortTypes": "-1",
-        "pageSize": "500",
-        "pageNumber": "1",
-        "reportName": "RPT_INDUSTRY_INDEX",
-        "columns": "REPORT_DATE,INDICATOR_VALUE,CHANGE_RATE,CHANGERATE_3M,CHANGERATE_6M,CHANGERATE_1Y,"
-        "CHANGERATE_2Y,CHANGERATE_3Y",
-        "filter": '(INDICATOR_ID="EMI00055562")',
-        "source": "WEB",
-        "client": "WEB",
-    }
-    r = requests.get(url, params=params)
-    data_json = r.json()
-    total_page = data_json["result"]["pages"]
-    big_df = pd.DataFrame()
-    tqdm = get_tqdm()
-    for page in tqdm(range(1, total_page + 1), leave=False):
-        params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
-        data_json = r.json()
-        temp_df = pd.DataFrame(data_json["result"]["data"])
-        big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
-    ]
-    big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
-    big_df["最新值"] = pd.to_numeric(big_df["最新值"])
-    big_df["涨跌幅"] = pd.to_numeric(big_df["涨跌幅"])
-    big_df["近3月涨跌幅"] = pd.to_numeric(big_df["近3月涨跌幅"])
-    big_df["近6月涨跌幅"] = pd.to_numeric(big_df["近6月涨跌幅"])
-    big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
-    big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
-    big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1727,27 +1048,41 @@ def macro_china_yw_electronic_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1757,8 +1092,8 @@ def macro_china_yw_electronic_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1785,27 +1120,41 @@ def macro_china_construction_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"], errors="coerce").dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"], errors="coerce")
@@ -1815,8 +1164,8 @@ def macro_china_construction_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"], errors="coerce")
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"], errors="coerce")
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"], errors="coerce")
-    big_df.sort_values(by=["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(by=["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1840,27 +1189,41 @@ def macro_china_construction_price_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1870,8 +1233,8 @@ def macro_china_construction_price_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1895,27 +1258,41 @@ def macro_china_lpi_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1925,8 +1302,8 @@ def macro_china_lpi_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -1950,27 +1327,41 @@ def macro_china_bdti_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -1980,8 +1371,8 @@ def macro_china_bdti_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -2005,27 +1396,41 @@ def macro_china_bsi_index() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"]).dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"])
@@ -2035,8 +1440,8 @@ def macro_china_bsi_index() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"])
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"])
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"])
-    big_df.sort_values(["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -2060,27 +1465,41 @@ def _em_macro_1(em_id) -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"], errors="coerce").dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"], errors="coerce")
@@ -2090,8 +1509,8 @@ def _em_macro_1(em_id) -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"], errors="coerce")
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"], errors="coerce")
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"], errors="coerce")
-    big_df.sort_values(by=["日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(by=["日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -2161,19 +1580,20 @@ def macro_china_new_financial_credit() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "当月-同比增长",
-        "当月-环比增长",
-        "累计",
-        "累计-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "RMB_LOAN": "当月",
+            "RMB_LOAN_SAME": "当月-同比增长",
+            "RMB_LOAN_SEQUENTIAL": "当月-环比增长",
+            "RMB_LOAN_ACCUMULATE": "累计",
+            "LOAN_ACCUMULATE_SAME": "累计-同比增长",
+        }
+    )
     temp_df = temp_df[
         ["月份", "当月", "当月-同比增长", "当月-环比增长", "累计", "累计-同比增长"]
     ]
@@ -2187,7 +1607,7 @@ def macro_china_new_financial_credit() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_fx_gold() -> pd.DataFrame:
+def macro_china_fx_gold_em() -> pd.DataFrame:
     """
     东方财富-外汇和黄金储备
     https://data.eastmoney.com/cjsj/hjwh.html
@@ -2213,19 +1633,20 @@ def macro_china_fx_gold() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params, headers=headers)
+    r = http.get(url, params=params, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "黄金储备-数值",
-        "黄金储备-同比",
-        "黄金储备-环比",
-        "国家外汇储备-数值",
-        "国家外汇储备-同比",
-        "国家外汇储备-环比",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "GOLD_RESERVES": "黄金储备-数值",
+            "GOLD_RESERVES_SAME": "黄金储备-同比",
+            "GOLD_RESERVES_SEQUENTIAL": "黄金储备-环比",
+            "FOREX": "国家外汇储备-数值",
+            "FOREX_SAME": "国家外汇储备-同比",
+            "FOREX_SEQUENTIAL": "国家外汇储备-环比",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2249,7 +1670,7 @@ def macro_china_fx_gold() -> pd.DataFrame:
     temp_df["黄金储备-数值"] = pd.to_numeric(temp_df["黄金储备-数值"], errors="coerce")
     temp_df["黄金储备-同比"] = pd.to_numeric(temp_df["黄金储备-同比"], errors="coerce")
     temp_df["黄金储备-环比"] = pd.to_numeric(temp_df["黄金储备-环比"], errors="coerce")
-    temp_df.sort_values(by=["月份"], inplace=True, ignore_index=True)
+    temp_df = temp_df.sort_values(by=["月份"], ignore_index=True)
     return temp_df
 
 
@@ -2276,25 +1697,26 @@ def macro_china_stock_market_cap() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params, headers=headers)
+    r = http.get(url, params=params, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "数据日期",
-        "发行总股本-上海",
-        "市价总值-上海",
-        "成交金额-上海",
-        "成交量-上海",
-        "A股最高综合股价指数-上海",
-        "A股最低综合股价指数-上海",
-        "发行总股本-深圳",
-        "市价总值-深圳",
-        "成交金额-深圳",
-        "成交量-深圳",
-        "A股最高综合股价指数-深圳",
-        "A股最低综合股价指数-深圳",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "数据日期",
+            "TOTAL_SHARES_SH": "发行总股本-上海",
+            "TOTAL_MARKE_SH": "市价总值-上海",
+            "DEAL_AMOUNT_SH": "成交金额-上海",
+            "VOLUME_SH": "成交量-上海",
+            "HIGH_INDEX_SH": "A股最高综合股价指数-上海",
+            "LOW_INDEX_SH": "A股最低综合股价指数-上海",
+            "TOTAL_SZARES_SZ": "发行总股本-深圳",
+            "TOTAL_MARKE_SZ": "市价总值-深圳",
+            "DEAL_AMOUNT_SZ": "成交金额-深圳",
+            "VOLUME_SZ": "成交量-深圳",
+            "HIGH_INDEX_SZ": "A股最高综合股价指数-深圳",
+            "LOW_INDEX_SZ": "A股最低综合股价指数-深圳",
+        }
+    )
     temp_df = temp_df[
         [
             "数据日期",
@@ -2339,7 +1761,7 @@ def macro_china_stock_market_cap() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_money_supply() -> pd.DataFrame:
+def macro_china_money_supply_em() -> pd.DataFrame:
     """
     东方财富-货币供应量
     https://data.eastmoney.com/cjsj/hbgyl.html
@@ -2361,22 +1783,23 @@ def macro_china_money_supply() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "货币和准货币(M2)-数量(亿元)",
-        "货币和准货币(M2)-同比增长",
-        "货币和准货币(M2)-环比增长",
-        "货币(M1)-数量(亿元)",
-        "货币(M1)-同比增长",
-        "货币(M1)-环比增长",
-        "流通中的现金(M0)-数量(亿元)",
-        "流通中的现金(M0)-同比增长",
-        "流通中的现金(M0)-环比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASIC_CURRENCY": "货币和准货币(M2)-数量(亿元)",
+            "BASIC_CURRENCY_SAME": "货币和准货币(M2)-同比增长",
+            "BASIC_CURRENCY_SEQUENTIAL": "货币和准货币(M2)-环比增长",
+            "CURRENCY": "货币(M1)-数量(亿元)",
+            "CURRENCY_SAME": "货币(M1)-同比增长",
+            "CURRENCY_SEQUENTIAL": "货币(M1)-环比增长",
+            "FREE_CASH": "流通中的现金(M0)-数量(亿元)",
+            "FREE_CASH_SAME": "流通中的现金(M0)-同比增长",
+            "FREE_CASH_SEQUENTIAL": "流通中的现金(M0)-环比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2445,25 +1868,26 @@ def macro_china_cpi() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "全国-同比增长",
-        "全国-当月",
-        "全国-环比增长",
-        "全国-累计",
-        "城市-同比增长",
-        "城市-当月",
-        "城市-环比增长",
-        "城市-累计",
-        "农村-同比增长",
-        "农村-当月",
-        "农村-环比增长",
-        "农村-累计",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "NATIONAL_SAME": "全国-同比增长",
+            "NATIONAL_BASE": "全国-当月",
+            "NATIONAL_SEQUENTIAL": "全国-环比增长",
+            "NATIONAL_ACCUMULATE": "全国-累计",
+            "CITY_SAME": "城市-同比增长",
+            "CITY_BASE": "城市-当月",
+            "CITY_SEQUENTIAL": "城市-环比增长",
+            "CITY_ACCUMULATE": "城市-累计",
+            "RURAL_SAME": "农村-同比增长",
+            "RURAL_BASE": "农村-当月",
+            "RURAL_SEQUENTIAL": "农村-环比增长",
+            "RURAL_ACCUMULATE": "农村-累计",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2519,21 +1943,22 @@ def macro_china_gdp() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "季度",
-        "国内生产总值-绝对值",
-        "第一产业-绝对值",
-        "第二产业-绝对值",
-        "第三产业-绝对值",
-        "国内生产总值-同比增长",
-        "第一产业-同比增长",
-        "第二产业-同比增长",
-        "第三产业-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "季度",
+            "DOMESTICL_PRODUCT_BASE": "国内生产总值-绝对值",
+            "FIRST_PRODUCT_BASE": "第一产业-绝对值",
+            "SECOND_PRODUCT_BASE": "第二产业-绝对值",
+            "THIRD_PRODUCT_BASE": "第三产业-绝对值",
+            "SUM_SAME": "国内生产总值-同比增长",
+            "FIRST_SAME": "第一产业-同比增长",
+            "SECOND_SAME": "第二产业-同比增长",
+            "THIRD_SAME": "第三产业-同比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "季度",
@@ -2595,16 +2020,17 @@ def macro_china_ppi() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "当月同比增长",
-        "累计",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASE": "当月",
+            "BASE_SAME": "当月同比增长",
+            "BASE_ACCUMULATE": "累计",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2640,17 +2066,18 @@ def macro_china_pmi() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "制造业-指数",
-        "制造业-同比增长",
-        "非制造业-指数",
-        "非制造业-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "MAKE_INDEX": "制造业-指数",
+            "MAKE_SAME": "制造业-同比增长",
+            "NMAKE_INDEX": "非制造业-指数",
+            "NMAKE_SAME": "非制造业-同比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2671,7 +2098,7 @@ def macro_china_pmi() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_gdzctz() -> pd.DataFrame:
+def macro_china_fixed_asset_investment() -> pd.DataFrame:
     """
     东方财富-中国城镇固定资产投资
     https://data.eastmoney.com/cjsj/gdzctz.html
@@ -2692,18 +2119,19 @@ def macro_china_gdzctz() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "同比增长",
-        "环比增长",
-        "自年初累计",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASE": "当月",
+            "BASE_SAME": "同比增长",
+            "BASE_SEQUENTIAL": "环比增长",
+            "BASE_ACCUMULATE": "自年初累计",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2720,7 +2148,7 @@ def macro_china_gdzctz() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_hgjck() -> pd.DataFrame:
+def macro_china_customs_trade() -> pd.DataFrame:
     """
     东方财富-海关进出口增减情况一览表
     https://data.eastmoney.com/cjsj/hgjck.html
@@ -2743,10 +2171,10 @@ def macro_china_hgjck() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "REPORT_DATE": "-",
             "TIME": "月份",
@@ -2761,7 +2189,6 @@ def macro_china_hgjck() -> pd.DataFrame:
             "EXIT_ACCUMULATE_SAME": "累计出口额-同比增长",
             "IMPORT_ACCUMULATE_SAME": "累计进口额-同比增长",
         },
-        inplace=True,
     )
     temp_df = temp_df[
         [
@@ -2811,7 +2238,7 @@ def macro_china_hgjck() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_czsr() -> pd.DataFrame:
+def macro_china_fiscal_revenue() -> pd.DataFrame:
     """
     东方财富-财政收入
     https://data.eastmoney.com/cjsj/czsr.html
@@ -2832,19 +2259,20 @@ def macro_china_czsr() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "当月-同比增长",
-        "当月-环比增长",
-        "累计",
-        "累计-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASE": "当月",
+            "BASE_SAME": "当月-同比增长",
+            "BASE_SEQUENTIAL": "当月-环比增长",
+            "BASE_ACCUMULATE": "累计",
+            "ACCUMULATE_SAME": "累计-同比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2860,11 +2288,11 @@ def macro_china_czsr() -> pd.DataFrame:
     temp_df["当月-环比增长"] = pd.to_numeric(temp_df["当月-环比增长"], errors="coerce")
     temp_df["累计"] = pd.to_numeric(temp_df["累计"], errors="coerce")
     temp_df["累计-同比增长"] = pd.to_numeric(temp_df["累计-同比增长"], errors="coerce")
-    temp_df.sort_values(by=["月份"], ignore_index=True, inplace=True)
+    temp_df = temp_df.sort_values(by=["月份"], ignore_index=True)
     return temp_df
 
 
-def macro_china_whxd() -> pd.DataFrame:
+def macro_china_fx_loan() -> pd.DataFrame:
     """
     东方财富-外汇贷款数据
     https://data.eastmoney.com/cjsj/whxd.html
@@ -2885,18 +2313,19 @@ def macro_china_whxd() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "同比增长",
-        "环比增长",
-        "累计",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASE": "当月",
+            "BASE_SAME": "同比增长",
+            "BASE_SEQUENTIAL": "环比增长",
+            "BASE_ACCUMULATE": "累计",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2910,11 +2339,11 @@ def macro_china_whxd() -> pd.DataFrame:
     temp_df["同比增长"] = pd.to_numeric(temp_df["同比增长"], errors="coerce")
     temp_df["环比增长"] = pd.to_numeric(temp_df["环比增长"], errors="coerce")
     temp_df["累计"] = pd.to_numeric(temp_df["累计"], errors="coerce")
-    temp_df.sort_values(by=["月份"], ignore_index=True, inplace=True)
+    temp_df = temp_df.sort_values(by=["月份"], ignore_index=True)
     return temp_df
 
 
-def macro_china_wbck() -> pd.DataFrame:
+def macro_china_deposit() -> pd.DataFrame:
     """
     东方财富-本外币存款
     https://data.eastmoney.com/cjsj/wbck.html
@@ -2935,18 +2364,19 @@ def macro_china_wbck() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "同比增长",
-        "环比增长",
-        "累计",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "BASE": "当月",
+            "BASE_SAME": "同比增长",
+            "BASE_SEQUENTIAL": "环比增长",
+            "BASE_ACCUMULATE": "累计",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -2963,7 +2393,7 @@ def macro_china_wbck() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_xfzxx() -> pd.DataFrame:
+def macro_china_consumer_confidence() -> pd.DataFrame:
     """
     东方财富网-经济数据一览-消费者信心指数
     https://data.eastmoney.com/cjsj/xfzxx.html
@@ -2986,23 +2416,24 @@ def macro_china_xfzxx() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
 
-    temp_df.columns = [
-        "-",
-        "月份",
-        "消费者信心指数-指数值",
-        "消费者信心指数-同比增长",
-        "消费者信心指数-环比增长",
-        "消费者满意指数-指数值",
-        "消费者满意指数-同比增长",
-        "消费者满意指数-环比增长",
-        "消费者预期指数-指数值",
-        "消费者预期指数-同比增长",
-        "消费者预期指数-环比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "CONSUMERS_FAITH_INDEX": "消费者信心指数-指数值",
+            "FAITH_INDEX_SAME": "消费者信心指数-同比增长",
+            "FAITH_INDEX_SEQUENTIAL": "消费者信心指数-环比增长",
+            "CONSUMERS_ASTIS_INDEX": "消费者满意指数-指数值",
+            "ASTIS_INDEX_SAME": "消费者满意指数-同比增长",
+            "ASTIS_INDEX_SEQUENTIAL": "消费者满意指数-环比增长",
+            "CONSUMERS_EXPECT_INDEX": "消费者预期指数-指数值",
+            "EXPECT_INDEX_SAME": "消费者预期指数-同比增长",
+            "EXPECT_INDEX_SEQUENTIAL": "消费者预期指数-环比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -3048,7 +2479,7 @@ def macro_china_xfzxx() -> pd.DataFrame:
     return temp_df
 
 
-def macro_china_gyzjz() -> pd.DataFrame:
+def macro_china_industrial_value_added() -> pd.DataFrame:
     """
     东方财富网-经济数据-工业增加值增长
     https://data.eastmoney.com/cjsj/gyzjz.html
@@ -3069,15 +2500,17 @@ def macro_china_gyzjz() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "发布时间",
-        "月份",
-        "同比增长",
-        "累计增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "REPORT_DATE": "发布时间",
+            "TIME": "月份",
+            "BASE_SAME": "同比增长",
+            "BASE_ACCUMULATE": "累计增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -3089,7 +2522,7 @@ def macro_china_gyzjz() -> pd.DataFrame:
     temp_df["同比增长"] = pd.to_numeric(temp_df["同比增长"], errors="coerce")
     temp_df["累计增长"] = pd.to_numeric(temp_df["累计增长"], errors="coerce")
     temp_df["发布时间"] = pd.to_datetime(temp_df["发布时间"], errors="coerce").dt.date
-    temp_df.sort_values(["发布时间"], ignore_index=True, inplace=True)
+    temp_df = temp_df.sort_values(["发布时间"], ignore_index=True)
     return temp_df
 
 
@@ -3115,23 +2548,24 @@ def macro_china_reserve_requirement_ratio() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "公布时间",
-        "生效时间",
-        "大型金融机构-调整前",
-        "大型金融机构-调整后",
-        "大型金融机构-调整幅度",
-        "中小金融机构-调整前",
-        "中小金融机构-调整后",
-        "中小金融机构-调整幅度",
-        "消息公布次日指数涨跌-上证",
-        "消息公布次日指数涨跌-深证",
-        "备注",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "PUBLISH_DATE": "公布时间",
+            "TRADE_DATE": "生效时间",
+            "INTEREST_RATE_BB": "大型金融机构-调整前",
+            "INTEREST_RATE_BA": "大型金融机构-调整后",
+            "CHANGE_RATE_B": "大型金融机构-调整幅度",
+            "INTEREST_RATE_SB": "中小金融机构-调整前",
+            "INTEREST_RATE_SA": "中小金融机构-调整后",
+            "CHANGE_RATE_S": "中小金融机构-调整幅度",
+            "NEXT_SH_RATE": "消息公布次日指数涨跌-上证",
+            "NEXT_SZ_RATE": "消息公布次日指数涨跌-深证",
+            "REMARK": "备注",
+        }
+    )
     temp_df = temp_df[
         [
             "公布时间",
@@ -3203,18 +2637,19 @@ def macro_china_consumer_goods_retail() -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params, headers=headers)
+    r = http.get(url, params=params, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.columns = [
-        "-",
-        "月份",
-        "当月",
-        "同比增长",
-        "环比增长",
-        "累计",
-        "累计-同比增长",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "TIME": "月份",
+            "RETAIL_TOTAL": "当月",
+            "RETAIL_TOTAL_SAME": "同比增长",
+            "RETAIL_TOTAL_SEQUENTIAL": "环比增长",
+            "RETAIL_TOTAL_ACCUMULATE": "累计",
+            "RETAIL_ACCUMULATE_SAME": "累计-同比增长",
+        }
+    )
     temp_df = temp_df[
         [
             "月份",
@@ -3233,6 +2668,16 @@ def macro_china_consumer_goods_retail() -> pd.DataFrame:
     return temp_df
 
 
+# 新浪财经宏观数据接口 MacPage_Service.get_pagedata 的每页条数。原先每页 31 条，
+# macro_china_insurance 一次调用要请求约 300 次；上游接受更大的值，实测 9 个接口
+# 1000 条一页与 31 条一页取到的数据逐行一致
+_SINA_MAC_PAGE_SIZE = 1000
+# 数据分“非累计”“累计”两组返回的接口，上游按页切分的结果随页长变化：1000 条一页会
+# 漏掉 2021.1 等月份，而 31 条一页不会。count 是两组之和，按它翻页会越过“非累计”的末尾，
+# 上游此时返回重复行，原先这些重复行一并保留。这两个接口保持 31 条一页
+_SINA_MAC_SPLIT_PAGE_SIZE = 31
+
+
 def macro_china_society_electricity() -> pd.DataFrame:
     """
     新浪财经-中国宏观经济数据-全社会用电分类情况表
@@ -3245,19 +2690,19 @@ def macro_china_society_electricity() -> pd.DataFrame:
         "cate": "industry",
         "event": "6",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     for i in range(1, page_num):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
 
@@ -3282,7 +2727,7 @@ def macro_china_society_electricity() -> pd.DataFrame:
     ]
     for item in big_df.columns[1:]:
         big_df[item] = pd.to_numeric(big_df[item], errors="coerce")
-    big_df.sort_values(["统计时间"], inplace=True, ignore_index=True)
+    big_df = big_df.sort_values(["统计时间"], ignore_index=True)
     return big_df
 
 
@@ -3298,20 +2743,20 @@ def macro_china_society_traffic_volume() -> pd.DataFrame:
         "cate": "industry",
         "event": "10",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_SPLIT_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_SPLIT_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"]["非累计"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num), leave=False):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_SPLIT_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"]["非累计"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3356,20 +2801,20 @@ def macro_china_postal_telecommunicational() -> pd.DataFrame:
         "cate": "industry",
         "event": "11",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_SPLIT_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_SPLIT_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"]["非累计"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num), leave=False):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_SPLIT_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"]["非累计"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3390,20 +2835,20 @@ def macro_china_international_tourism_fx() -> pd.DataFrame:
         "cate": "industry",
         "event": "15",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3424,57 +2869,25 @@ def macro_china_passenger_load_factor() -> pd.DataFrame:
         "cate": "industry",
         "event": "20",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
     big_df["客座率"] = pd.to_numeric(big_df["客座率"], errors="coerce")
     big_df["载运率"] = pd.to_numeric(big_df["载运率"], errors="coerce")
-    return big_df
-
-
-def _macro_china_freight_index() -> pd.DataFrame:
-    """
-    新浪财经-中国宏观经济数据-航贸运价指数
-    https://finance.sina.com.cn/mac/#industry-22-0-31-2
-    :return: 航贸运价指数
-    :rtype: pandas.DataFrame
-    """
-    url = "https://quotes.sina.cn/mac/api/jsonp_v3.php/SINAREMOTECALLCALLBACK1601651495761/MacPage_Service.get_pagedata"
-    params = {
-        "cate": "industry",
-        "event": "22",
-        "from": "0",
-        "num": "31",
-        "condition": "",
-    }
-    r = requests.get(url, params=params)
-    data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
-    big_df = pd.DataFrame(data_json["data"])
-    tqdm = get_tqdm()
-    for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
-        data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
-        temp_df = pd.DataFrame(data_json["data"])
-        big_df = big_df.append(temp_df, ignore_index=True)
-    big_df.columns = [item[1] for item in data_json["config"]["all"]]
     return big_df
 
 
@@ -3493,7 +2906,7 @@ def macro_china_freight_index() -> pd.DataFrame:
         "num": 5000,
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     columns_list = r.content.decode("gbk").split("\n")[2].split(", ")
     columns_list = [item.strip() for item in columns_list]
     content_list = r.content.decode("gbk").split("\n")[3:]
@@ -3535,20 +2948,20 @@ def macro_china_central_bank_balance() -> pd.DataFrame:
         "cate": "fininfo",
         "event": "8",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3569,20 +2982,20 @@ def macro_china_insurance() -> pd.DataFrame:
         "cate": "fininfo",
         "event": "19",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3591,7 +3004,7 @@ def macro_china_insurance() -> pd.DataFrame:
     return big_df
 
 
-def macro_china_supply_of_money() -> pd.DataFrame:
+def macro_china_money_supply_sina() -> pd.DataFrame:
     """
     新浪财经-中国宏观经济数据-货币供应量
     https://finance.sina.com.cn/mac/#fininfo-1-0-31-1
@@ -3603,20 +3016,20 @@ def macro_china_supply_of_money() -> pd.DataFrame:
         "cate": "fininfo",
         "event": "1",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num)):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
@@ -3625,7 +3038,7 @@ def macro_china_supply_of_money() -> pd.DataFrame:
     return big_df
 
 
-def macro_china_foreign_exchange_gold() -> pd.DataFrame:
+def macro_china_fx_gold_sina() -> pd.DataFrame:
     """
     央行黄金和外汇储备
     https://finance.sina.com.cn/mac/#fininfo-5-0-31-2
@@ -3637,24 +3050,24 @@ def macro_china_foreign_exchange_gold() -> pd.DataFrame:
         "cate": "fininfo",
         "event": "5",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num), leave=False):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
-    big_df.sort_values(by=["统计时间"], ignore_index=True, inplace=True)
+    big_df = big_df.sort_values(by=["统计时间"], ignore_index=True)
     big_df["黄金储备"] = pd.to_numeric(big_df["黄金储备"], errors="coerce")
     big_df["国家外汇储备"] = pd.to_numeric(big_df["国家外汇储备"], errors="coerce")
     return big_df
@@ -3672,24 +3085,24 @@ def macro_china_retail_price_index() -> pd.DataFrame:
         "cate": "price",
         "event": "12",
         "from": "0",
-        "num": "31",
+        "num": str(_SINA_MAC_PAGE_SIZE),
         "condition": "",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
-    data_json = demjson.decode(data_text[data_text.find("{") : -3])
-    page_num = math.ceil(int(data_json["count"]) / 31)
+    data_json = jsonish.loads(data_text[data_text.find("{") : -3])
+    page_num = math.ceil(int(data_json["count"]) / _SINA_MAC_PAGE_SIZE)
     big_df = pd.DataFrame(data_json["data"])
     tqdm = get_tqdm()
     for i in tqdm(range(1, page_num), leave=False):
-        params.update({"from": i * 31})
-        r = requests.get(url, params=params)
+        params.update({"from": i * _SINA_MAC_PAGE_SIZE})
+        r = http.get(url, params=params)
         data_text = r.text
-        data_json = demjson.decode(data_text[data_text.find("{") : -3])
+        data_json = jsonish.loads(data_text[data_text.find("{") : -3])
         temp_df = pd.DataFrame(data_json["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
     big_df.columns = [item[1] for item in data_json["config"]["all"]]
-    big_df.sort_values(by=["统计月份"], ignore_index=True, inplace=True)
+    big_df = big_df.sort_values(by=["统计月份"], ignore_index=True)
     big_df["零售商品价格指数"] = pd.to_numeric(
         big_df["零售商品价格指数"], errors="coerce"
     )
@@ -3720,26 +3133,40 @@ def macro_china_real_estate() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params, headers=headers)
+    r = http.get(url, params=params, headers=headers)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params, headers=headers)
+        r = http.get(url, params=params, headers=headers)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
-    big_df.columns = [
-        "日期",
-        "最新值",
-        "涨跌幅",
-        "近3月涨跌幅",
-        "近6月涨跌幅",
-        "近1年涨跌幅",
-        "近2年涨跌幅",
-        "近3年涨跌幅",
+    big_df = big_df.rename(
+        columns={
+            "REPORT_DATE": "日期",
+            "INDICATOR_VALUE": "最新值",
+            "CHANGE_RATE": "涨跌幅",
+            "CHANGERATE_3M": "近3月涨跌幅",
+            "CHANGERATE_6M": "近6月涨跌幅",
+            "CHANGERATE_1Y": "近1年涨跌幅",
+            "CHANGERATE_2Y": "近2年涨跌幅",
+            "CHANGERATE_3Y": "近3年涨跌幅",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "最新值",
+            "涨跌幅",
+            "近3月涨跌幅",
+            "近6月涨跌幅",
+            "近1年涨跌幅",
+            "近2年涨跌幅",
+            "近3年涨跌幅",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"], errors="coerce").dt.date
     big_df["最新值"] = pd.to_numeric(big_df["最新值"], errors="coerce")
@@ -3749,112 +3176,70 @@ def macro_china_real_estate() -> pd.DataFrame:
     big_df["近1年涨跌幅"] = pd.to_numeric(big_df["近1年涨跌幅"], errors="coerce")
     big_df["近2年涨跌幅"] = pd.to_numeric(big_df["近2年涨跌幅"], errors="coerce")
     big_df["近3年涨跌幅"] = pd.to_numeric(big_df["近3年涨跌幅"], errors="coerce")
-    big_df.sort_values(by=["日期"], inplace=True)
-    big_df.drop_duplicates(inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(by=["日期"])
+    big_df = big_df.drop_duplicates()
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
 if __name__ == "__main__":
     # 企业商品价格指数
-    macro_china_qyspjg_df = macro_china_qyspjg()
-    print(macro_china_qyspjg_df)
+    macro_china_cgpi_df = macro_china_cgpi()
+    print(macro_china_cgpi_df)
 
     # 外商直接投资数据
     macro_china_fdi_df = macro_china_fdi()
     print(macro_china_fdi_df)
 
     # 社会融资规模增量
-    macro_china_shrzgm_df = macro_china_shrzgm()
-    print(macro_china_shrzgm_df)
+    macro_china_social_financing_df = macro_china_social_financing()
+    print(macro_china_social_financing_df)
 
     # 城镇调查失业率
     macro_china_urban_unemployment_df = macro_china_urban_unemployment()
     print(macro_china_urban_unemployment_df)
 
     # 金十数据中心-经济指标-中国-国民经济运行状况-经济状况-中国GDP年率报告
-    macro_china_gdp_yearly_df = macro_china_gdp_yearly()
-    print(macro_china_gdp_yearly_df)
 
     # 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国CPI年率报告
-    macro_china_cpi_yearly_df = macro_china_cpi_yearly()
-    print(macro_china_cpi_yearly_df)
 
     # 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国CPI月率报告
-    macro_china_cpi_monthly_df = macro_china_cpi_monthly()
-    print(macro_china_cpi_monthly_df)
 
     # 金十数据中心-经济指标-中国-国民经济运行状况-物价水平-中国PPI年率报告
-    macro_china_ppi_yearly_df = macro_china_ppi_yearly()
-    print(macro_china_ppi_yearly_df)
 
     # 金十数据中心-经济指标-中国-贸易状况-以美元计算出口年率报告
-    macro_china_exports_yoy_df = macro_china_exports_yoy()
-    print(macro_china_exports_yoy_df)
 
     # 金十数据中心-经济指标-中国-贸易状况-以美元计算进口年率
-    macro_china_imports_yoy_df = macro_china_imports_yoy()
-    print(macro_china_imports_yoy_df)
 
     # 金十数据中心-经济指标-中国-贸易状况-以美元计算贸易帐（亿美元）
-    macro_china_trade_balance_df = macro_china_trade_balance()
-    print(macro_china_trade_balance_df)
 
     # 金十数据中心-经济指标-中国-产业指标-规模以上工业增加值年率
-    macro_china_industrial_production_yoy_df = macro_china_industrial_production_yoy()
-    print(macro_china_industrial_production_yoy_df)
 
     # 金十数据中心-经济指标-中国-产业指标-官方制造业PMI
-    macro_china_pmi_yearly_df = macro_china_pmi_yearly()
-    print(macro_china_pmi_yearly_df)
 
     # 金十数据中心-经济指标-中国-产业指标-财新制造业PMI终值
-    macro_china_cx_pmi_yearly_df = macro_china_cx_pmi_yearly()
-    print(macro_china_cx_pmi_yearly_df)
 
     # 金十数据中心-经济指标-中国-产业指标-财新服务业PMI
-    macro_china_cx_services_pmi_yearly_df = macro_china_cx_services_pmi_yearly()
-    print(macro_china_cx_services_pmi_yearly_df)
 
     # 金十数据中心-经济指标-中国-产业指标-中国官方非制造业PMI
-    macro_china_non_man_pmi_df = macro_china_non_man_pmi()
-    print(macro_china_non_man_pmi_df)
 
     # 金十数据中心-经济指标-中国-金融指标-外汇储备（亿美元）
-    macro_china_fx_reserves_yearly_df = macro_china_fx_reserves_yearly()
-    print(macro_china_fx_reserves_yearly_df)
 
     # 金十数据中心-经济指标-中国-金融指标-M2货币供应年率
-    macro_china_m2_yearly_df = macro_china_m2_yearly()
-    print(macro_china_m2_yearly_df)
 
     # 金十数据中心-经济指标-中国-金融指标-上海银行业同业拆借报告
-    macro_china_shibor_all_df = macro_china_shibor_all()
-    print(macro_china_shibor_all_df)
 
     # 金十数据中心-经济指标-中国-金融指标-人民币香港银行同业拆息
-    macro_china_hk_market_info_df = macro_china_hk_market_info()
-    print(macro_china_hk_market_info_df)
 
     # 金十数据中心-经济指标-中国-其他-中国日度沿海六大电库存数据
-    macro_china_daily_energy_df = macro_china_daily_energy()
-    print(macro_china_daily_energy_df)
 
     # 金十数据中心-经济指标-中国-其他-中国人民币汇率中间价报告
-    macro_china_rmb_df = macro_china_rmb()
-    print(macro_china_rmb_df)
 
     # 金十数据中心-经济指标-中国-其他-深圳融资融券报告
-    macro_china_market_margin_sz_df = macro_china_market_margin_sz()
-    print(macro_china_market_margin_sz_df)
 
     # 金十数据中心-经济指标-中国-其他-上海融资融券报告
-    macro_china_market_margin_sh_df = macro_china_market_margin_sh()
-    print(macro_china_market_margin_sh_df)
 
     # 金十数据中心-经济指标-中国-其他-上海黄金交易所报告
-    macro_china_au_report_df = macro_china_au_report()
-    print(macro_china_au_report_df)
 
     # 中国-新房价指数
     macro_china_new_house_price_df = macro_china_new_house_price()
@@ -3873,14 +3258,14 @@ if __name__ == "__main__":
     print(macro_china_new_financial_credit_df)
 
     # 中国-外汇和黄金储备
-    macro_china_fx_gold_df = macro_china_fx_gold()
-    print(macro_china_fx_gold_df)
+    macro_china_fx_gold_em_df = macro_china_fx_gold_em()
+    print(macro_china_fx_gold_em_df)
 
     macro_china_stock_market_cap_df = macro_china_stock_market_cap()
     print(macro_china_stock_market_cap_df)
 
-    macro_china_money_supply_df = macro_china_money_supply()
-    print(macro_china_money_supply_df)
+    macro_china_money_supply_em_df = macro_china_money_supply_em()
+    print(macro_china_money_supply_em_df)
 
     macro_china_cpi_df = macro_china_cpi()
     print(macro_china_cpi_df)
@@ -3894,26 +3279,26 @@ if __name__ == "__main__":
     macro_china_pmi_df = macro_china_pmi()
     print(macro_china_pmi_df)
 
-    macro_china_gdzctz_df = macro_china_gdzctz()
-    print(macro_china_gdzctz_df)
+    macro_china_fixed_asset_investment_df = macro_china_fixed_asset_investment()
+    print(macro_china_fixed_asset_investment_df)
 
-    macro_china_hgjck_df = macro_china_hgjck()
-    print(macro_china_hgjck_df)
+    macro_china_customs_trade_df = macro_china_customs_trade()
+    print(macro_china_customs_trade_df)
 
-    macro_china_czsr_df = macro_china_czsr()
-    print(macro_china_czsr_df)
+    macro_china_fiscal_revenue_df = macro_china_fiscal_revenue()
+    print(macro_china_fiscal_revenue_df)
 
-    macro_china_whxd_df = macro_china_whxd()
-    print(macro_china_whxd_df)
+    macro_china_fx_loan_df = macro_china_fx_loan()
+    print(macro_china_fx_loan_df)
 
-    macro_china_wbck_df = macro_china_wbck()
-    print(macro_china_wbck_df)
+    macro_china_deposit_df = macro_china_deposit()
+    print(macro_china_deposit_df)
 
-    macro_china_xfzxx_df = macro_china_xfzxx()
-    print(macro_china_xfzxx_df)
+    macro_china_consumer_confidence_df = macro_china_consumer_confidence()
+    print(macro_china_consumer_confidence_df)
 
-    macro_china_gyzjz_df = macro_china_gyzjz
-    print(macro_china_gyzjz_df)
+    macro_china_industrial_value_added_df = macro_china_industrial_value_added
+    print(macro_china_industrial_value_added_df)
 
     macro_china_reserve_requirement_ratio_df = macro_china_reserve_requirement_ratio()
     print(macro_china_reserve_requirement_ratio_df)
@@ -3945,11 +3330,11 @@ if __name__ == "__main__":
     macro_china_insurance_df = macro_china_insurance()
     print(macro_china_insurance_df)
 
-    macro_china_supply_of_money_df = macro_china_supply_of_money()
-    print(macro_china_supply_of_money_df)
+    macro_china_money_supply_sina_df = macro_china_money_supply_sina()
+    print(macro_china_money_supply_sina_df)
 
-    macro_china_foreign_exchange_gold_df = macro_china_foreign_exchange_gold()
-    print(macro_china_foreign_exchange_gold_df)
+    macro_china_fx_gold_sina_df = macro_china_fx_gold_sina()
+    print(macro_china_fx_gold_sina_df)
 
     macro_china_retail_price_index_df = macro_china_retail_price_index()
     print(macro_china_retail_price_index_df)
@@ -3968,3 +3353,48 @@ if __name__ == "__main__":
 
     macro_shipping_bcti_df = macro_shipping_bcti()
     print(macro_shipping_bcti_df)
+
+    macro_china_bank_financing_df = macro_china_bank_financing()
+    print(macro_china_bank_financing_df)
+
+    macro_china_insurance_income_df = macro_china_insurance_income()
+    print(macro_china_insurance_income_df)
+
+    macro_china_mobile_number_df = macro_china_mobile_number()
+    print(macro_china_mobile_number_df)
+
+    macro_china_vegetable_basket_df = macro_china_vegetable_basket()
+    print(macro_china_vegetable_basket_df)
+
+    macro_china_agricultural_product_df = macro_china_agricultural_product()
+    print(macro_china_agricultural_product_df)
+
+    macro_china_agricultural_index_df = macro_china_agricultural_index()
+    print(macro_china_agricultural_index_df)
+
+    macro_china_energy_index_df = macro_china_energy_index()
+    print(macro_china_energy_index_df)
+
+    macro_china_commodity_price_index_df = macro_china_commodity_price_index()
+    print(macro_china_commodity_price_index_df)
+
+    macro_china_yw_electronic_index_df = macro_china_yw_electronic_index()
+    print(macro_china_yw_electronic_index_df)
+
+    macro_china_construction_index_df = macro_china_construction_index()
+    print(macro_china_construction_index_df)
+
+    macro_china_construction_price_index_df = macro_china_construction_price_index()
+    print(macro_china_construction_price_index_df)
+
+    macro_china_lpi_index_df = macro_china_lpi_index()
+    print(macro_china_lpi_index_df)
+
+    macro_china_bdti_index_df = macro_china_bdti_index()
+    print(macro_china_bdti_index_df)
+
+    macro_china_bsi_index_df = macro_china_bsi_index()
+    print(macro_china_bsi_index_df)
+
+    macro_china_industrial_value_added_df = macro_china_industrial_value_added()
+    print(macro_china_industrial_value_added_df)

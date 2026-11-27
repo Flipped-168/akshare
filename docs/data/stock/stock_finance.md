@@ -177,13 +177,13 @@ print(stock_sy_profile_em_df)
 
 描述：东方财富网-数据中心-特色数据-商誉-商誉减值预期明细
 
-限量：单次所有历史数据
+限量：单次返回指定报告期的所有数据；东方财富只保留近几期，更早的报告期会抛出 InvalidParameterError
 
 输入参数
 
 | 名称   | 类型  | 描述                      |
 |------|-----|-------------------------|
-| date | str | date="20221231"；参见网页选项 |
+| date | str | date="20251231"；报告期，参见网页选项 |
 
 输出参数
 
@@ -209,26 +209,26 @@ print(stock_sy_profile_em_df)
 ```python
 import akshare as ak
 
-stock_sy_yq_em_df = ak.stock_sy_yq_em(date="20221231")
+stock_sy_yq_em_df = ak.stock_sy_yq_em(date="20251231")
 print(stock_sy_yq_em_df)
 ```
 
 数据示例
 
 ```
-      序号    股票代码  股票简称  ...     上年度同期净利润        公告日期  交易市场
-0      1  000010  美丽生态  ...   23458700.0  2023-04-22  深市主板
-1      2  300069  金利华电  ...  -40111200.0  2023-04-18   创业板
-2      3  000546  ST金圆  ...   86300100.0  2023-04-17  深市主板
-3      4  002636  金安国纪  ...  690190000.0  2023-04-15  深市主板
-4      5  002251   步步高  ... -184132100.0  2023-04-15  深市主板
-..   ...     ...   ...  ...          ...         ...   ...
-292  293  300452  山河药辅  ...   89253400.0  2023-01-10   创业板
-293  294  300009  安科生物  ...  206629500.0  2023-01-10   创业板
-294  295  002137   实益达  ...  -95330400.0  2023-01-10  深市主板
-295  296  000576  甘化科工  ...   31860000.0  2023-01-06  深市主板
-296  297  002111  威海广泰  ...   67754400.0  2022-10-29  深市主板
-[297 rows x 14 columns]
+        序号    股票代码  股票简称  ...     上年度同期净利润        公告日期  交易市场
+0        1  603313   梦百合  ... -151420300.0  2026-04-29  沪市主板
+1        2  603313   梦百合  ... -151420300.0  2026-04-29  沪市主板
+2        3  603313   梦百合  ... -151420300.0  2026-04-29  沪市主板
+3        4  603313   梦百合  ... -151420300.0  2026-04-29  沪市主板
+4        5  603313   梦百合  ... -151420300.0  2026-04-29  沪市主板
+...    ...     ...   ...  ...          ...         ...   ...
+2434  2435  002757  南兴股份  ... -175148100.0  2026-01-06  深市主板
+2435  2436  002757  南兴股份  ... -175148100.0  2026-01-06  深市主板
+2436  2437  002757  南兴股份  ... -175148100.0  2026-01-06  深市主板
+2437  2438  002757  南兴股份  ... -175148100.0  2026-01-06  深市主板
+2438  2439  002757  南兴股份  ... -175148100.0  2026-01-06  深市主板
+[2439 rows x 14 columns]
 ```
 
 (stock_sy_jz_em)=
@@ -240,35 +240,36 @@ print(stock_sy_yq_em_df)
 
 描述：东方财富网-数据中心-特色数据-商誉-个股商誉减值明细
 
-限量：单次返回所有历史数据
+限量：单次返回指定报告期的所有数据；东方财富只保留近几期，更早的报告期会抛出 InvalidParameterError
 
 输入参数
 
 | 名称   | 类型  | 描述                      |
 |------|-----|-------------------------|
-| date | str | date="20230331"；参见网页选项 |
+| date | str | date="20251231"；报告期，参见网页选项 |
 
 输出参数
 
-| 名称         | 类型      | 描述      |
-|------------|---------|---------|
-| 序号         | int64   | -       |
-| 股票代码       | str     | -       |
-| 股票简称       | str     | -       |
-| 商誉         | float64 | 注意单位：元 |
-| 商誉减值       | float64 | 注意单位：元 |
-| 商誉减值占净资产比例 | float64 | -       |
-| 净利润        | float64 | 注意单位：元 |
-| 商誉减值占净利润比例 | float64 | -       |
-| 公告日期       | object  | -       |
-| 交易市场       | str     | -       |
+| 名称                 | 类型    | 描述         |
+|----------------------|---------|--------------|
+| 序号                 | int64   | -            |
+| 股票代码             | str     | -            |
+| 股票简称             | str     | -            |
+| 商誉                 | float64 | 注意单位：元 |
+| 商誉减值             | float64 | 注意单位：元 |
+| 商誉占净资产比例     | float64 | -            |
+| 商誉减值占净资产比例 | float64 | -            |
+| 净利润               | float64 | 注意单位：元 |
+| 商誉减值占净利润比例 | float64 | -            |
+| 公告日期             | object  | -            |
+| 交易市场             | str     | -            |
 
 接口示例
 
 ```python
 import akshare as ak
 
-stock_sy_jz_em_df = ak.stock_sy_jz_em(date="20230331")
+stock_sy_jz_em_df = ak.stock_sy_jz_em(date="20251231")
 print(stock_sy_jz_em_df)
 ```
 
@@ -276,18 +277,18 @@ print(stock_sy_jz_em_df)
 
 ```
         序号    股票代码  股票简称  ...  商誉减值占净利润比例        公告日期  交易市场
-0        1  600587  新华医疗  ...         NaN  2023-04-28  沪市主板
-1        2  000829  天音控股  ...         NaN  2023-04-29  深市主板
-2        3  600271  航天信息  ...         NaN  2023-04-29  沪市主板
-3        4  600383  金地集团  ...         NaN  2023-04-29  沪市主板
-4        5  000917  电广传媒  ...         NaN  2023-04-28  深市主板
-    ...     ...   ...  ...         ...         ...   ...
-2446  2447  002846  英联股份  ...         NaN  2023-04-29  深市主板
-2447  2448  688625  呈和科技  ...         NaN  2023-04-25   科创板
-2448  2449  601995  中金公司  ...         NaN  2023-04-29  沪市主板
-2449  2450  002724   海洋王  ...         NaN  2023-04-28  深市主板
-2450  2451  002815  崇达技术  ...         NaN  2023-04-27  深市主板
-[2451 rows x 11 columns]
+0        1  300494  盛天网络  ...         NaN  2026-10-28   创业板
+1        2  300547  川环科技  ...         NaN  2026-10-29   创业板
+2        3  300441  鲍斯股份  ...         NaN  2026-10-27   创业板
+3        4  002749  国光股份  ...         NaN  2026-10-27  深市主板
+4        5  603508  思维列控  ...         NaN  2026-10-31  沪市主板
+...    ...     ...   ...  ...         ...         ...   ...
+2683  2684  600521  华海药业  ...         NaN  2026-10-30  沪市主板
+2684  2685  600071  凤凰光学  ...         NaN  2026-10-31  沪市主板
+2685  2686  000885  城发环境  ...         NaN  2026-10-29  深市主板
+2686  2687  600279   重庆港  ...         NaN  2026-10-29  沪市主板
+2687  2688  000301  东方盛虹  ...         NaN  2026-10-28  深市主板
+[2688 rows x 11 columns]
 ```
 
 (stock_sy_em)=
@@ -299,13 +300,13 @@ print(stock_sy_jz_em_df)
 
 描述：东方财富网-数据中心-特色数据-商誉-个股商誉明细
 
-限量：单次返回所有历史数据
+限量：单次返回指定报告期的所有数据；东方财富只保留近几期，更早的报告期会抛出 InvalidParameterError
 
 输入参数
 
 | 名称   | 类型  | 描述                      |
 |------|-----|-------------------------|
-| date | str | date="20240630"；参见网页选项 |
+| date | str | date="20251231"；报告期，参见网页选项 |
 
 输出参数
 
@@ -327,26 +328,26 @@ print(stock_sy_jz_em_df)
 ```python
 import akshare as ak
 
-stock_sy_em_df = ak.stock_sy_em(date="20240630")
+stock_sy_em_df = ak.stock_sy_em(date="20251231")
 print(stock_sy_em_df)
 ```
 
 数据示例
 
 ```
-     序号    股票代码  股票简称  ...      上年商誉    公告日期  交易市场
-0        1  688799  华纳药厂  ...  3.238198e+07  2024-08-31   科创板
-1        2  688665  四方光电  ...           NaN  2024-08-31   科创板
-2        3  688601   力芯微  ...  8.354801e+06  2024-08-31   科创板
-3        4  688599  天合光能  ...  1.542976e+08  2024-08-31   科创板
-4        5  688559   海目星  ...           NaN  2024-08-31   科创板
+        序号    股票代码  股票简称  ...          上年商誉        公告日期  交易市场
+0        1  002783  凯龙股份  ...  1.771360e+08  2026-11-10  深市主板
+1        2  688485  九州一轨  ...  4.365897e+06  2026-11-07   科创板
+2        3  603956   威派格  ...  1.101665e+08  2026-11-07  沪市主板
+3        4  603728  鸣志电器  ...  5.255374e+08  2026-11-07  沪市主板
+4        5  600337  ST美克  ...  4.307859e+07  2026-11-07  沪市主板
 ...    ...     ...   ...  ...           ...         ...   ...
-2630  2631  000990  诚志股份  ...  6.754695e+09  2024-07-26  深市主板
-2631  2632  601231  环旭电子  ...  6.090252e+08  2024-07-25  沪市主板
-2632  2633  603668  天马科技  ...  1.170249e+08  2024-07-23  沪市主板
-2633  2634  002245  蔚蓝锂芯  ...  5.973838e+08  2024-07-23  深市主板
-2634  2635  002648  卫星化学  ...  4.439731e+07  2024-07-18  深市主板
-[2635 rows x 10 columns]
+2683  2684  300018  中元股份  ...  6.216392e+06  2026-10-16   创业板
+2684  2685  002460  赣锋锂业  ...  1.820106e+08  2026-10-16  深市主板
+2685  2686  002256  兆新股份  ...  4.387902e+06  2026-10-16  深市主板
+2686  2687  002107  沃华医药  ...  3.250866e+07  2026-10-13  深市主板
+2687  2688  688613  奥精医疗  ...  2.461856e+07  2026-08-29   科创板
+[2688 rows x 10 columns]
 ```
 
 (stock_sy_hy_em)=
@@ -358,13 +359,13 @@ print(stock_sy_em_df)
 
 描述：东方财富网-数据中心-特色数据-商誉-行业商誉
 
-限量：单次返回所有历史数据
+限量：单次返回指定报告期的所有数据；东方财富只保留近几期，更早的报告期会抛出 InvalidParameterError
 
 输入参数
 
 | 名称   | 类型  | 描述                      |
 |------|-----|-------------------------|
-| date | str | date="20240930"；参见网页选项 |
+| date | str | date="20251231"；报告期，参见网页选项 |
 
 输出参数
 
@@ -382,32 +383,32 @@ print(stock_sy_em_df)
 ```python
 import akshare as ak
 
-stock_sy_hy_em_df = ak.stock_sy_hy_em(date="20240930")
+stock_sy_hy_em_df = ak.stock_sy_hy_em(date="20251231")
 print(stock_sy_hy_em_df)
 ```
 
 数据示例
 
 ```
-     行业名称  公司家数  商誉规模    净资产  商誉规模占净资产规模比例   净利润规模
-0      游戏    22  3.021155e+10  1.206944e+11      0.250314  8.439657e+09
-1      教育    11  3.216185e+09  1.383355e+10      0.232492  5.010300e+08
-2   房地产服务    12  8.534555e+09  4.474023e+10      0.190758  3.724827e+07
-3    航空机场     3  1.397192e+10  8.271383e+10      0.168919  3.396607e+09
-4    医药商业    25  4.362616e+10  2.754810e+11      0.158364  1.496122e+10
-..    ...   ...           ...           ...           ...           ...
-81   工程建设    44  1.700281e+10  3.263842e+12      0.005209  1.297234e+11
-82   钢铁行业    18  1.975099e+09  4.997408e+11      0.003952  1.588223e+10
-83   煤炭行业    12  1.658931e+09  5.478767e+11      0.003028  3.957996e+10
-84   化纤行业    11  4.119727e+08  1.538797e+11      0.002677  8.734288e+09
-85     银行    12  3.267882e+10  1.433628e+13      0.002279  1.027638e+12
-[86 rows x 6 columns]
+       行业名称  公司家数          商誉规模           净资产  商誉规模占净资产规模比例         净利润规模
+0      酒店餐饮     6  1.645721e+10  3.109089e+10      0.529326  1.501835e+09
+1     房地产服务    10  8.122450e+09  2.850835e+10      0.284915 -5.501429e+09
+2      数字媒体     6  6.453455e+09  2.295229e+10      0.281168 -2.163490e+09
+3        教育    10  2.495570e+09  1.191304e+10      0.209482  1.950749e+08
+4     专业连锁Ⅱ     5  3.074601e+09  1.531362e+10      0.200776  7.007400e+08
+..      ...   ...           ...           ...           ...           ...
+122    铁路公路    16  1.162938e+09  4.498898e+11      0.002585  1.940932e+10
+123  非金属材料Ⅱ     2  3.140350e+07  1.322692e+10      0.002374  8.999954e+08
+124     焦炭Ⅱ     4  8.108389e+07  4.185389e+10      0.001937 -2.653120e+09
+125     林业Ⅱ     1  3.008985e+06  1.758396e+09      0.001711 -1.129790e+08
+126   航海装备Ⅱ     3  1.456497e+08  1.525475e+11      0.000955  7.832597e+09
+[127 rows x 6 columns]
 ```
 
-(news_report_time_baidu)=
+(stock_calendar_report_baidu)=
 ## 财报发行
 
-接口：news_report_time_baidu
+接口：stock_calendar_report_baidu
 
 目标地址：https://gushitong.baidu.com/calendar
 
@@ -424,20 +425,23 @@ print(stock_sy_hy_em_df)
 
 输出参数
 
-| 名称   | 类型     | 描述  |
-|------|--------|-----|
-| 股票代码 | str    |     |
-| 交易所  | str    |     |
-| 股票简称 | str    |     |
-| 财报期  | str    |     |
+| 名称     | 类型   | 描述 |
+|----------|--------|------|
+| 股票代码 | str    |      |
+| 股票简称 | str    |      |
+| 交易所   | str    |      |
+| 财报类型 | str    | -    |
+| 发布时间 | str    | -    |
+| 市值     | int64  | -    |
+| 发布日期 | object | -    |
 
 接口示例
 
 ```python
 import akshare as ak
 
-news_report_time_baidu_df = ak.news_report_time_baidu(date="20241107")
-print(news_report_time_baidu_df)
+stock_calendar_report_baidu_df = ak.stock_calendar_report_baidu(date="20241107")
+print(stock_calendar_report_baidu_df)
 ```
 
 数据示例
@@ -544,26 +548,24 @@ print(stock_yjbb_em_df)
 
 输出参数
 
-| 名称          | 类型     | 描述  |
-|-------------|--------|-----|
-| 序号          | int64  | -   |
-| 股票代码        | str    | -   |
-| 股票简称        | str    | -   |
-| 每股收益        | float64| -   |
-| 营业收入-营业收入   | float64| -   |
-| 营业收入-去年同期   | float64| -   |
-| 营业收入-同比增长   | str    | -   |
-| 营业收入-季度环比增长 | float64| -   |
-| 净利润-净利润     | float64| -   |
-| 净利润-去年同期    | float64| -   |
-| 净利润-同比增长    | str    | -   |
-| 净利润-季度环比增长  | float64| -   |
-| 每股净资产       | float64| -   |
-| 净资产收益率      | float64| -   |
-| 所处行业        | str    | -   |
-| 公告日期        | object | -   |
-| 市场板块        | str    | -   |
-| 证券类型        | str    | -   |
+| 名称                  | 类型    | 描述 |
+|-----------------------|---------|------|
+| 序号                  | int64   | -    |
+| 股票代码              | str     | -    |
+| 股票简称              | str     | -    |
+| 每股收益              | float64 | -    |
+| 营业收入-营业收入     | float64 | -    |
+| 营业收入-去年同期     | float64 | -    |
+| 营业收入-同比增长     | str     | -    |
+| 营业收入-季度环比增长 | float64 | -    |
+| 净利润-净利润         | float64 | -    |
+| 净利润-去年同期       | float64 | -    |
+| 净利润-同比增长       | str     | -    |
+| 净利润-季度环比增长   | float64 | -    |
+| 每股净资产            | float64 | -    |
+| 净资产收益率          | float64 | -    |
+| 所处行业              | str     | -    |
+| 公告日期              | object  | -    |
 
 接口示例
 
@@ -1142,65 +1144,65 @@ print(stock_share_change_cninfo_df)
 
 输出参数
 
-| 名称           | 类型         | 描述  |
-|--------------|------------|-----|
-| 记录标识         | int64      | -   |
-| 证券简称         | str        | -   |
-| 停牌起始日        | object     | -   |
-| 上市公告日期       | object     | -   |
-| 配股缴款起始日      | object     | -   |
-| 可转配股数量       | float64    | -   |
-| 停牌截止日        | object     | -   |
-| 实际配股数量       | float64    | -   |
-| 配股价格         | float64    | -   |
-| 配股比例         | float64    | -   |
-| 配股前总股本       | float64    | -   |
-| 每股配权转让费（元）   | float64    | -   |
-| 法人股实配数量      | float64    | -   |
-| 实际募资净额       | float64    | -   |
-| 大股东认购方式      | str        | -   |
-| 其他配售简称       | object     | -   |
-| 发行方式         | str        | -   |
-| 配股失败，退还申购款日期 | object     | -   |
-| 除权基准日        | object     | -   |
-| 预计发行费用       | float64    | -   |
-| 配股发行结果公告日    | object     | -   |
-| 证券代码         | str        | -   |
-| 配股权证交易截止日    | datetime64 | -   |
-| 其他股份实配数量     | float64    | -   |
-| 国家股实配数量      | float64    | -   |
-| 委托单位         | object     | -   |
-| 公众获转配数量      | float64    | -   |
-| 其他配售代码       | object     | -   |
-| 配售对象         | str        | -   |
-| 配股权证交易起始日    | datetime64 | -   |
-| 资金到账日        | datetime64 | -   |
-| 机构名称         | str        | -   |
-| 股权登记日        | object     | -   |
-| 实际募资总额       | float64    | -   |
-| 预计募集资金       | float64    | -   |
-| 大股东认购数量      | float64    | -   |
-| 公众股实配数量      | float64    | -   |
-| 转配股实配数量      | float64    | -   |
-| 承销费用         | float64    | -   |
-| 法人获转配数量      | float64    | -   |
-| 配股后流通股本      | float64    | -   |
-| 股票类别         | str        | -   |
-| 公众配售简称       | str        | -   |
-| 发行方式编码       | str        | -   |
-| 承销方式         | str        | -   |
-| 公告日期         | object     | -   |
-| 配股上市日        | object     | -   |
-| 配股缴款截止日      | object     | -   |
-| 承销余额（股）      | float64    | -   |
-| 预计配股数量       | float64    | -   |
-| 配股后总股本       | float64    | -   |
-| 职工股实配数量      | float64    | -   |
-| 承销方式编码       | str        | -   |
-| 发行费用总额       | float64    | -   |
-| 配股前流通股本      | float64    | -   |
-| 股票类别编码       | str        | -   |
-| 公众配售代码       | str        | -   |
+| 名称                     | 类型       | 描述 |
+|--------------------------|------------|------|
+| 记录标识                 | int64      | -    |
+| 证券简称                 | str        | -    |
+| 停牌起始日               | object     | -    |
+| 上市公告日期             | object     | -    |
+| 配股缴款起始日           | object     | -    |
+| 可转配股数量             | float64    | -    |
+| 停牌截止日               | object     | -    |
+| 实际配股数量             | float64    | -    |
+| 配股价格                 | float64    | -    |
+| 配股比例                 | float64    | -    |
+| 配股前总股本             | float64    | -    |
+| `每股配权转让费(元)`     | float64    | -    |
+| 法人股实配数量           | float64    | -    |
+| 实际募资净额             | float64    | -    |
+| 大股东认购方式           | str        | -    |
+| 其他配售简称             | object     | -    |
+| 发行方式                 | str        | -    |
+| 配股失败，退还申购款日期 | object     | -    |
+| 除权基准日               | object     | -    |
+| 预计发行费用             | float64    | -    |
+| 配股发行结果公告日       | object     | -    |
+| 证券代码                 | str        | -    |
+| 配股权证交易截止日       | datetime64 | -    |
+| 其他股份实配数量         | float64    | -    |
+| 国家股实配数量           | float64    | -    |
+| 委托单位                 | object     | -    |
+| 公众获转配数量           | float64    | -    |
+| 其他配售代码             | object     | -    |
+| 配售对象                 | str        | -    |
+| 配股权证交易起始日       | datetime64 | -    |
+| 资金到账日               | datetime64 | -    |
+| 机构名称                 | str        | -    |
+| 股权登记日               | object     | -    |
+| 实际募资总额             | float64    | -    |
+| 预计募集资金             | float64    | -    |
+| 大股东认购数量           | float64    | -    |
+| 公众股实配数量           | float64    | -    |
+| 转配股实配数量           | float64    | -    |
+| 承销费用                 | float64    | -    |
+| 法人获转配数量           | float64    | -    |
+| 配股后流通股本           | float64    | -    |
+| 股票类别                 | str        | -    |
+| 公众配售简称             | str        | -    |
+| 发行方式编码             | str        | -    |
+| 承销方式                 | str        | -    |
+| 公告日期                 | object     | -    |
+| 配股上市日               | object     | -    |
+| 配股缴款截止日           | object     | -    |
+| `承销余额(股)`           | float64    | -    |
+| 预计配股数量             | float64    | -    |
+| 配股后总股本             | float64    | -    |
+| 职工股实配数量           | float64    | -    |
+| 承销方式编码             | str        | -    |
+| 发行费用总额             | float64    | -    |
+| 配股前流通股本           | float64    | -    |
+| 股票类别编码             | str        | -    |
+| 公众配售代码             | str        | -    |
 
 接口示例
 
@@ -1611,8 +1613,8 @@ print(stock_xjll_em_df)
 
 | 名称     | 类型  | 描述                                                  |
 |--------|-----|-----------------------------------------------------|
-| stock  | str | stock="sh600600"；带市场标识的股票代码                        |
-| symbol | str | symbol="现金流量表"; choice of {"资产负债表", "利润表", "现金流量表"} |
+| symbol  | str | symbol="sh600600"；带市场标识的股票代码                        |
+| indicator | str | indicator="现金流量表"; choice of {"资产负债表", "利润表", "现金流量表"} |
 
 输出参数
 
@@ -1629,7 +1631,7 @@ print(stock_xjll_em_df)
 ```python
 import akshare as ak
 
-stock_financial_report_sina_df = ak.stock_financial_report_sina(stock="sh600600", symbol="资产负债表")
+stock_financial_report_sina_df = ak.stock_financial_report_sina(symbol="sh600600", indicator="资产负债表")
 print(stock_financial_report_sina_df)
 ```
 
@@ -2092,14 +2094,14 @@ print(stock_cash_flow_sheet_by_quarterly_em_df)
 
 ### 财务报表-同花顺
 
-(stock_financial_debt_new_ths)=
+(stock_balance_sheet_ths)=
 #### 资产负债表
 
-接口：stock_financial_debt_new_ths
+接口：stock_balance_sheet_ths
 
 目标地址：https://basic.10jqka.com.cn/astockpc/astockmain/index.html#/financen?code=000063
 
-描述：同花顺-财务指标-资产负债表；替换 stock_financial_debt_ths 接口
+描述：同花顺-财务指标-资产负债表
 
 限量：单次获取资产负债表所有历史数据
 
@@ -2130,8 +2132,8 @@ print(stock_cash_flow_sheet_by_quarterly_em_df)
 ```python
 import akshare as ak
 
-stock_financial_debt_new_ths_df = ak.stock_financial_debt_new_ths(symbol="000063", indicator="一季度")
-print(stock_financial_debt_new_ths_df)
+stock_balance_sheet_ths_df = ak.stock_balance_sheet_ths(symbol="000063", indicator="一季度")
+print(stock_balance_sheet_ths_df)
 ```
 
 数据示例
@@ -2152,14 +2154,14 @@ print(stock_financial_debt_new_ths_df)
 [2164 rows x 10 columns]
 ```
 
-(stock_financial_benefit_new_ths)=
+(stock_profit_sheet_ths)=
 #### 利润表
 
-接口：stock_financial_benefit_new_ths
+接口：stock_profit_sheet_ths
 
 目标地址：https://basic.10jqka.com.cn/astockpc/astockmain/index.html#/financen?code=000063
 
-描述：同花顺-财务指标-利润表；替换 stock_financial_benefit_ths 接口
+描述：同花顺-财务指标-利润表
 
 限量：单次获取利润表所有历史数据
 
@@ -2190,8 +2192,8 @@ print(stock_financial_debt_new_ths_df)
 ```python
 import akshare as ak
 
-stock_financial_benefit_new_ths_df = ak.stock_financial_benefit_new_ths(symbol="000063", indicator="按报告期")
-print(stock_financial_benefit_new_ths_df)
+stock_profit_sheet_ths_df = ak.stock_profit_sheet_ths(symbol="000063", indicator="按报告期")
+print(stock_profit_sheet_ths_df)
 ```
 
 数据示例
@@ -2212,14 +2214,14 @@ print(stock_financial_benefit_new_ths_df)
 [2550 rows x 10 columns]
 ```
 
-(stock_financial_cash_new_ths)=
+(stock_cash_flow_sheet_ths)=
 #### 现金流量表
 
-接口：stock_financial_cash_new_ths
+接口：stock_cash_flow_sheet_ths
 
 目标地址：https://basic.10jqka.com.cn/astockpc/astockmain/index.html#/financen?code=000063
 
-描述：同花顺-财务指标-现金流量表；替换 stock_financial_cash_ths 接口
+描述：同花顺-财务指标-现金流量表
 
 限量：单次获取现金流量表所有历史数据
 
@@ -2250,8 +2252,8 @@ print(stock_financial_benefit_new_ths_df)
 ```python
 import akshare as ak
 
-stock_financial_cash_new_ths_df = ak.stock_financial_cash_new_ths(symbol="000063", indicator="按年度")
-print(stock_financial_cash_new_ths_df)
+stock_cash_flow_sheet_ths_df = ak.stock_cash_flow_sheet_ths(symbol="000063", indicator="按年度")
+print(stock_cash_flow_sheet_ths_df)
 ```
 
 数据示例
@@ -2504,49 +2506,49 @@ print(stock_cash_flow_sheet_by_report_delisted_em_df)
 
 | 名称        | 类型  | 描述                                                  |
 |-----------|-----|-----------------------------------------------------|
-| stock     | str | stock="00700"；股票代码                                 |
-| symbol    | str | symbol="现金流量表"; choice of {"资产负债表", "利润表", "现金流量表"} |
-| indicator | str | indicator="年度"; choice of {"年度", "报告期"}             |
+| symbol     | str | symbol="00700"；股票代码                                 |
+| indicator    | str | indicator="现金流量表"; choice of {"资产负债表", "利润表", "现金流量表"} |
+| period | str | period="年度"; choice of {"年度", "报告期"}             |
 
 输出参数
 
-| 名称                 | 类型      | 描述 |
-|--------------------|---------|----|
-| SECUCODE           | str     | -  |
-| SECURITY_CODE      | str     | -  |
-| SECURITY_NAME_ABBR | str     | -  |
-| ORG_CODE           | str     | -  |
-| REPORT_DATE        | str     | -  |
-| DATE_TYPE_CODE     | str     | -  |
-| FISCAL_YEAR        | str     | -  |
-| STD_ITEM_CODE      | str     | -  |
-| STD_ITEM_NAME      | str     | -  |
-| AMOUNT             | float64 | -  |
-| STD_REPORT_DATE    | str     | -  |
+| 名称      | 类型      | 描述       |
+|---------|---------|----------|
+| 证券代码    | str     | 带 .HK 后缀 |
+| 股票代码    | str     | -        |
+| 股票简称    | str     | -        |
+| 机构代码    | str     | -        |
+| 报告期     | str     | -        |
+| 报告期类型代码 | str     | -        |
+| 财年截止日   | str     | -        |
+| 项目代码    | str     | -        |
+| 项目名称    | str     | -        |
+| 金额      | float64 | 注意单位：元   |
+| 标准报告期   | str     | -        |
 
 ```python
 import akshare as ak
 
-stock_financial_hk_report_em_df = ak.stock_financial_hk_report_em(stock="00700", symbol="资产负债表", indicator="年度")
+stock_financial_hk_report_em_df = ak.stock_financial_hk_report_em(symbol="00700", indicator="资产负债表", period="年度")
 print(stock_financial_hk_report_em_df)
 ```
 
 数据示例
 
 ```
-     SECUCODE SECURITY_CODE  ...        AMOUNT      STD_REPORT_DATE
-0    00700.HK         00700  ...  5.397800e+10  2022-12-31 00:00:00
-1    00700.HK         00700  ...  5.590000e+08  2022-12-31 00:00:00
-2    00700.HK         00700  ...  1.618020e+11  2022-12-31 00:00:00
-3    00700.HK         00700  ...  1.804600e+10  2022-12-31 00:00:00
-4    00700.HK         00700  ...  9.229000e+09  2022-12-31 00:00:00
-..        ...           ...  ...           ...                  ...
-965  00700.HK         00700  ...  4.817800e+07  2001-12-31 00:00:00
-966  00700.HK         00700  ...  4.832400e+07  2001-12-31 00:00:00
-967  00700.HK         00700  ...  4.832400e+07  2001-12-31 00:00:00
-968  00700.HK         00700  ...  4.832400e+07  2001-12-31 00:00:00
-969  00700.HK         00700  ...  6.554200e+07  2001-12-31 00:00:00
-[970 rows x 11 columns]
+          证券代码   股票代码  股票简称  ...       项目名称            金额                标准报告期
+0     00700.HK  00700  腾讯控股  ...    物业厂房及设备  1.499050e+11  2025-12-31 00:00:00
+1     00700.HK  00700  腾讯控股  ...       投资物业  9.500000e+08  2025-12-31 00:00:00
+2     00700.HK  00700  腾讯控股  ...       无形资产  2.059990e+11  2025-12-31 00:00:00
+3     00700.HK  00700  腾讯控股  ...      土地使用权  2.233900e+10  2025-12-31 00:00:00
+4     00700.HK  00700  腾讯控股  ...       在建工程  9.670000e+09  2025-12-31 00:00:00
+...        ...    ...   ...  ...        ...           ...                  ...
+1119  00700.HK  00700  腾讯控股  ...         储备  4.817800e+07  2001-12-31 00:00:00
+1120  00700.HK  00700  腾讯控股  ...       股东权益  4.832400e+07  2001-12-31 00:00:00
+1121  00700.HK  00700  腾讯控股  ...        总权益  4.832400e+07  2001-12-31 00:00:00
+1122  00700.HK  00700  腾讯控股  ...  总权益及非流动负债  4.832400e+07  2001-12-31 00:00:00
+1123  00700.HK  00700  腾讯控股  ...    总权益及总负债  6.554200e+07  2001-12-31 00:00:00
+[1124 rows x 11 columns]
 ```
 
 (stock_financial_us_report_em)=
@@ -2564,48 +2566,47 @@ print(stock_financial_hk_report_em_df)
 
 | 名称        | 类型  | 描述                                                    |
 |-----------|-----|-------------------------------------------------------|
-| stock     | str | stock="TSLA"；股票代码，比如 BRK.A 需修改为 BRK_A 再获取           |
-| symbol    | str | symbol="资产负债表"; choice of {"资产负债表", "综合损益表", "现金流量表"} |
-| indicator | str | indicator="年报"; choice of {"年报", "单季报", "累计季报"}       |
+| symbol     | str | symbol="TSLA"；股票代码，比如 BRK.A 需修改为 BRK_A 再获取           |
+| indicator    | str | indicator="资产负债表"; choice of {"资产负债表", "综合损益表", "现金流量表"} |
+| period | str | period="年报"; choice of {"年报", "单季报", "累计季报"}       |
 
 输出参数
 
-| 名称                 | 类型      | 描述 |
-|--------------------|---------|----|
-| SECUCODE           | str     | -  |
-| SECURITY_CODE      | str     | -  |
-| SECURITY_NAME_ABBR | str     | -  |
-| REPORT_DATE        | str     | -  |
-| REPORT_TYPE        | str     | -  |
-| REPORT             | str     | -  |
-| STD_ITEM_CODE      | str     | -  |
-| AMOUNT             | float64 | -  |
-| ITEM_NAME          | str     | -  |
-
+| 名称    | 类型      | 描述      |
+|-------|---------|---------|
+| 证券代码  | str     | 带交易所后缀  |
+| 股票代码  | str     | -       |
+| 股票简称  | str     | -       |
+| 报告期   | str     | -       |
+| 报告类型  | str     | -       |
+| 报告期名称 | str     | -       |
+| 项目代码  | str     | -       |
+| 金额    | float64 | 注意单位：美元 |
+| 项目名称  | str     | -       |
 
 ```python
 import akshare as ak
 
-stock_financial_us_report_em_df = ak.stock_financial_us_report_em(stock="TSLA", symbol="资产负债表", indicator="年报")
+stock_financial_us_report_em_df = ak.stock_financial_us_report_em(symbol="TSLA", indicator="资产负债表", period="年报")
 print(stock_financial_us_report_em_df)
 ```
 
 数据示例
 
 ```
-    SECUCODE SECURITY_CODE  ...        AMOUNT ITEM_NAME
-0     TSLA.O          TSLA  ...  1.613900e+10  现金及现金等价物
-1     TSLA.O          TSLA  ...  1.639800e+10  现金及现金等价物
-2     TSLA.O          TSLA  ...  1.625300e+10  现金及现金等价物
-3     TSLA.O          TSLA  ...  1.757600e+10  现金及现金等价物
-4     TSLA.O          TSLA  ...  1.938400e+10  现金及现金等价物
-..       ...           ...  ...           ...       ...
-619   TSLA.O          TSLA  ...  3.670390e+08     非运算项目
-620   TSLA.O          TSLA  ...           NaN     非运算项目
-621   TSLA.O          TSLA  ...  3.192250e+08     非运算项目
-622   TSLA.O          TSLA  ...  1.011780e+08     非运算项目
-623   TSLA.O          TSLA  ...  1.011780e+08     非运算项目
-[624 rows x 9 columns]
+       证券代码  股票代码 股票简称  ...       项目代码            金额      项目名称
+0    TSLA.O  TSLA  特斯拉  ...  004001001  1.651300e+10  现金及现金等价物
+1    TSLA.O  TSLA  特斯拉  ...  004001001  1.613900e+10  现金及现金等价物
+2    TSLA.O  TSLA  特斯拉  ...  004001001  1.639800e+10  现金及现金等价物
+3    TSLA.O  TSLA  特斯拉  ...  004001001  1.625300e+10  现金及现金等价物
+4    TSLA.O  TSLA  特斯拉  ...  004001001  1.757600e+10  现金及现金等价物
+..      ...   ...  ...  ...        ...           ...       ...
+634  TSLA.O  TSLA  特斯拉  ...  004023999  3.670390e+08     非运算项目
+635  TSLA.O  TSLA  特斯拉  ...  004023999           NaN     非运算项目
+636  TSLA.O  TSLA  特斯拉  ...  004023999  3.192250e+08     非运算项目
+637  TSLA.O  TSLA  特斯拉  ...  004023999  1.011780e+08     非运算项目
+638  TSLA.O  TSLA  特斯拉  ...  004023999  1.011780e+08     非运算项目
+[639 rows x 9 columns]
 ```
 
 (stock_financial_abstract)=
@@ -2659,14 +2660,14 @@ print(stock_financial_abstract_df)
 78  营运能力   应付账款周转率  5.311671e+00  ...           NaN  2.140125e+01           NaN
 ```
 
-(stock_financial_abstract_new_ths)=
+(stock_financial_key_indicator_ths)=
 ### 关键指标-同花顺
 
-接口：stock_financial_abstract_new_ths
+接口：stock_financial_key_indicator_ths
 
 目标地址：https://basic.10jqka.com.cn/new/000063/finance.html
 
-描述：同花顺-财务指标-重要指标；替换 stock_financial_abstract_ths 接口
+描述：同花顺-财务指标-重要指标
 
 限量：单次获取指定 symbol 的所有数据
 
@@ -2697,8 +2698,8 @@ print(stock_financial_abstract_df)
 ```python
 import akshare as ak
 
-stock_financial_abstract_new_ths_df = ak.stock_financial_abstract_new_ths(symbol="000063", indicator="按报告期")
-print(stock_financial_abstract_new_ths_df)
+stock_financial_key_indicator_ths_df = ak.stock_financial_key_indicator_ths(symbol="000063", indicator="按报告期")
+print(stock_financial_key_indicator_ths_df)
 ```
 
 数据示例
@@ -2843,94 +2844,94 @@ print(stock_financial_analysis_indicator_em_df)
 
 输出参数
 
-| 名称                | 类型      | 描述 |
-|-------------------|---------|----|
-| 日期                | object  | -  |
-| 摊薄每股收益（元）         | float64 | -  |
-| 加权每股收益（元）         | float64 | -  |
-| 每股收益_调整后（元）       | float64 | -  |
-| 扣除非经常性损益后的每股收益（元） | float64 | -  |
-| 每股净资产_调整前（元）      | float64 | -  |
-| 每股净资产_调整后（元）      | float64 | -  |
-| 每股经营性现金流（元）       | float64 | -  |
-| 每股资本公积金（元）        | float64 | -  |
-| 每股未分配利润（元）        | float64 | -  |
-| 调整后的每股净资产（元）      | float64 | -  |
-| 总资产利润率(%)         | float64 | -  |
-| 主营业务利润率(%)        | float64 | -  |
-| 总资产净利润率(%)        | float64 | -  |
-| 成本费用利润率(%)        | float64 | -  |
-| 营业利润率(%)          | float64 | -  |
-| 主营业务成本率(%)        | float64 | -  |
-| 销售净利率(%)          | float64 | -  |
-| 股本报酬率(%)          | float64 | -  |
-| 净资产报酬率(%)         | float64 | -  |
-| 资产报酬率(%)          | float64 | -  |
-| 销售毛利率(%)          | float64 | -  |
-| 三项费用比重            | float64 | -  |
-| 非主营比重             | float64 | -  |
-| 主营利润比重            | float64 | -  |
-| 股息发放率(%)          | float64 | -  |
-| 投资收益率(%)          | float64 | -  |
-| 主营业务利润（元）         | float64 | -  |
-| 净资产收益率(%)         | float64 | -  |
-| 加权净资产收益率(%)       | float64 | -  |
-| 扣除非经常性损益后的净利润（元）  | float64 | -  |
-| 主营业务收入增长率(%)      | float64 | -  |
-| 净利润增长率(%)         | float64 | -  |
-| 净资产增长率(%)         | float64 | -  |
-| 总资产增长率(%)         | float64 | -  |
-| 应收账款周转率（次）        | float64 | -  |
-| 应收账款周转天数（天）       | float64 | -  |
-| 存货周转天数（天）         | float64 | -  |
-| 存货周转率（次）          | float64 | -  |
-| 固定资产周转率（次）        | float64 | -  |
-| 总资产周转率（次）         | float64 | -  |
-| 总资产周转天数（天）        | float64 | -  |
-| 流动资产周转率（次）        | float64 | -  |
-| 流动资产周转天数（天）       | float64 | -  |
-| 股东权益周转率（次）        | float64 | -  |
-| 流动比率              | float64 | -  |
-| 速动比率              | float64 | -  |
-| 现金比率(%)           | float64 | -  |
-| 利息支付倍数            | float64 | -  |
-| 长期债务与营运资金比率(%)    | float64 | -  |
-| 股东权益比率(%)         | float64 | -  |
-| 长期负债比率(%)         | float64 | -  |
-| 股东权益与固定资产比率(%)    | float64 | -  |
-| 负债与所有者权益比率(%)     | float64 | -  |
-| 长期资产与长期资金比率(%)    | float64 | -  |
-| 资本化比率(%)          | float64 | -  |
-| 固定资产净值率(%)        | float64 | -  |
-| 资本固定化比率(%)        | float64 | -  |
-| 产权比率(%)           | float64 | -  |
-| 清算价值比率(%)         | float64 | -  |
-| 固定资产比重(%)         | float64 | -  |
-| 资产负债率(%)          | float64 | -  |
-| 总资产（元）            | float64 | -  |
-| 经营现金净流量对销售收入比率(%) | float64 | -  |
-| 资产的经营现金流量回报率(%)   | float64 | -  |
-| 经营现金净流量与净利润的比率(%) | float64 | -  |
-| 经营现金净流量对负债比率(%)   | float64 | -  |
-| 现金流量比率(%)         | float64 | -  |
-| 短期股票投资（元）         | float64 | -  |
-| 短期债券投资（元）         | float64 | -  |
-| 短期其它经营性投资（元）      | float64 | -  |
-| 长期股票投资（元）         | float64 | -  |
-| 长期债券投资（元）         | float64 | -  |
-| 长期其它经营性投资（元）      | float64 | -  |
-| 1年以内应收帐款（元）       | float64 | -  |
-| 1-2年以内应收帐款（元）     | float64 | -  |
-| 2-3年以内应收帐款（元）     | float64 | -  |
-| 3年以内应收帐款（元）       | float64 | -  |
-| 1年以内预付货款（元）       | float64 | -  |
-| 1-2年以内预付货款（元）     | float64 | -  |
-| 2-3年以内预付货款（元）     | float64 | -  |
-| 3年以内预付货款（元）       | float64 | -  |
-| 1年以内其它应收款（元）      | float64 | -  |
-| 1-2年以内其它应收款（元）    | float64 | -  |
-| 2-3年以内其它应收款（元）    | float64 | -  |
-| 3年以内其它应收款（元）      | float64 | -  |
+| 名称                               | 类型    | 描述 |
+|------------------------------------|---------|------|
+| 日期                               | object  | -    |
+| `摊薄每股收益(元)`                 | float64 | -    |
+| `加权每股收益(元)`                 | float64 | -    |
+| `每股收益_调整后(元)`              | float64 | -    |
+| `扣除非经常性损益后的每股收益(元)` | float64 | -    |
+| `每股净资产_调整前(元)`            | float64 | -    |
+| `每股净资产_调整后(元)`            | float64 | -    |
+| `每股经营性现金流(元)`             | float64 | -    |
+| `每股资本公积金(元)`               | float64 | -    |
+| `每股未分配利润(元)`               | float64 | -    |
+| `调整后的每股净资产(元)`           | float64 | -    |
+| `总资产利润率(%)`                  | float64 | -    |
+| `主营业务利润率(%)`                | float64 | -    |
+| `总资产净利润率(%)`                | float64 | -    |
+| `成本费用利润率(%)`                | float64 | -    |
+| `营业利润率(%)`                    | float64 | -    |
+| `主营业务成本率(%)`                | float64 | -    |
+| `销售净利率(%)`                    | float64 | -    |
+| `股本报酬率(%)`                    | float64 | -    |
+| `净资产报酬率(%)`                  | float64 | -    |
+| `资产报酬率(%)`                    | float64 | -    |
+| `销售毛利率(%)`                    | float64 | -    |
+| 三项费用比重                       | float64 | -    |
+| 非主营比重                         | float64 | -    |
+| 主营利润比重                       | float64 | -    |
+| `股息发放率(%)`                    | float64 | -    |
+| `投资收益率(%)`                    | float64 | -    |
+| `主营业务利润(元)`                 | float64 | -    |
+| `净资产收益率(%)`                  | float64 | -    |
+| `加权净资产收益率(%)`              | float64 | -    |
+| `扣除非经常性损益后的净利润(元)`   | float64 | -    |
+| `主营业务收入增长率(%)`            | float64 | -    |
+| `净利润增长率(%)`                  | float64 | -    |
+| `净资产增长率(%)`                  | float64 | -    |
+| `总资产增长率(%)`                  | float64 | -    |
+| `应收账款周转率(次)`               | float64 | -    |
+| `应收账款周转天数(天)`             | float64 | -    |
+| `存货周转天数(天)`                 | float64 | -    |
+| `存货周转率(次)`                   | float64 | -    |
+| `固定资产周转率(次)`               | float64 | -    |
+| `总资产周转率(次)`                 | float64 | -    |
+| `总资产周转天数(天)`               | float64 | -    |
+| `流动资产周转率(次)`               | float64 | -    |
+| `流动资产周转天数(天)`             | float64 | -    |
+| `股东权益周转率(次)`               | float64 | -    |
+| 流动比率                           | float64 | -    |
+| 速动比率                           | float64 | -    |
+| `现金比率(%)`                      | float64 | -    |
+| 利息支付倍数                       | float64 | -    |
+| `长期债务与营运资金比率(%)`        | float64 | -    |
+| `股东权益比率(%)`                  | float64 | -    |
+| `长期负债比率(%)`                  | float64 | -    |
+| `股东权益与固定资产比率(%)`        | float64 | -    |
+| `负债与所有者权益比率(%)`          | float64 | -    |
+| `长期资产与长期资金比率(%)`        | float64 | -    |
+| `资本化比率(%)`                    | float64 | -    |
+| `固定资产净值率(%)`                | float64 | -    |
+| `资本固定化比率(%)`                | float64 | -    |
+| `产权比率(%)`                      | float64 | -    |
+| `清算价值比率(%)`                  | float64 | -    |
+| `固定资产比重(%)`                  | float64 | -    |
+| `资产负债率(%)`                    | float64 | -    |
+| `总资产(元)`                       | float64 | -    |
+| `经营现金净流量对销售收入比率(%)`  | float64 | -    |
+| `资产的经营现金流量回报率(%)`      | float64 | -    |
+| `经营现金净流量与净利润的比率(%)`  | float64 | -    |
+| `经营现金净流量对负债比率(%)`      | float64 | -    |
+| `现金流量比率(%)`                  | float64 | -    |
+| `短期股票投资(元)`                 | float64 | -    |
+| `短期债券投资(元)`                 | float64 | -    |
+| `短期其它经营性投资(元)`           | float64 | -    |
+| `长期股票投资(元)`                 | float64 | -    |
+| `长期债券投资(元)`                 | float64 | -    |
+| `长期其它经营性投资(元)`           | float64 | -    |
+| `1年以内应收帐款(元)`              | float64 | -    |
+| `1-2年以内应收帐款(元)`            | float64 | -    |
+| `2-3年以内应收帐款(元)`            | float64 | -    |
+| `3年以内应收帐款(元)`              | float64 | -    |
+| `1年以内预付货款(元)`              | float64 | -    |
+| `1-2年以内预付货款(元)`            | float64 | -    |
+| `2-3年以内预付货款(元)`            | float64 | -    |
+| `3年以内预付货款(元)`              | float64 | -    |
+| `1年以内其它应收款(元)`            | float64 | -    |
+| `1-2年以内其它应收款(元)`          | float64 | -    |
+| `2-3年以内其它应收款(元)`          | float64 | -    |
+| `3年以内其它应收款(元)`            | float64 | -    |
 
 接口示例
 
@@ -3069,56 +3070,57 @@ print(stock_financial_hk_analysis_indicator_em_df)
 
 输出参数
 
-| 名称                          | 类型      | 描述 |
-|-----------------------------|---------|----|
-| SECUCODE                    | str     | -  |
-| SECURITY_CODE               | str     | -  |
-| SECURITY_NAME_ABBR          | str     | -  |
-| ORG_CODE                    | str     | -  |
-| SECURITY_INNER_CODE         | str     | -  |
-| ACCOUNTING_STANDARDS        | str     | -  |
-| NOTICE_DATE                 | str     | -  |
-| START_DATE                  | str     | -  |
-| REPORT_DATE                 | str     | -  |
-| FINANCIAL_DATE              | str     | -  |
-| STD_REPORT_DATE             | str     | -  |
-| CURRENCY                    | str     | -  |
-| DATE_TYPE                   | str     | -  |
-| DATE_TYPE_CODE              | str     | -  |
-| REPORT_TYPE                 | str     | -  |
-| REPORT_DATA_TYPE            | str     | -  |
-| ORGTYPE                     | str     | -  |
-| OPERATE_INCOME              | float64 | -  |
-| OPERATE_INCOME_YOY          | float64 | -  |
-| GROSS_PROFIT                | float64 | -  |
-| GROSS_PROFIT_YOY            | float64 | -  |
-| PARENT_HOLDER_NETPROFIT     | int64   | -  |
-| PARENT_HOLDER_NETPROFIT_YOY | float64 | -  |
-| BASIC_EPS                   | float64 | -  |
-| DILUTED_EPS                 | float64 | -  |
-| GROSS_PROFIT_RATIO          | float64 | -  |
-| NET_PROFIT_RATIO            | float64 | -  |
-| ACCOUNTS_RECE_TR            | float64 | -  |
-| INVENTORY_TR                | float64 | -  |
-| TOTAL_ASSETS_TR             | float64 | -  |
-| ACCOUNTS_RECE_TDAYS         | float64 | -  |
-| INVENTORY_TDAYS             | float64 | -  |
-| TOTAL_ASSETS_TDAYS          | float64 | -  |
-| ROE_AVG                     | float64 | -  |
-| ROA                         | float64 | -  |
-| CURRENT_RATIO               | float64 | -  |
-| SPEED_RATIO                 | float64 | -  |
-| OCF_LIQDEBT                 | float64 | -  |
-| DEBT_ASSET_RATIO            | float64 | -  |
-| EQUITY_RATIO                | float64 | -  |
-| BASIC_EPS_YOY               | float64 | -  |
-| GROSS_PROFIT_RATIO_YOY      | float64 | -  |
-| NET_PROFIT_RATIO_YOY        | float64 | -  |
-| ROE_AVG_YOY                 | float64 | -  |
-| ROA_YOY                     | float64 | -  |
-| DEBT_ASSET_RATIO_YOY        | float64 | -  |
-| CURRENT_RATIO_YOY           | float64 | -  |
-| SPEED_RATIO_YOY             | float64 | -  |
+| 名称                        | 类型    | 描述 |
+|-----------------------------|---------|------|
+| SECUCODE                    | str     | -    |
+| SECURITY_CODE               | str     | -    |
+| SECURITY_NAME_ABBR          | str     | -    |
+| ORG_CODE                    | str     | -    |
+| SECURITY_INNER_CODE         | str     | -    |
+| ACCOUNTING_STANDARDS        | str     | -    |
+| NOTICE_DATE                 | str     | -    |
+| START_DATE                  | str     | -    |
+| REPORT_DATE                 | str     | -    |
+| FINANCIAL_DATE              | str     | -    |
+| STD_REPORT_DATE             | str     | -    |
+| CURRENCY                    | str     | -    |
+| DATE_TYPE                   | str     | -    |
+| DATE_TYPE_CODE              | str     | -    |
+| REPORT_TYPE                 | str     | -    |
+| REPORT_DATA_TYPE            | str     | -    |
+| ORGTYPE                     | str     | -    |
+| OPERATE_INCOME              | float64 | -    |
+| OPERATE_INCOME_YOY          | float64 | -    |
+| GROSS_PROFIT                | float64 | -    |
+| GROSS_PROFIT_YOY            | float64 | -    |
+| PARENT_HOLDER_NETPROFIT     | int64   | -    |
+| PARENT_HOLDER_NETPROFIT_YOY | float64 | -    |
+| BASIC_EPS                   | float64 | -    |
+| DILUTED_EPS                 | float64 | -    |
+| GROSS_PROFIT_RATIO          | float64 | -    |
+| NET_PROFIT_RATIO            | float64 | -    |
+| ACCOUNTS_RECE_TR            | float64 | -    |
+| INVENTORY_TR                | float64 | -    |
+| TOTAL_ASSETS_TR             | float64 | -    |
+| ACCOUNTS_RECE_TDAYS         | float64 | -    |
+| INVENTORY_TDAYS             | float64 | -    |
+| TOTAL_ASSETS_TDAYS          | float64 | -    |
+| ROE_AVG                     | float64 | -    |
+| ROA                         | float64 | -    |
+| CURRENT_RATIO               | float64 | -    |
+| SPEED_RATIO                 | float64 | -    |
+| OCF_LIQDEBT                 | float64 | -    |
+| DEBT_ASSET_RATIO            | float64 | -    |
+| EQUITY_RATIO                | float64 | -    |
+| BASIC_EPS_YOY               | float64 | -    |
+| GROSS_PROFIT_RATIO_YOY      | float64 | -    |
+| NET_PROFIT_RATIO_YOY        | float64 | -    |
+| ROE_AVG_YOY                 | float64 | -    |
+| ROA_YOY                     | float64 | -    |
+| DEBT_ASSET_RATIO_YOY        | float64 | -    |
+| CURRENT_RATIO_YOY           | float64 | -    |
+| SPEED_RATIO_YOY             | float64 | -    |
+| CURRENCY_ABBR               | str     | -    |
 
 接口示例
 
@@ -3174,17 +3176,17 @@ print(stock_financial_us_analysis_indicator_em_df)
 
 输出参数
 
-| 名称          | 类型      | 描述 |
-|-------------|---------|----|
-| 变更日期        | object  | -  |
-| 总股本         | int64   | -  |
-| 流通受限股份      | float64 | -  |
-| 其他内资持股（受限）  | float64 | -  |
-| 境内法人持股（受限）  | float64 | -  |
-| 境内自然人持股（受限） | float64 | -  |
-| 已流通股份       | float64 | -  |
-| 已上市流通A股     | int64   | -  |
-| 变动原因        | str     | -  |
+| 名称                   | 类型    | 描述 |
+|------------------------|---------|------|
+| 变更日期               | object  | -    |
+| 总股本                 | int64   | -    |
+| 流通受限股份           | float64 | -    |
+| `其他内资持股(受限)`   | float64 | -    |
+| `境内法人持股(受限)`   | float64 | -    |
+| `境内自然人持股(受限)` | float64 | -    |
+| 已流通股份             | float64 | -    |
+| 已上市流通A股          | int64   | -    |
+| 变动原因               | str     | -    |
 
 接口示例
 

@@ -9,12 +9,13 @@ https://gushitong.baidu.com/hotlist?mainTab=hotSearch&market=all
 from datetime import datetime
 
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
 def stock_hot_search_baidu(
     symbol: str = "A股", date: str = "20250616", time: str = "今日"
-):
+) -> pd.DataFrame:
     """
     百度股市通-热搜股票
     https://gushitong.baidu.com/hotlist?mainTab=hotSearch&market=all
@@ -48,16 +49,15 @@ def stock_hot_search_baidu(
         "rn": "12",
         "finClientType": "pc",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["Result"]["list"]["body"])
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "name": "名称/代码",
             "pxChangeRate": "涨跌幅",
             "heat": "综合热度",
         },
-        inplace=True,
     )
     temp_df = temp_df[
         [

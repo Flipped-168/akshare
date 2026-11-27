@@ -11,7 +11,8 @@ import re
 from typing import Any
 
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
 def _bse_headers(referer: str) -> dict[str, str]:
@@ -83,11 +84,10 @@ def stock_margin_bse(date: str = "20260721") -> pd.DataFrame:
         "transDate": _bse_normalize_date(date),
         "page": "0",
     }
-    r = requests.get(
+    r = http.get(
         url,
         params=params,
         headers=_bse_headers("https://www.bse.cn/disclosure/rzrq_trans_list.html"),
-        timeout=30,
     )
     data_json = _parse_bse_jsonp(r.text)
     data_list = data_json[0]
@@ -142,12 +142,11 @@ def stock_margin_detail_bse(date: str = "20260721") -> pd.DataFrame:
     page = 0
     total_pages = 1
     while page < total_pages:
-        r = requests.post(
+        r = http.post(
             url,
             params={"callback": "cb"},
             data={"transDate": normalized_date, "page": str(page)},
             headers=headers,
-            timeout=30,
         )
         data_json = _parse_bse_jsonp(r.text)
         page_info = data_json[0][0]
@@ -203,12 +202,11 @@ def stock_margin_underlying_info_bse(date: str = "20260722") -> pd.DataFrame:
     page = 0
     total_pages = 1
     while page < total_pages:
-        r = requests.post(
+        r = http.post(
             url,
             params={"callback": "cb"},
             data={"transDate": normalized_date, "zqdm": "", "page": str(page)},
             headers=headers,
-            timeout=30,
         )
         data_json = _parse_bse_jsonp(r.text)
         page_info = data_json[0][0]
@@ -238,3 +236,16 @@ def stock_margin_underlying_info_bse(date: str = "20260722") -> pd.DataFrame:
     ]
     big_df["证券代码"] = big_df["证券代码"].astype(str).str.zfill(6)
     return big_df
+
+
+if __name__ == "__main__":
+    stock_margin_bse_df = stock_margin_bse(date="20260721")
+    print(stock_margin_bse_df)
+
+    stock_margin_detail_bse_df = stock_margin_detail_bse(date="20260721")
+    print(stock_margin_detail_bse_df)
+
+    stock_margin_underlying_info_bse_df = stock_margin_underlying_info_bse(
+        date="20260722"
+    )
+    print(stock_margin_underlying_info_bse_df)

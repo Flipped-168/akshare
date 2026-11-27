@@ -7,13 +7,13 @@ https://data.eastmoney.com/gdfx/
 """
 
 import pandas as pd
-import requests
 
+from akshare.utils import http
 from akshare.utils.tqdm import get_tqdm
 
 
 def stock_gdfx_free_holding_statistics_em(
-    date: str = "20210630",
+    date: str = "20260930",
 ) -> pd.DataFrame:
     """
     东方财富网-数据中心-股东分析-股东持股统计-十大流通股东
@@ -35,38 +35,37 @@ def stock_gdfx_free_holding_statistics_em(
         "client": "WEB",
         "filter": f"""(HOLDNUM_CHANGE_TYPE="001")(END_DATE='{"-".join([date[:4], date[4:6], date[6:]])}')""",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "-",
-        "股东名称",
-        "股东类型",
-        "-",
-        "统计次数",
-        "公告日后涨幅统计-10个交易日-平均涨幅",
-        "公告日后涨幅统计-10个交易日-最大涨幅",
-        "公告日后涨幅统计-10个交易日-最小涨幅",
-        "公告日后涨幅统计-30个交易日-平均涨幅",
-        "公告日后涨幅统计-30个交易日-最大涨幅",
-        "公告日后涨幅统计-30个交易日-最小涨幅",
-        "公告日后涨幅统计-60个交易日-平均涨幅",
-        "公告日后涨幅统计-60个交易日-最大涨幅",
-        "公告日后涨幅统计-60个交易日-最小涨幅",
-        "持有个股",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "STATISTICS_TIMES": "统计次数",
+            "AVG_CHANGE_10TD": "公告日后涨幅统计-10个交易日-平均涨幅",
+            "MAX_CHANGE_10TD": "公告日后涨幅统计-10个交易日-最大涨幅",
+            "MIN_CHANGE_10TD": "公告日后涨幅统计-10个交易日-最小涨幅",
+            "AVG_CHANGE_30TD": "公告日后涨幅统计-30个交易日-平均涨幅",
+            "MAX_CHANGE_30TD": "公告日后涨幅统计-30个交易日-最大涨幅",
+            "MIN_CHANGE_30TD": "公告日后涨幅统计-30个交易日-最小涨幅",
+            "AVG_CHANGE_60TD": "公告日后涨幅统计-60个交易日-平均涨幅",
+            "MAX_CHANGE_60TD": "公告日后涨幅统计-60个交易日-最大涨幅",
+            "MIN_CHANGE_60TD": "公告日后涨幅统计-60个交易日-最小涨幅",
+            "SEAB_JOIN": "持有个股",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -116,7 +115,7 @@ def stock_gdfx_free_holding_statistics_em(
     return big_df
 
 
-def stock_gdfx_holding_statistics_em(date: str = "20210930") -> pd.DataFrame:
+def stock_gdfx_holding_statistics_em(date: str = "20260930") -> pd.DataFrame:
     """
     东方财富网-数据中心-股东分析-股东持股统计-十大股东
     https://data.eastmoney.com/gdfx/HoldingAnalyse.html
@@ -137,39 +136,38 @@ def stock_gdfx_holding_statistics_em(date: str = "20210930") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"""(HOLDNUM_CHANGE_TYPE="001")(END_DATE='{"-".join([date[:4], date[4:6], date[6:]])}')""",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "-",
-        "股东名称",
-        "股东类型",
-        "-",
-        "统计次数",
-        "公告日后涨幅统计-10个交易日-平均涨幅",
-        "公告日后涨幅统计-10个交易日-最大涨幅",
-        "公告日后涨幅统计-10个交易日-最小涨幅",
-        "公告日后涨幅统计-30个交易日-平均涨幅",
-        "公告日后涨幅统计-30个交易日-最大涨幅",
-        "公告日后涨幅统计-30个交易日-最小涨幅",
-        "公告日后涨幅统计-60个交易日-平均涨幅",
-        "公告日后涨幅统计-60个交易日-最大涨幅",
-        "公告日后涨幅统计-60个交易日-最小涨幅",
-        "持有个股",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "STATISTICS_TIMES": "统计次数",
+            "AVG_CHANGE_10TD": "公告日后涨幅统计-10个交易日-平均涨幅",
+            "MAX_CHANGE_10TD": "公告日后涨幅统计-10个交易日-最大涨幅",
+            "MIN_CHANGE_10TD": "公告日后涨幅统计-10个交易日-最小涨幅",
+            "AVG_CHANGE_30TD": "公告日后涨幅统计-30个交易日-平均涨幅",
+            "MAX_CHANGE_30TD": "公告日后涨幅统计-30个交易日-最大涨幅",
+            "MIN_CHANGE_30TD": "公告日后涨幅统计-30个交易日-最小涨幅",
+            "AVG_CHANGE_60TD": "公告日后涨幅统计-60个交易日-平均涨幅",
+            "MAX_CHANGE_60TD": "公告日后涨幅统计-60个交易日-最大涨幅",
+            "MIN_CHANGE_60TD": "公告日后涨幅统计-60个交易日-最小涨幅",
+            "SEAB_JOIN": "持有个股",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -219,7 +217,7 @@ def stock_gdfx_holding_statistics_em(date: str = "20210930") -> pd.DataFrame:
     return big_df
 
 
-def stock_gdfx_free_holding_change_em(date: str = "20210930") -> pd.DataFrame:
+def stock_gdfx_free_holding_change_em(date: str = "20260930") -> pd.DataFrame:
     """
     东方财富网-数据中心-股东分析-股东持股变动统计-十大流通股东
     https://data.eastmoney.com/gdfx/HoldingAnalyse.html
@@ -240,43 +238,34 @@ def stock_gdfx_free_holding_change_em(date: str = "20210930") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(END_DATE='{'-'.join([date[:4], date[4:6], date[6:]])}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "-",
-        "股东名称",
-        "-",
-        "股东类型",
-        "-",
-        "-",
-        "-",
-        "期末持股只数统计-总持有",
-        "期末持股只数统计-新进",
-        "期末持股只数统计-增加",
-        "期末持股只数统计-减少",
-        "期末持股只数统计-不变",
-        "-",
-        "流通市值统计",
-        "持有个股",
-        "-",
-        "-",
-        "-",
-        "-",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "HOLDER_NUM": "期末持股只数统计-总持有",
+            "HOLDADD_NUM": "期末持股只数统计-新进",
+            "HOLDUP_NUM": "期末持股只数统计-增加",
+            "HOLDDOWN_NUM": "期末持股只数统计-减少",
+            "HOLDUNCHANGED_NUM": "期末持股只数统计-不变",
+            "HOLDER_MARKET_CAP": "流通市值统计",
+            "SEAB_JOIN": "持有个股",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -310,7 +299,7 @@ def stock_gdfx_free_holding_change_em(date: str = "20210930") -> pd.DataFrame:
     return big_df
 
 
-def stock_gdfx_holding_change_em(date: str = "20210930") -> pd.DataFrame:
+def stock_gdfx_holding_change_em(date: str = "20260930") -> pd.DataFrame:
     """
     东方财富网-数据中心-股东分析-股东持股变动统计-十大股东
     https://data.eastmoney.com/gdfx/HoldingAnalyse.html
@@ -331,42 +320,34 @@ def stock_gdfx_holding_change_em(date: str = "20210930") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(END_DATE='{'-'.join([date[:4], date[4:6], date[6:]])}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "-",
-        "股东名称",
-        "-",
-        "股东类型",
-        "-",
-        "-",
-        "-",
-        "期末持股只数统计-总持有",
-        "期末持股只数统计-新进",
-        "期末持股只数统计-增加",
-        "期末持股只数统计-减少",
-        "期末持股只数统计-不变",
-        "-",
-        "-",
-        "持有个股",
-        "流通市值统计",
-        "-",
-        "-",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "HOLDER_NUM": "期末持股只数统计-总持有",
+            "HOLDADD_NUM": "期末持股只数统计-新进",
+            "HOLDUP_NUM": "期末持股只数统计-增加",
+            "HOLDDOWN_NUM": "期末持股只数统计-减少",
+            "HOLDUNCHANGED_NUM": "期末持股只数统计-不变",
+            "SEAB_JOIN": "持有个股",
+            "HOLDER_MARKET_CAP": "流通市值统计",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -410,25 +391,23 @@ def stock_gdfx_free_top_10_em(
         "code": f"{symbol.upper()}",
         "date": f"{'-'.join([date[:4], date[4:6], date[6:]])}",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["sdltgd"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
-    temp_df.columns = [
-        "名次",
-        "-",
-        "-",
-        "-",
-        "-",
-        "股东名称",
-        "股东性质",
-        "股份类型",
-        "持股数",
-        "占总流通股本持股比例",
-        "增减",
-        "变动比率",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "名次",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东性质",
+            "SHARES_TYPE": "股份类型",
+            "HOLD_NUM": "持股数",
+            "FREE_HOLDNUM_RATIO": "占总流通股本持股比例",
+            "HOLD_NUM_CHANGE": "增减",
+            "CHANGE_RATIO": "变动比率",
+        }
+    )
     temp_df = temp_df[
         [
             "名次",
@@ -450,7 +429,7 @@ def stock_gdfx_free_top_10_em(
 
 
 def stock_gdfx_top_10_em(
-    symbol: str = "sh688686", date: str = "20210630"
+    symbol: str = "sh688686", date: str = "20260930"
 ) -> pd.DataFrame:
     """
     东方财富网-个股-十大股东
@@ -467,24 +446,22 @@ def stock_gdfx_top_10_em(
         "code": f"{symbol.upper()}",
         "date": f"{'-'.join([date[:4], date[4:6], date[6:]])}",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["sdgd"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
-    temp_df.columns = [
-        "名次",
-        "-",
-        "-",
-        "-",
-        "-",
-        "股东名称",
-        "股份类型",
-        "持股数",
-        "占总股本持股比例",
-        "增减",
-        "变动比率",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "名次",
+            "HOLDER_NAME": "股东名称",
+            "SHARES_TYPE": "股份类型",
+            "HOLD_NUM": "持股数",
+            "HOLD_NUM_RATIO": "占总股本持股比例",
+            "HOLD_NUM_CHANGE": "增减",
+            "CHANGE_RATIO": "变动比率",
+        }
+    )
     temp_df = temp_df[
         [
             "名次",
@@ -502,7 +479,7 @@ def stock_gdfx_top_10_em(
     return temp_df
 
 
-def stock_gdfx_free_holding_detail_em(date: str = "20210930") -> pd.DataFrame:
+def stock_gdfx_free_holding_detail_em(date: str = "20260930") -> pd.DataFrame:
     """
     东方财富网-数据中心-股东分析-股东持股明细-十大流通股东
     https://data.eastmoney.com/gdfx/HoldingAnalyse.html
@@ -525,21 +502,21 @@ def stock_gdfx_free_holding_detail_em(date: str = "20210930") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(END_DATE='{'-'.join([date[:4], date[4:6], date[6:]])}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat([big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.rename(
+    big_df = big_df.rename(
         columns={
             "index": "序号",
             "HOLDER_NAME": "股东名称",
@@ -558,7 +535,6 @@ def stock_gdfx_free_holding_detail_em(date: str = "20210930") -> pd.DataFrame:
             "UPDATE_DATE": "公告日",
             "REPORT_DATE_NAME": "报告名称",
         },
-        inplace=True,
     )
 
     big_df = big_df[
@@ -622,21 +598,21 @@ def stock_gdfx_holding_detail_em(
         "client": "WEB",
         "filter": f"""(HOLDER_NEWTYPE="{indicator}")(HOLDNUM_CHANGE_NAME="{symbol}")(END_DATE='{"-".join([date[:4], date[4:6], date[6:]])}')""",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.rename(
+    big_df = big_df.rename(
         columns={
             "index": "序号",
             "HOLDER_NAME": "股东名称",
@@ -652,7 +628,6 @@ def stock_gdfx_holding_detail_em(
             "HOLDER_MARKET_CAP": "期末持股-流通市值",
             "NOTICE_DATE": "公告日",
         },
-        inplace=True,
     )
 
     big_df = big_df[
@@ -709,21 +684,21 @@ def stock_gdfx_free_holding_analyse_em(date: str = "20230930") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(END_DATE='{'-'.join([date[:4], date[4:6], date[6:]])}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.rename(
+    big_df = big_df.rename(
         columns={
             "index": "序号",
             "HOLDER_NAME": "股东名称",
@@ -741,7 +716,6 @@ def stock_gdfx_free_holding_analyse_em(date: str = "20230930") -> pd.DataFrame:
             "D30_ADJCHRATE": "公告日后涨跌幅-30个交易日",
             "D60_ADJCHRATE": "公告日后涨跌幅-60个交易日",
         },
-        inplace=True,
     )
     big_df = big_df[
         [
@@ -807,21 +781,21 @@ def stock_gdfx_holding_analyse_em(date: str = "20230331") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(END_DATE='{'-'.join([date[:4], date[4:6], date[6:]])}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df["index"] + 1
-    big_df.rename(
+    big_df = big_df.rename(
         columns={
             "index": "序号",
             "SECUCODE": "-",
@@ -844,7 +818,6 @@ def stock_gdfx_holding_analyse_em(date: str = "20230331") -> pd.DataFrame:
             "D30_ADJCHRATE": "公告日后涨跌幅-30个交易日",
             "D60_ADJCHRATE": "公告日后涨跌幅-60个交易日",
         },
-        inplace=True,
     )
     big_df = big_df[
         [
@@ -911,32 +884,31 @@ def stock_gdfx_free_holding_teamwork_em(symbol: str = "社保") -> pd.DataFrame:
         "client": "WEB",
     }
     params.update(symbol_dict)
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "股东名称",
-        "股东类型",
-        "-",
-        "协同股东名称",
-        "协同股东类型",
-        "协同次数",
-        "-",
-        "个股详情",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "COOPERAT_HOLDER_NAME": "协同股东名称",
+            "COOPERAT_HOLDER_TYPE": "协同股东类型",
+            "COOPERAT_NUM": "协同次数",
+            "PINGJIE": "个股详情",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -974,32 +946,31 @@ def stock_gdfx_holding_teamwork_em(symbol: str = "社保") -> pd.DataFrame:
         "client": "WEB",
     }
     params.update(symbol_dict)
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "股东名称",
-        "股东类型",
-        "-",
-        "协同股东名称",
-        "协同股东类型",
-        "协同次数",
-        "-",
-        "个股详情",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "HOLDER_NAME": "股东名称",
+            "HOLDER_TYPE": "股东类型",
+            "COOPERAT_HOLDER_NAME": "协同股东名称",
+            "COOPERAT_HOLDER_TYPE": "协同股东类型",
+            "COOPERAT_NUM": "协同次数",
+            "PINGJIE": "个股详情",
+        }
+    )
     big_df = big_df[
         [
             "序号",

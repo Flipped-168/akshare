@@ -45,7 +45,7 @@ source_suffix = {
 
 project = "AKShare"
 copyright = f"2019–{datetime.now().year}, AKShare Developers"
-author = "Albert King"
+author = "AKFamily"
 version = get_version_string()
 
 templates_path = ["_templates"]
@@ -81,11 +81,18 @@ redirects = {
     "dependency": "contributing.html",
     # 1.19.7 数据字典类目目录改名
     "data/dc/dc": "../crypto/crypto.html",
-    "data/event/event": "../migration/migration.html",
+    "data/event/event": "../alternative/alternative.html",
     "data/article/article": "../research/research.html",
     "data/others/others": "../alternative/alternative.html",
     "data/tool/tool": "../calendar/calendar.html",
-    "data/hf/hf": "../high_freq/high_freq.html",
+    "data/hf/hf": "../index/index.html",
+    # 1.20.48 合并只有几个接口的类目
+    "data/qdii/qdii": "../fund/fund_public.html",
+    "data/currency/currency": "../fx/fx.html",
+    "data/high_freq/high_freq": "../index/index.html",
+    "data/migration/migration": "../alternative/alternative.html",
+    "data/bank/bank": "../alternative/alternative.html",
+    "data/nlp/nlp": "../alternative/alternative.html",
 }
 
 # 复制时去掉交互式提示符，粘贴后可以直接运行
@@ -155,6 +162,9 @@ html_theme_options = {
 # 加白色粗箭头。原 logo 线条太细，直接缩小到 16/32 像素几乎看不清
 html_favicon = "_static/favicon.ico"
 html_static_path = ["_static"]
+# 把仓库根目录的 llms.txt 原样发布到站点根目录（https://akshare.akfamily.xyz/llms.txt），
+# AI 助手和爬虫按 llms.txt 约定从这里了解本库及 AKTools 的 MCP 服务
+html_extra_path = ["../llms.txt"]
 html_css_files = ["custom.css"]
 
 # 左侧“章节导航”只列出当前页面下级的页面。数据字典以外的页面都没有下级页面，
@@ -181,7 +191,7 @@ master_doc = "index"
 # 而全库 46 个 md 文件中没有任何一个含该小节，属于从未生效的死配置。
 #
 # myst_parser 默认只启用 CommonMark 加表格。本文档正文中大量出现
-# 未转义的下划线与星号（接口名如 stock_zh_a_hist），因此刻意不开启
+# 未转义的下划线与星号（接口名如 stock_zh_a_hist_em），因此刻意不开启
 # 额外的行内语法扩展，避免把接口名误解析为强调。
 myst_heading_anchors = 3
 

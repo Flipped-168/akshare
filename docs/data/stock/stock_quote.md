@@ -4,10 +4,10 @@
 
 ### 股票市场总貌
 
-(stock_sse_summary)=
+(stock_summary_sse)=
 #### 上海证券交易所
 
-接口：stock_sse_summary
+接口：stock_summary_sse
 
 目标地址：http://www.sse.com.cn/market/stockdata/statistic/
 
@@ -35,8 +35,8 @@
 ```python
 import akshare as ak
 
-stock_sse_summary_df = ak.stock_sse_summary()
-print(stock_sse_summary_df)
+stock_summary_sse_df = ak.stock_summary_sse()
+print(stock_summary_sse_df)
 ```
 
 数据示例
@@ -55,10 +55,10 @@ print(stock_sse_summary_df)
 
 #### 深圳证券交易所
 
-(stock_szse_summary)=
+(stock_summary_szse)=
 ##### 证券类别统计
 
-接口：stock_szse_summary
+接口：stock_summary_szse
 
 目标地址：http://www.szse.cn/market/overview/index.html
 
@@ -87,8 +87,8 @@ print(stock_sse_summary_df)
 ```python
 import akshare as ak
 
-stock_szse_summary_df = ak.stock_szse_summary(date="20200619")
-print(stock_szse_summary_df)
+stock_summary_szse_df = ak.stock_summary_szse(date="20200619")
+print(stock_summary_szse_df)
 ```
 
 数据示例
@@ -112,10 +112,10 @@ print(stock_szse_summary_df)
 14     期权   108  2.441560e+08           NaN           NaN
 ```
 
-(stock_szse_area_summary)=
+(stock_area_summary_szse)=
 ##### 地区交易排序
 
-接口：stock_szse_area_summary
+接口：stock_area_summary_szse
 
 目标地址：http://www.szse.cn/market/overview/index.html
 
@@ -159,8 +159,8 @@ print(stock_szse_summary_df)
 ```python
 import akshare as ak
 
-stock_szse_area_summary_df = ak.stock_szse_area_summary(date="202412")
-print(stock_szse_area_summary_df)
+stock_area_summary_szse_df = ak.stock_area_summary_szse(date="202412")
+print(stock_area_summary_szse_df)
 ```
 
 数据示例
@@ -206,8 +206,8 @@ print(stock_szse_area_summary_df)
 ```python
 import akshare as ak
 
-stock_szse_area_summary_df = ak.stock_szse_area_summary(date="202508")
-print(stock_szse_area_summary_df)
+stock_area_summary_szse_df = ak.stock_area_summary_szse(date="202508")
+print(stock_area_summary_szse_df)
 ```
 
 ```
@@ -250,10 +250,10 @@ print(stock_szse_area_summary_df)
 
 ######
 
-(stock_szse_sector_summary)=
+(stock_sector_summary_szse)=
 ##### 股票行业成交
 
-接口：stock_szse_sector_summary
+接口：stock_sector_summary_szse
 
 目标地址：http://docs.static.szse.cn/www/market/periodical/month/W020220511355248518608.html
 
@@ -289,8 +289,8 @@ print(stock_szse_area_summary_df)
 ```python
 import akshare as ak
 
-stock_szse_sector_summary_df = ak.stock_szse_sector_summary(symbol="当年", date="202501")
-print(stock_szse_sector_summary_df)
+stock_sector_summary_szse_df = ak.stock_sector_summary_szse(symbol="当年", date="202501")
+print(stock_sector_summary_szse_df)
 ```
 
 数据示例
@@ -320,10 +320,10 @@ print(stock_szse_sector_summary_df)
 [20 rows x 9 columns]
 ```
 
-(stock_sse_deal_daily)=
+(stock_deal_daily_sse)=
 #### 上海证券交易所-每日概况
 
-接口：stock_sse_deal_daily
+接口：stock_deal_daily_sse
 
 目标地址：http://www.sse.com.cn/market/stockdata/overview/day/
 
@@ -353,8 +353,8 @@ print(stock_szse_sector_summary_df)
 ```python
 import akshare as ak
 
-stock_sse_deal_daily_df = ak.stock_sse_deal_daily(date="20250221")
-print(stock_sse_deal_daily_df)
+stock_deal_daily_sse_df = ak.stock_deal_daily_sse(date="20250221")
+print(stock_deal_daily_sse_df)
 ```
 
 数据示例
@@ -389,7 +389,6 @@ print(stock_sse_deal_daily_df)
 | 名称      | 类型    | 描述                      |
 |---------|-------|-------------------------|
 | symbol  | str   | symbol="603777"；股票代码   |
-| timeout | float | timeout=None；默认不设置超时参数 |
 
 输出参数
 
@@ -439,7 +438,6 @@ print(stock_individual_info_em_df)
 |---------|-------|-------------------------|
 | symbol  | str   | symbol="SH601127"；股票代码 |
 | token   | str   | token=None；雪球 xq_a_token |
-| timeout | float | timeout=None；默认不设置超时参数 |
 
 输出参数
 
@@ -1145,10 +1143,10 @@ print(stock_zh_ab_comparison_em_df)
 [73 rows x 10 columns]
 ```
 
-(stock_zh_a_spot)=
+(stock_zh_a_spot_sina)=
 #### 实时行情数据-新浪
 
-接口：stock_zh_a_spot
+接口：stock_zh_a_spot_sina
 
 目标地址：https://vip.stock.finance.sina.com.cn/mkt/#hs_a
 
@@ -1186,8 +1184,8 @@ print(stock_zh_ab_comparison_em_df)
 ```python
 import akshare as ak
 
-stock_zh_a_spot_df = ak.stock_zh_a_spot()
-print(stock_zh_a_spot_df)
+stock_zh_a_spot_sina_df = ak.stock_zh_a_spot_sina()
+print(stock_zh_a_spot_sina_df)
 ```
 
 数据示例
@@ -1208,6 +1206,83 @@ print(stock_zh_a_spot_df)
 [5316 rows x 14 columns]
 ```
 
+(stock_zh_a_spot_tx)=
+#### 实时行情数据-腾讯
+
+接口：stock_zh_a_spot_tx
+
+目标地址：https://stockapp.finance.qq.com/mstats/#mod=list&id=hs_hsj&module=hs&type=hsj&sort=2&page=1&max=20
+
+描述：腾讯证券-沪深京 A 股的实时行情数据
+
+限量：单次返回全部沪深京 A 股的实时行情
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称         | 类型  | 描述 |
+|------------|-----|----|
+| code       | str | -  |
+| hsl        | str | -  |
+| lb         | str | -  |
+| ltsz       | str | -  |
+| name       | str | -  |
+| pe_ttm     | str | -  |
+| pn         | str | -  |
+| speed      | str | -  |
+| state      | str | -  |
+| stock_type | str | -  |
+| turnover   | str | -  |
+| volume     | str | -  |
+| zd         | str | -  |
+| zdf        | str | -  |
+| zdf_d10    | str | -  |
+| zdf_d20    | str | -  |
+| zdf_d5     | str | -  |
+| zdf_d60    | str | -  |
+| zdf_w52    | str | -  |
+| zdf_y      | str | -  |
+| zf         | str | -  |
+| zljlr      | str | -  |
+| zllc       | str | -  |
+| zllc_d5    | str | -  |
+| zllr       | str | -  |
+| zllr_d5    | str | -  |
+| zsz        | str | -  |
+| zxj        | str | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_zh_a_spot_tx_df = ak.stock_zh_a_spot_tx()
+print(stock_zh_a_spot_tx_df)
+```
+
+数据示例
+
+```
+          code    hsl    lb  ...     zllr_d5       zsz      zxj
+0     sh600519   0.33  1.28  ...  1261532.17  17941.92  1435.26
+1     sh688256   2.55  1.24  ...  4974636.15   6155.73   978.88
+2     sh688808  15.15  1.13  ...   981625.65   1091.05   718.05
+3     sh688836  13.58  0.63  ...  1534140.61   2815.07   696.00
+4     sh688498   8.26  1.19  ...  2002415.33    838.01   673.10
+...        ...    ...   ...  ...         ...       ...      ...
+5574  sz002129   0.00  0.00  ...        0.00    379.24     9.38
+5575  sh600185   0.00  0.00  ...        0.00     80.68     4.28
+5576  sh688496   0.00  0.00  ...        0.00      2.61     0.58
+5577  sz002717   0.00  0.00  ...        0.00      8.19     0.45
+5578  sh688121   0.00  0.00  ...        0.00      0.93     0.40
+[5579 rows x 28 columns]
+```
+
 (stock_individual_spot_xq)=
 #### 实时行情数据-雪球
 
@@ -1225,7 +1300,6 @@ print(stock_zh_a_spot_df)
 |---------|-------|----------------------------------------------------------------|
 | symbol  | str   | symbol="SH600000"；证券代码，可以是 A 股个股代码，A 股场内基金代码，A 股指数，美股代码，美股指数 |
 | token   | str   | token=None；雪球 xq_a_token                                        |
-| timeout | float | timeout=None；默认不设置超时参数                                        |
 
 输出参数
 
@@ -1288,10 +1362,10 @@ print(stock_individual_spot_xq_df)
 
 ### 历史行情数据
 
-(stock_zh_a_hist)=
+(stock_zh_a_hist_em)=
 #### 历史行情数据-东财
 
-接口：stock_zh_a_hist
+接口：stock_zh_a_hist_em
 
 目标地址：https://quote.eastmoney.com/concept/sh603777.html?from=classic(示例)
 
@@ -1308,7 +1382,6 @@ print(stock_individual_spot_xq_df)
 | start_date | str   | start_date='20210301'；开始查询的日期                           |
 | end_date   | str   | end_date='20210616'；结束查询的日期                             |
 | adjust     | str   | 默认返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据               |
-| timeout    | float | timeout=None；默认不设置超时参数                                  |
 
 股票数据复权
 
@@ -1353,8 +1426,8 @@ print(stock_individual_spot_xq_df)
 ```python
 import akshare as ak
 
-stock_zh_a_hist_df = ak.stock_zh_a_hist(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="")
-print(stock_zh_a_hist_df)
+stock_zh_a_hist_em_df = ak.stock_zh_a_hist_em(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="")
+print(stock_zh_a_hist_em_df)
 ```
 
 数据示例-历史行情数据-不复权
@@ -1380,8 +1453,8 @@ print(stock_zh_a_hist_df)
 ```python
 import akshare as ak
 
-stock_zh_a_hist_df = ak.stock_zh_a_hist(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="qfq")
-print(stock_zh_a_hist_df)
+stock_zh_a_hist_em_df = ak.stock_zh_a_hist_em(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="qfq")
+print(stock_zh_a_hist_em_df)
 ```
 
 数据示例-历史行情数据-前复权
@@ -1407,8 +1480,8 @@ print(stock_zh_a_hist_df)
 ```python
 import akshare as ak
 
-stock_zh_a_hist_df = ak.stock_zh_a_hist(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="hfq")
-print(stock_zh_a_hist_df)
+stock_zh_a_hist_em_df = ak.stock_zh_a_hist_em(symbol="000001", period="daily", start_date="20170301", end_date='20240528', adjust="hfq")
+print(stock_zh_a_hist_em_df)
 ```
 
 数据示例-历史行情数据-后复权
@@ -1429,24 +1502,23 @@ print(stock_zh_a_hist_df)
 [1760 rows x 12 columns]
 ```
 
-(stock_zh_a_daily)=
+(stock_zh_a_hist_sina)=
 #### 历史行情数据-新浪
 
-接口：stock_zh_a_daily
-
-P.S. 建议切换为 stock_zh_a_hist 接口使用（该接口数据质量高，访问无限制）
+接口：stock_zh_a_hist_sina
 
 目标地址：https://finance.sina.com.cn/realstock/company/sh600006/nc.shtml(示例)
 
-描述：新浪财经-沪深京 A 股的数据，历史数据按日频率更新；注意其中的 **sh689009** 为 CDR，请 通过 **ak.stock_zh_a_cdr_daily** 接口获取
+描述：新浪财经-沪深京 A 股的数据，历史数据按日频率更新；注意其中的 **sh689009** 为 CDR，请 通过 **ak.stock_zh_a_cdr_hist_sina** 接口获取；period 可选日线、周线、月线
 
-限量：单次返回指定沪深京 A 股上市公司指定日期间的历史行情日频率数据，多次获取容易封禁 IP
+限量：单次返回指定沪深京 A 股上市公司指定日期间的历史行情日频率数据，多次获取容易封禁 IP；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额、换手率为周期内之和，其余列取最后一个交易日的值；复权因子（adjust 以 -factor 结尾）只能与 period='daily' 一起使用
 
 输入参数
 
 | 名称         | 类型  | 描述                                                                                   |
 |------------|-----|--------------------------------------------------------------------------------------|
-| symbol     | str | symbol='sh600000'；股票代码可以在 **ak.stock_zh_a_spot()** 中获取                              |
+| symbol     | str | symbol='sh600000'；股票代码可以在 **ak.stock_zh_a_spot_sina()** 中获取                              |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | start_date | str | start_date='20201103'；开始查询的日期                                                       |
 | end_date   | str | end_date='20201116'；结束查询的日期                                                         |
 | adjust     | str | 默认返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；hfq-factor: 返回后复权因子；qfq-factor: 返回前复权因子 |
@@ -1491,7 +1563,7 @@ P.S. 建议切换为 stock_zh_a_hist 接口使用（该接口数据质量高，�
 ```python
 import akshare as ak
 
-stock_zh_a_daily_qfq_df = ak.stock_zh_a_daily(symbol="sz000001", start_date="19910403", end_date="20231027", adjust="qfq")
+stock_zh_a_daily_qfq_df = ak.stock_zh_a_hist_sina(symbol="sz000001", start_date="19910403", end_date="20231027", adjust="qfq")
 print(stock_zh_a_daily_qfq_df)
 ```
 
@@ -1513,12 +1585,40 @@ print(stock_zh_a_daily_qfq_df)
 [7735 rows x 9 columns]
 ```
 
+接口示例-周线（前复权）
+
+```python
+import akshare as ak
+
+stock_zh_a_hist_sina_df = ak.stock_zh_a_hist_sina(symbol="sz000001", period="weekly", start_date="20250101", end_date="20261113", adjust="qfq")
+print(stock_zh_a_hist_sina_df)
+```
+
+数据示例-周线（前复权）
+
+```
+          date   open   high  ...        amount  outstanding_share  turnover
+0   2025-01-03  10.60  10.79  ...  6.781578e+09       1.940557e+10  0.029896
+1   2025-01-10  10.24  10.46  ...  5.079075e+09       1.940557e+10  0.022908
+2   2025-01-17  10.12  10.43  ...  4.963696e+09       1.940557e+10  0.022437
+3   2025-01-24  10.35  10.36  ...  6.267862e+09       1.940557e+10  0.028554
+4   2025-01-27  10.24  10.39  ...  1.324271e+09       1.940557e+10  0.005936
+..         ...    ...    ...  ...           ...                ...       ...
+92  2026-10-16  11.62  11.83  ...  6.524418e+09       1.940568e+10  0.029096
+93  2026-10-23  11.48  11.68  ...  6.923529e+09       1.940568e+10  0.031294
+94  2026-10-30  11.15  11.67  ...  9.584245e+09       1.940568e+10  0.043272
+95  2026-11-06  11.60  11.86  ...  9.384938e+09       1.940568e+10  0.041437
+96  2026-11-13  11.78  12.10  ...  7.450034e+09       1.940568e+10  0.032346
+
+[97 rows x 9 columns]
+```
+
 接口示例-历史行情数据（后复权）
 
 ```python
 import akshare as ak
 
-stock_zh_a_daily_hfq_df = ak.stock_zh_a_daily(symbol="sz000001", start_date="19910403", end_date="20231027", adjust="hfq")
+stock_zh_a_daily_hfq_df = ak.stock_zh_a_hist_sina(symbol="sz000001", start_date="19910403", end_date="20231027", adjust="hfq")
 print(stock_zh_a_daily_hfq_df)
 ```
 
@@ -1545,7 +1645,7 @@ print(stock_zh_a_daily_hfq_df)
 ```python
 import akshare as ak
 
-qfq_factor_df = ak.stock_zh_a_daily(symbol="sz000002", adjust="qfq-factor")
+qfq_factor_df = ak.stock_zh_a_hist_sina(symbol="sz000002", adjust="qfq-factor")
 print(qfq_factor_df)
 ```
 
@@ -1597,7 +1697,7 @@ print(qfq_factor_df)
 ```python
 import akshare as ak
 
-hfq_factor_df = ak.stock_zh_a_daily(symbol="sz000002", adjust="hfq-factor")
+hfq_factor_df = ak.stock_zh_a_hist_sina(symbol="sz000002", adjust="hfq-factor")
 print(hfq_factor_df)
 ```
 
@@ -1660,10 +1760,9 @@ print(hfq_factor_df)
 | 名称         | 类型    | 描述                                         |
 |------------|-------|--------------------------------------------|
 | symbol     | str   | symbol='sz000001'；带市场标识                   |
-| start_date | str   | start_date='19000101'；开始查询的日期             |
-| end_date   | str   | end_date='20500101'；结束查询的日期               |
+| start_date | str   | start_date='19000101'；开始查询的日期，格式 YYYYMMDD 或 YYYY-MM-DD |
+| end_date   | str   | end_date='20500101'；结束查询的日期，格式 YYYYMMDD 或 YYYY-MM-DD   |
 | adjust     | str   | 默认返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据 |
-| timeout    | float | timeout=None；默认不设置超时参数                    |
 
 股票数据复权
 
@@ -1768,10 +1867,10 @@ print(stock_zh_a_hist_tx_df)
 [5 rows x 8 columns]
 ```
 
-(stock_zh_a_minute)=
+(stock_zh_a_hist_min_sina)=
 #### 分时数据-新浪
 
-接口：stock_zh_a_minute
+接口：stock_zh_a_hist_min_sina
 
 目标地址：http://finance.sina.com.cn/realstock/company/sh600519/nc.shtml
 
@@ -1804,8 +1903,8 @@ print(stock_zh_a_hist_tx_df)
 ```python
 import akshare as ak
 
-stock_zh_a_minute_df = ak.stock_zh_a_minute(symbol='sh600751', period='1', adjust="qfq")
-print(stock_zh_a_minute_df)
+stock_zh_a_hist_min_sina_df = ak.stock_zh_a_hist_min_sina(symbol='sh600751', period='1', adjust="qfq")
+print(stock_zh_a_hist_min_sina_df)
 ```
 
 数据示例
@@ -2037,7 +2136,7 @@ print(stock_intraday_em_df)
 | 名称     | 类型  | 描述                            |
 |--------|-----|-------------------------------|
 | symbol | str | symbol="sz000001"；带市场标识的股票代码 |
-| date   | str | date="20240321"；交易日          |
+| date   | str | date="20261113"；交易日          |
 
 输出参数
 
@@ -2056,7 +2155,7 @@ print(stock_intraday_em_df)
 ```python
 import akshare as ak
 
-stock_intraday_sina_df = ak.stock_intraday_sina(symbol="sz000001", date="20240321")
+stock_intraday_sina_df = ak.stock_intraday_sina(symbol="sz000001", date="20261113")
 print(stock_intraday_sina_df)
 ```
 
@@ -2064,18 +2163,73 @@ print(stock_intraday_sina_df)
 
 ```
         symbol  name  ticktime  price   volume  prev_price kind
-0    sz000001  平安银行  09:25:00  10.45   437400        0.00    U
-1    sz000001  平安银行  09:30:00  10.44    29100       10.45    D
-2    sz000001  平安银行  09:30:03  10.45   356400       10.44    U
-3    sz000001  平安银行  09:30:06  10.45    65500       10.45    D
-4    sz000001  平安银行  09:30:09  10.46    35800       10.45    U
-..        ...   ...       ...    ...      ...         ...  ...
-818  sz000001  平安银行  14:56:03  10.46    22100       10.46    D
-819  sz000001  平安银行  14:56:18  10.47    20700       10.46    U
-820  sz000001  平安银行  14:56:24  10.47   156000       10.47    U
-821  sz000001  平安银行  14:56:45  10.46    78900       10.47    D
-822  sz000001  平安银行  15:00:00  10.47  1472200       10.46    E
-[823 rows x 7 columns]
+0     sz000001  平安银行  09:25:00  11.76   415900        0.00    D
+1     sz000001  平安银行  09:30:00  11.76    77200       11.76    U
+2     sz000001  平安银行  09:30:03  11.74   815800       11.76    D
+3     sz000001  平安银行  09:30:06  11.73   218200       11.74    D
+4     sz000001  平安银行  09:30:09  11.72   202800       11.73    D
+...        ...   ...       ...    ...      ...         ...  ...
+2207  sz000001  平安银行  14:56:48  12.06    26200       12.05    U
+2208  sz000001  平安银行  14:56:54  12.06   315900       12.05    U
+2209  sz000001  平安银行  14:56:57  12.05    20500       12.06    D
+2210  sz000001  平安银行  14:57:00  12.06    18900       12.05    U
+2211  sz000001  平安银行  15:00:00  12.07  1388100       12.06    U
+[2212 rows x 7 columns]
+```
+
+(stock_zh_a_tick_tx)=
+#### 分笔数据-腾讯
+
+接口：stock_zh_a_tick_tx
+
+目标地址：https://gu.qq.com/sz300494/gp/detail
+
+描述：腾讯财经-指定股票最近一个交易日的分笔成交数据
+
+限量：单次返回指定股票最近一个交易日的全部分笔数据
+
+输入参数
+
+| 名称     | 类型  | 描述                     |
+|--------|-----|------------------------|
+| symbol | str | symbol="sz000001"；股票代码 |
+
+输出参数
+
+| 名称   | 类型      | 描述 |
+|------|---------|----|
+| 成交时间 | str     | -  |
+| 成交价格 | float64 | -  |
+| 价格变动 | float64 | -  |
+| 成交量  | int64   | -  |
+| 成交金额 | int64   | -  |
+| 性质   | str     | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_zh_a_tick_tx_df = ak.stock_zh_a_tick_tx(symbol="sz000001")
+print(stock_zh_a_tick_tx_df)
+```
+
+数据示例
+
+```
+          成交时间   成交价格  价格变动   成交量     成交金额  性质
+0     09:25:00  11.76 -0.02  4159  4890984  卖盘
+1     09:30:00  11.76  0.00   772   907155  买盘
+2     09:30:03  11.74 -0.02  8158  9585488  卖盘
+3     09:30:06  11.73 -0.01  2182  2559981  卖盘
+4     09:30:09  11.72 -0.01  2028  2377217  卖盘
+...        ...    ...   ...   ...      ...  ..
+4674  15:12:00  12.07  0.00    43    51901  买盘
+4675  15:13:30  12.07  0.00    20    24140  买盘
+4676  15:13:45  12.07  0.00    10    12070  买盘
+4677  15:14:45  12.07  0.00     3     3621  买盘
+4678  15:15:00  12.07  0.00    25    30175  买盘
+[4679 rows x 6 columns]
 ```
 
 (stock_zh_a_hist_pre_min_em)=
@@ -2314,7 +2468,6 @@ print(stock_zh_valuation_comparison_em_df)
 | 权益乘数-24A    | float64 | -  |
 | ROE-3年平均排名  | float64 | -  |
 
-
 接口示例
 
 ```python
@@ -2389,16 +2542,16 @@ print(stock_zh_scale_comparison_em_df)
 
 ## A股-CDR
 
-(stock_zh_a_cdr_daily)=
+(stock_zh_a_cdr_hist_sina)=
 ### 历史行情数据
 
-接口：stock_zh_a_cdr_daily
+接口：stock_zh_a_cdr_hist_sina
 
 目标地址：https://finance.sina.com.cn/realstock/company/sh689009/nc.shtml
 
-描述：上海证券交易所-科创板-CDR
+描述：上海证券交易所-科创板-CDR；period 可选日线、周线、月线
 
-限量：单次返回指定 CDR 的日频率数据，分钟历史行情数据可以通过 stock_zh_a_minute 获取
+限量：单次返回指定 CDR 的日频率数据，分钟历史行情数据可以通过 stock_zh_a_hist_min_sina 获取；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额为周期内之和
 
 名词解释：
 
@@ -2410,27 +2563,32 @@ print(stock_zh_scale_comparison_em_df)
 | 名称         | 类型  | 描述                          |
 |------------|-----|-----------------------------|
 | symbol     | str | symbol='sh689009'; CDR 股票代码 |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | start_date | str | start_date='20201103'       |
 | end_date   | str | end_date='20201116'         |
 
 输出参数
 
-| 名称     | 类型      | 描述      |
-|--------|---------|---------|
-| date   | object  | 交易日     |
-| open   | float64 | -       |
-| high   | float64 | -       |
-| low    | float64 | -       |
-| close  | float64 | -       |
-| volume | float64 | 注意单位：手 |
+| 名称      | 类型    | 描述         |
+|-----------|---------|--------------|
+| date      | object  | 交易日       |
+| prevclose | float64 | -            |
+| open      | float64 | -            |
+| high      | float64 | -            |
+| low       | float64 | -            |
+| close     | float64 | -            |
+| volume    | float64 | 注意单位：手 |
+| amount    | float64 | -            |
+| postVol   | float64 | -            |
+| postAmt   | float64 | -            |
 
 接口示例
 
 ```python
 import akshare as ak
 
-stock_zh_a_cdr_daily_df = ak.stock_zh_a_cdr_daily(symbol='sh689009', start_date='20201103', end_date='20201116')
-print(stock_zh_a_cdr_daily_df)
+stock_zh_a_cdr_hist_sina_df = ak.stock_zh_a_cdr_hist_sina(symbol='sh689009', start_date='20201103', end_date='20201116')
+print(stock_zh_a_cdr_hist_sina_df)
 ```
 
 数据示例
@@ -2525,10 +2683,10 @@ print(stock_zh_b_spot_em_df)
 113  114  900948   伊泰Ｂ股  1.465  ... -0.61   0.14   47.38    67.81
 ```
 
-(stock_zh_b_spot)=
+(stock_zh_b_spot_sina)=
 #### 实时行情数据-新浪
 
-接口：stock_zh_b_spot
+接口：stock_zh_b_spot_sina
 
 目标地址：http://vip.stock.finance.sina.com.cn/mkt/#hs_b
 
@@ -2565,8 +2723,8 @@ print(stock_zh_b_spot_em_df)
 ```python
 import akshare as ak
 
-stock_zh_b_spot_df = ak.stock_zh_b_spot()
-print(stock_zh_b_spot_df)
+stock_zh_b_spot_sina_df = ak.stock_zh_b_spot_sina()
+print(stock_zh_b_spot_sina_df)
 ```
 
 数据示例-实时行情数据
@@ -2588,22 +2746,23 @@ print(stock_zh_b_spot_df)
 
 ### 历史行情数据
 
-(stock_zh_b_daily)=
+(stock_zh_b_hist_sina)=
 #### 历史行情数据
 
-接口：stock_zh_b_daily
+接口：stock_zh_b_hist_sina
 
 目标地址：https://finance.sina.com.cn/realstock/company/sh900901/nc.shtml
 
-描述：B 股数据是从新浪财经获取的数据，历史数据按日频率更新
+描述：B 股数据是从新浪财经获取的数据，历史数据按日频率更新；period 可选日线、周线、月线
 
-限量：单次返回指定 B 股上市公司指定日期间的历史行情日频率数据
+限量：单次返回指定 B 股上市公司指定日期间的历史行情日频率数据；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额、换手率为周期内之和，其余列取最后一个交易日的值；复权因子（adjust 以 -factor 结尾）只能与 period='daily' 一起使用
 
 输入参数
 
 | 名称         | 类型  | 描述                                                                                   |
 |------------|-----|--------------------------------------------------------------------------------------|
-| symbol     | str | symbol='sh900901'；股票代码可以在 **ak.stock_zh_b_spot()** 中获取                              |
+| symbol     | str | symbol='sh900901'；股票代码可以在 **ak.stock_zh_b_spot_sina()** 中获取                              |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | start_date | str | start_date='20201103'；开始查询的日期                                                       |
 | end_date   | str | end_date='20201116'；结束查询的日期                                                         |
 | adjust     | str | 默认返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；hfq-factor: 返回后复权因子；qfq-factor: 返回前复权因子 |
@@ -2647,7 +2806,7 @@ print(stock_zh_b_spot_df)
 ```python
 import akshare as ak
 
-stock_zh_b_daily_qfq_df = ak.stock_zh_b_daily(symbol="sh900901", start_date="19900103", end_date="20240722", adjust="qfq")
+stock_zh_b_daily_qfq_df = ak.stock_zh_b_hist_sina(symbol="sh900901", start_date="19900103", end_date="20240722", adjust="qfq")
 print(stock_zh_b_daily_qfq_df)
 ```
 
@@ -2674,7 +2833,7 @@ print(stock_zh_b_daily_qfq_df)
 ```python
 import akshare as ak
 
-stock_zh_b_daily_hfq_df = ak.stock_zh_b_daily(symbol="sh900901", start_date="19900103", end_date="20240722", adjust="hfq")
+stock_zh_b_daily_hfq_df = ak.stock_zh_b_hist_sina(symbol="sh900901", start_date="19900103", end_date="20240722", adjust="hfq")
 print(stock_zh_b_daily_hfq_df)
 ```
 
@@ -2701,7 +2860,7 @@ print(stock_zh_b_daily_hfq_df)
 ```python
 import akshare as ak
 
-qfq_factor_df = ak.stock_zh_b_daily(symbol="sh900901", adjust="qfq-factor")
+qfq_factor_df = ak.stock_zh_b_hist_sina(symbol="sh900901", adjust="qfq-factor")
 print(qfq_factor_df)
 ```
 
@@ -2741,7 +2900,7 @@ print(qfq_factor_df)
 ```python
 import akshare as ak
 
-hfq_factor_df = ak.stock_zh_b_daily(symbol="sh900901", adjust="hfq-factor")
+hfq_factor_df = ak.stock_zh_b_hist_sina(symbol="sh900901", adjust="hfq-factor")
 print(hfq_factor_df)
 ```
 
@@ -2776,10 +2935,10 @@ print(hfq_factor_df)
 24 1900-01-01    1.0000000000000000
 ```
 
-(stock_zh_b_minute)=
+(stock_zh_b_hist_min_sina)=
 #### 分时数据
 
-接口：stock_zh_b_minute
+接口：stock_zh_b_hist_min_sina
 
 目标地址：http://finance.sina.com.cn/realstock/company/sh900901/nc.shtml
 
@@ -2811,8 +2970,8 @@ print(hfq_factor_df)
 ```python
 import akshare as ak
 
-stock_zh_b_minute_df = ak.stock_zh_b_minute(symbol='sh900901', period='1', adjust="qfq")
-print(stock_zh_b_minute_df)
+stock_zh_b_hist_min_sina_df = ak.stock_zh_b_hist_min_sina(symbol='sh900901', period='1', adjust="qfq")
+print(stock_zh_b_hist_min_sina_df)
 ```
 
 数据示例
@@ -3093,7 +3252,7 @@ print(stock_xgsr_ths_df)
 
 描述：同花顺-数据中心-新股数据-IPO受益股
 
-限量：单次返回当前交易日的所有数据；该数据每周更新一次，返回最近一周的数据
+限量：单次返回当前交易日的所有数据；该数据每周更新一次，返回最近一周的数据；同花顺的页面没有数据时返回空表（2026-11-14 实测页面为空）
 
 输入参数
 
@@ -3209,10 +3368,10 @@ print(stock_zh_a_stop_em_df)
 
 ## 科创板
 
-(stock_zh_kcb_spot)=
+(stock_zh_kcb_spot_sina)=
 ### 实时行情数据
 
-接口：stock_zh_kcb_spot
+接口：stock_zh_kcb_spot_sina
 
 目标地址：http://vip.stock.finance.sina.com.cn/mkt/#kcb
 
@@ -3255,8 +3414,8 @@ print(stock_zh_a_stop_em_df)
 ```python
 import akshare as ak
 
-stock_zh_kcb_spot_df = ak.stock_zh_kcb_spot()
-print(stock_zh_kcb_spot_df)
+stock_zh_kcb_spot_sina_df = ak.stock_zh_kcb_spot_sina()
+print(stock_zh_kcb_spot_sina_df)
 ```
 
 数据示例
@@ -3276,22 +3435,23 @@ print(stock_zh_kcb_spot_df)
 390  sh689009  九号公司   54.75 -0.91  ...   0.927  3.875682e+06  2.425397e+06  0.29878
 ```
 
-(stock_zh_kcb_daily)=
+(stock_zh_kcb_hist_sina)=
 ### 历史行情数据
 
-接口：stock_zh_kcb_daily
+接口：stock_zh_kcb_hist_sina
 
 目标地址：https://finance.sina.com.cn/realstock/company/sh688001/nc.shtml(示例)
 
-描述：新浪财经-科创板股票历史行情数据
+描述：新浪财经-科创板股票历史行情数据；period 可选日线、周线、月线
 
-限量：单次返回指定 symbol 和 adjust 的所有历史行情数据；请控制采集的频率，大量抓取容易封IP
+限量：单次返回指定 symbol 和 adjust 的所有历史行情数据；请控制采集的频率，大量抓取容易封IP；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额、换手率为周期内之和，其余列取最后一个交易日的值；复权因子（adjust 以 -factor 结尾）只能与 period='daily' 一起使用
 
 输入参数
 
 | 名称     | 类型  | 描述                                                                                 |
 |--------|-----|------------------------------------------------------------------------------------|
 | symbol | str | symbol="sh688008"；带市场标识的股票代码                                                      |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | adjust | str | 默认不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；hfq-factor: 返回后复权因子；qfq-factor: 返回前复权因子 |
 
 输出参数
@@ -3314,8 +3474,8 @@ print(stock_zh_kcb_spot_df)
 ```python
 import akshare as ak
 
-stock_zh_kcb_daily_df = ak.stock_zh_kcb_daily(symbol="sh688399", adjust="hfq")
-print(stock_zh_kcb_daily_df)
+stock_zh_kcb_hist_sina_df = ak.stock_zh_kcb_hist_sina(symbol="sh688399", adjust="hfq")
+print(stock_zh_kcb_hist_sina_df)
 ```
 
 数据示例-历史行情数据（后复权）
@@ -3366,8 +3526,8 @@ print(stock_zh_kcb_daily_df)
 
 | 名称        | 类型  | 描述                   |
 |-----------|-----|----------------------|
-| from_page | int | from_page=1；始获取的页码  |
-| to_page   | int | to_page=100；结束获取的页码 |
+| start_page | int | start_page=1；始获取的页码  |
+| end_page   | int | end_page=100；结束获取的页码 |
 
 输出参数
 
@@ -3385,7 +3545,7 @@ print(stock_zh_kcb_daily_df)
 ```python
 import akshare as ak
 
-stock_zh_kcb_report_em_df = ak.stock_zh_kcb_report_em(from_page=1, to_page=100)
+stock_zh_kcb_report_em_df = ak.stock_zh_kcb_report_em(start_page=1, end_page=100)
 print(stock_zh_kcb_report_em_df)
 ```
 
@@ -3468,10 +3628,10 @@ print(stock_zh_ah_spot_em_df)
 [150 rows x 10 columns]
 ```
 
-(stock_zh_ah_spot)=
+(stock_zh_ah_spot_tx)=
 ### 实时行情数据-腾讯
 
-接口：stock_zh_ah_spot
+接口：stock_zh_ah_spot_tx
 
 目标地址：https://stockapp.finance.qq.com/mstats/#mod=list&id=hk_ah&module=HK&type=AH
 
@@ -3508,8 +3668,8 @@ print(stock_zh_ah_spot_em_df)
 ```python
 import akshare as ak
 
-stock_zh_ah_spot_df = ak.stock_zh_ah_spot()
-print(stock_zh_ah_spot_df)
+stock_zh_ah_spot_tx_df = ak.stock_zh_ah_spot_tx()
+print(stock_zh_ah_spot_tx_df)
 ```
 
 数据示例
@@ -3530,10 +3690,10 @@ print(stock_zh_ah_spot_df)
 [160 rows x 13 columns]
 ```
 
-(stock_zh_ah_daily)=
+(stock_zh_ah_daily_tx)=
 ### 历史行情数据
 
-接口：stock_zh_ah_daily
+接口：stock_zh_ah_daily_tx
 
 目标地址：https://gu.qq.com/hk02359/gp
 
@@ -3545,7 +3705,7 @@ print(stock_zh_ah_spot_df)
 
 | 名称         | 类型  | 描述                                                          |
 |------------|-----|-------------------------------------------------------------|
-| symbol     | str | symbol="02318"；港股股票代码，可以通过 **ak.stock_zh_ah_name()** 函数获取 |
+| symbol     | str | symbol="02318"；港股股票代码，可以通过 **ak.stock_zh_ah_name_tx()** 函数获取 |
 | start_year | str | start_year="2000"；开始年份                                     |
 | end_year   | str | end_year="2019"；结束年份                                       |
 | adjust     | str | adjust=""；默认为空不复权；'qfq': 前复权，'hfq': 后复权                  |
@@ -3566,8 +3726,8 @@ print(stock_zh_ah_spot_df)
 ```python
 import akshare as ak
 
-stock_zh_ah_daily_df = ak.stock_zh_ah_daily(symbol="02318", start_year="2022", end_year="2024", adjust="")
-print(stock_zh_ah_daily_df)
+stock_zh_ah_daily_tx_df = ak.stock_zh_ah_daily_tx(symbol="02318", start_year="2022", end_year="2024", adjust="")
+print(stock_zh_ah_daily_tx_df)
 ```
 
 数据示例
@@ -3588,10 +3748,10 @@ print(stock_zh_ah_daily_df)
 [758 rows x 6 columns]
 ```
 
-(stock_zh_ah_name)=
+(stock_zh_ah_name_tx)=
 ### A+H股票字典
 
-接口：stock_zh_ah_name
+接口：stock_zh_ah_name_tx
 
 目标地址：https://stockapp.finance.qq.com/mstats/#mod=list&id=hk_ah&module=HK&type=AH
 
@@ -3617,8 +3777,8 @@ print(stock_zh_ah_daily_df)
 ```python
 import akshare as ak
 
-stock_zh_ah_name_df = ak.stock_zh_ah_name()
-print(stock_zh_ah_name_df)
+stock_zh_ah_name_tx_df = ak.stock_zh_ah_name_tx()
+print(stock_zh_ah_name_tx_df)
 ```
 
 数据示例
@@ -3706,10 +3866,10 @@ print(stock_us_spot_em_df)
 [11621 rows x 16 columns]
 ```
 
-(stock_us_spot)=
+(stock_us_spot_sina)=
 ### 实时行情数据-新浪
 
-接口：stock_us_spot
+接口：stock_us_spot_sina
 
 目标地址：https://finance.sina.com.cn/stock/usstock/sector.shtml
 
@@ -3734,11 +3894,11 @@ print(stock_us_spot_em_df)
 ```python
 import akshare as ak
 
-us_stock_current_df = ak.stock_us_spot()
+us_stock_current_df = ak.stock_us_spot_sina()
 print(us_stock_current_df)
 ```
 
-数据示例(美股股票代码可通过 ak.get_us_stock_name() 函数返回值)
+数据示例(美股股票代码可通过 ak.stock_us_name_sina() 函数返回值)
 
 ```
                                                  name  \
@@ -3791,10 +3951,50 @@ print(us_stock_current_df)
 79   3089789   120621698914   15.65011561    NYSE         750
 ```
 
-(stock_us_hist)=
+(stock_us_name_sina)=
+### 美股-代码与名称
+
+接口：stock_us_name_sina
+
+目标地址：https://finance.sina.com.cn/stock/usstock/sector.shtml
+
+描述：新浪财经-美股的英文名称、中文名称与代码，代码可作为 stock_us_hist_sina 的 symbol 参数
+
+限量：单次返回全部美股，需翻 900 多页，耗时数分钟
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称     | 类型  | 描述 |
+|--------|-----|----|
+| name   | str | -  |
+| cname  | str | -  |
+| symbol | str | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_us_name_sina_df = ak.stock_us_name_sina()
+print(stock_us_name_sina_df)
+```
+
+数据示例
+
+```
+因请求限流或耗时过长，暂无数据示例
+```
+
+(stock_us_hist_em)=
 ### 历史行情数据-东财
 
-接口：stock_us_hist
+接口：stock_us_hist_em
 
 目标地址：https://quote.eastmoney.com/us/ENTX.html#fullScreenChart
 
@@ -3833,8 +4033,8 @@ print(us_stock_current_df)
 ```python
 import akshare as ak
 
-stock_us_hist_df = ak.stock_us_hist(symbol='106.TTE', period="daily", start_date="20200101", end_date="20240214", adjust="qfq")
-print(stock_us_hist_df)
+stock_us_hist_em_df = ak.stock_us_hist_em(symbol='106.TTE', period="daily", start_date="20200101", end_date="20240214", adjust="qfq")
+print(stock_us_hist_em_df)
 ```
 
 数据示例
@@ -3874,7 +4074,6 @@ print(stock_us_hist_df)
 |---------|-------|-------------------------|
 | symbol  | str   | symbol="NVDA"；股票代码     |
 | token   | str   | token=None；雪球 xq_a_token |
-| timeout | float | timeout=None；默认不设置超时参数 |
 
 输出参数
 
@@ -3990,25 +4189,26 @@ print(stock_us_hist_min_em_df)
 1954  2021-09-04 04:00:00  6.70  6.70  6.70  6.67    243168    1549848.0  6.478
 ```
 
-(stock_us_daily)=
+(stock_us_hist_sina)=
 ### 历史行情数据-新浪
 
-接口：stock_us_daily
+接口：stock_us_hist_sina
 
 目标地址：http://finance.sina.com.cn/stock/usstock/sector.shtml
 
-描述：美股历史行情数据，设定 adjust="qfq" 则返回前复权后的数据，默认 adjust=""，则返回未复权的数据，历史数据按日频率更新
+描述：美股历史行情数据，设定 adjust="qfq" 则返回前复权后的数据，默认 adjust=""，则返回未复权的数据，历史数据按日频率更新；period 可选日线、周线、月线
 
-限量：单次返回指定上市公司的指定 adjust 后的所有历史行情数据
+限量：单次返回指定上市公司的指定 adjust 后的所有历史行情数据；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额、换手率为周期内之和，其余列取最后一个交易日的值；复权因子（adjust 以 -factor 结尾）只能与 period='daily' 一起使用
 
 输入参数
 
 | 名称     | 类型  | 描述                                                                  |
 |--------|-----|---------------------------------------------------------------------|
-| symbol | str | 美股代码，可以通过 **ak.get_us_stock_name()** 函数返回所有美股代码，由于美股数据量大，建议按需要获取 |
+| symbol | str | 美股代码，可以通过 **ak.stock_us_name_sina()** 函数返回所有美股代码，由于美股数据量大，建议按需要获取 |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | adjust | str | adjust="qfq" 则返回前复权后的数据，默认 adjust=""，则返回未复权的数据                     |
 
-**ak.get_us_stock_name()**: will return a pandas.DataFrame, which contains name, cname and symbol, you should use
+**ak.stock_us_name_sina()**: will return a pandas.DataFrame, which contains name, cname and symbol, you should use
 symbol!
 
 输出参数-历史数据
@@ -4039,8 +4239,8 @@ P.S. "CIEN" 股票的新浪美股数据由于复权因子错误，暂不返回�
 ```python
 import akshare as ak
 
-stock_us_daily_df = ak.stock_us_daily(symbol="AAPL", adjust="")
-print(stock_us_daily_df)
+stock_us_hist_sina_df = ak.stock_us_hist_sina(symbol="AAPL", adjust="")
+print(stock_us_hist_sina_df)
 ```
 
 数据示例-未复权数据
@@ -4065,8 +4265,8 @@ print(stock_us_daily_df)
 ```python
 import akshare as ak
 
-stock_us_daily_df = ak.stock_us_daily(symbol="AAPL", adjust="qfq")
-print(stock_us_daily_df)
+stock_us_hist_sina_df = ak.stock_us_hist_sina(symbol="AAPL", adjust="qfq")
+print(stock_us_hist_sina_df)
 ```
 
 数据示例-前复权调整后的数据
@@ -4091,7 +4291,7 @@ print(stock_us_daily_df)
 ```python
 import akshare as ak
 
-qfq_df = ak.stock_us_daily(symbol="AAPL", adjust="qfq-factor")
+qfq_df = ak.stock_us_hist_sina(symbol="AAPL", adjust="qfq-factor")
 print(qfq_df)
 ```
 
@@ -4377,10 +4577,10 @@ print(stock_hk_main_board_spot_em_df)
 2282  2283  01160        金石资本集团  ...   0.750    1600000.0     747500.0
 ```
 
-(stock_hk_spot)=
+(stock_hk_spot_sina)=
 ### 实时行情数据-新浪
 
-接口：stock_hk_spot
+接口：stock_hk_spot_sina
 
 目标地址：https://vip.stock.finance.sina.com.cn/mkt/#qbgg_hk
 
@@ -4420,8 +4620,8 @@ print(stock_hk_main_board_spot_em_df)
 ```python
 import akshare as ak
 
-stock_hk_spot_df = ak.stock_hk_spot()
-print(stock_hk_spot_df)
+stock_hk_spot_sina_df = ak.stock_hk_spot_sina()
+print(stock_hk_spot_sina_df)
 ```
 
 数据示例
@@ -4461,7 +4661,6 @@ print(stock_hk_spot_df)
 |---------|-------|-------------------------|
 | symbol  | str   | symbol="02097"；股票代码    |
 | token   | str   | token=None；雪球 xq_a_token |
-| timeout | float | timeout=None；默认不设置超时参数 |
 
 输出参数
 
@@ -4611,10 +4810,10 @@ print(stock_hk_hist_min_em_df)
 329  2021-09-07 16:00:00  14.09  14.15  14.15  ...  47500   669150.0  0.42  0.02
 ```
 
-(stock_hk_hist)=
+(stock_hk_hist_em)=
 ### 历史行情数据-东财
 
-接口：stock_hk_hist
+接口：stock_hk_hist_em
 
 目标地址：https://quote.eastmoney.com/hk/08367.html
 
@@ -4653,8 +4852,8 @@ print(stock_hk_hist_min_em_df)
 ```python
 import akshare as ak
 
-stock_hk_hist_df = ak.stock_hk_hist(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="")
-print(stock_hk_hist_df)
+stock_hk_hist_em_df = ak.stock_hk_hist_em(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="")
+print(stock_hk_hist_em_df)
 ```
 
 数据示例-未复权
@@ -4696,7 +4895,7 @@ print(stock_hk_hist_df)
 ```python
 import akshare as ak
 
-stock_hk_hist_qfq_df = ak.stock_hk_hist(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="qfq")
+stock_hk_hist_qfq_df = ak.stock_hk_hist_em(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="qfq")
 print(stock_hk_hist_qfq_df)
 ```
 
@@ -4739,7 +4938,7 @@ print(stock_hk_hist_qfq_df)
 ```python
 import akshare as ak
 
-stock_hk_hist_hfq_df = ak.stock_hk_hist(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="hfq")
+stock_hk_hist_hfq_df = ak.stock_hk_hist_em(symbol="00593", period="daily", start_date="19700101", end_date="22220101", adjust="hfq")
 print(stock_hk_hist_hfq_df)
 ```
 
@@ -4761,23 +4960,24 @@ print(stock_hk_hist_hfq_df)
 [4775 rows x 11 columns]
 ```
 
-(stock_hk_daily)=
+(stock_hk_hist_sina)=
 ### 历史行情数据-新浪
 
-接口：stock_hk_daily
+接口：stock_hk_hist_sina
 
 目标地址：http://stock.finance.sina.com.cn/hkstock/quotes/01336.html(个例)
 
-描述：港股-历史行情数据，可以选择返回复权后数据，更新频率为日频
+描述：港股-历史行情数据，可以选择返回复权后数据，更新频率为日频；period 可选日线、周线、月线
 
 限量：单次返回指定上市公司的历史行情数据（包括前后复权因子），提供新浪财经拥有的该股票的所有数据(
-并不等于该股票从上市至今的数据)
+并不等于该股票从上市至今的数据)；period 取 weekly 或 monthly 时返回由日线合成的周线或月线：开盘价取第一个交易日，最高价、最低价取极值，收盘价取最后一个交易日，成交量、成交额、换手率为周期内之和，其余列取最后一个交易日的值；复权因子（adjust 以 -factor 结尾）只能与 period='daily' 一起使用
 
 输入参数
 
 | 名称     | 类型  | 描述                                                                                             |
 |--------|-----|------------------------------------------------------------------------------------------------|
-| symbol | str | 港股代码，可以通过 **ak.stock_hk_spot()** 函数返回所有港股代码                                                    |
+| symbol | str | 港股代码，可以通过 **ak.stock_hk_spot_sina()** 函数返回所有港股代码                                                    |
+| period | str | period='daily'; choice of {'daily', 'weekly', 'monthly'}；周线、月线由日线合成，日期为周期内最后一个交易日 |
 | adjust | str | "": 返回未复权的数据 ; qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；qfq-factor: 返回前复权因子和调整；hfq-factor: 返回后复权因子和调整；|
 
 输出参数-历史行情数据（后复权）
@@ -4796,7 +4996,7 @@ print(stock_hk_hist_hfq_df)
 ```python
 import akshare as ak
 
-stock_hk_daily_hfq_df = ak.stock_hk_daily(symbol="00700", adjust="hfq")
+stock_hk_daily_hfq_df = ak.stock_hk_hist_sina(symbol="00700", adjust="hfq")
 print(stock_hk_daily_hfq_df)
 ```
 
@@ -4833,8 +5033,8 @@ print(stock_hk_daily_hfq_df)
 ```python
 import akshare as ak
 
-stock_hk_daily_df = ak.stock_hk_daily(symbol="00700", adjust="")
-print(stock_hk_daily_df)
+stock_hk_hist_sina_df = ak.stock_hk_hist_sina(symbol="00700", adjust="")
+print(stock_hk_hist_sina_df)
 ```
 
 数据示例-历史行情数据（未复权）
@@ -4867,7 +5067,7 @@ print(stock_hk_daily_df)
 ```python
 import akshare as ak
 
-stock_hk_daily_hfq_factor_df = ak.stock_hk_daily(symbol="00700", adjust="hfq-factor")
+stock_hk_daily_hfq_factor_df = ak.stock_hk_hist_sina(symbol="00700", adjust="hfq-factor")
 print(stock_hk_daily_hfq_factor_df)
 ```
 
@@ -4977,21 +5177,22 @@ print(stock_hk_famous_spot_em_df)
 
 输出参数
 
-| 名称             | 类型      | 描述 |
-|----------------|---------|----|
-| 证券代码           | str     | -  |
-| 证券简称           | str     | -  |
-| 上市日期           | str     | -  |
-| 证券类型           | str     | -  |
-| 发行价            | float64 | -  |
-| 发行量（股）         | int64   | -  |
-| 每手股数           | int64   | -  |
-| 每股面值           | str     | -  |
-| 交易所            | str     | -  |
-| 板块             | str     | -  |
-| 年结日            | str     | -  |
-| ISIN（国际证券识别编码） | str     | -  |
-| 是否沪港通标的        | str     | -  |
+| 名称                     | 类型    | 描述 |
+|--------------------------|---------|------|
+| 证券代码                 | str     | -    |
+| 证券简称                 | str     | -    |
+| 上市日期                 | str     | -    |
+| 证券类型                 | str     | -    |
+| 发行价                   | float64 | -    |
+| `发行量(股)`             | int64   | -    |
+| 每手股数                 | int64   | -    |
+| 每股面值                 | str     | -    |
+| 交易所                   | str     | -    |
+| 板块                     | str     | -    |
+| 年结日                   | str     | -    |
+| ISIN（国际证券识别编码） | str     | -    |
+| 是否沪港通标的           | str     | -    |
+| 是否深港通标的           | str     | -    |
 
 接口示例
 
@@ -5029,24 +5230,25 @@ print(stock_hk_security_profile_em_df)
 
 输出参数
 
-| 名称     | 类型     | 描述 |
-|--------|--------|----|
-| 公司名称   | str    | -  |
-| 英文名称   | str    | -  |
-| 注册地    | str    | -  |
-| 公司成立日期 | str    | -  |
-| 所属行业   | str    | -  |
-| 董事长    | str    | -  |
-| 公司秘书   | str    | -  |
-| 员工人数   | int64  | -  |
-| 办公地址   | str    | -  |
-| 公司网址   | str    | -  |
-| E-MAIL | str    | -  |
-| 年结日    | str    | -  |
-| 联系电话   | str    | -  |
-| 核数师    | str    | -  |
-| 传真     | str    | -  |
-| 公司介绍   | str    | -  |
+| 名称         | 类型  | 描述 |
+|--------------|-------|------|
+| 公司名称     | str   | -    |
+| 英文名称     | str   | -    |
+| 注册地       | str   | -    |
+| 注册地址     | str   | -    |
+| 公司成立日期 | str   | -    |
+| 所属行业     | str   | -    |
+| 董事长       | str   | -    |
+| 公司秘书     | str   | -    |
+| 员工人数     | int64 | -    |
+| 办公地址     | str   | -    |
+| 公司网址     | str   | -    |
+| E-MAIL       | str   | -    |
+| 年结日       | str   | -    |
+| 联系电话     | str   | -    |
+| 核数师       | str   | -    |
+| 传真         | str   | -    |
+| 公司介绍     | str   | -    |
 
 接口示例
 
@@ -5084,29 +5286,29 @@ print(stock_hk_company_profile_em_df)
 
 输出参数
 
-| 名称             | 类型     | 描述 |
-|----------------|--------|----|
-| 基本每股收益（元）      | str    | -  |
-| 每股净资产（元）       | str    | -  |
-| 法定股本（股）        | str    | -  |
-| 每手股            | str    | -  |
-| 每股股息TTM(港元)    | object | -  |
-| 派息比率(%)        | object | -  |
-| 已发行股本（股）       | str    | -  |
-| 已发行股本-H股（股）    | int64  | -  |
-| 每股经营现金流（元）     | str    | -  |
-| 股息率TTM(%)      | object | -  |
-| 总市值（港元）        | str    | -  |
-| 港股市值（港元）       | str    | -  |
-| 营业总收入          | int64  | -  |
-| 营业总收入滚动环比增长(%) | float64| -  |
-| 销售净利率(%)       | float64| -  |
-| 净利润            | int64  | -  |
-| 净利润滚动环比增长(%)   | float64| -  |
-| 股东权益回报率(%)     | float64| -  |
-| 市盈率            | float64| -  |
-| 市净率            | float64| -  |
-| 总资产回报率(%)      | float64| -  |
+| 名称                        | 类型    | 描述 |
+|-----------------------------|---------|------|
+| `基本每股收益(元)`          | str     | -    |
+| `每股净资产(元)`            | str     | -    |
+| `法定股本(股)`              | str     | -    |
+| 每手股                      | str     | -    |
+| `每股股息TTM(港元)`         | object  | -    |
+| `派息比率(%)`               | object  | -    |
+| `已发行股本(股)`            | str     | -    |
+| `已发行股本-H股(股)`        | int64   | -    |
+| `每股经营现金流(元)`        | str     | -    |
+| `股息率TTM(%)`              | object  | -    |
+| `总市值(港元)`              | str     | -    |
+| `港股市值(港元)`            | str     | -    |
+| 营业总收入                  | int64   | -    |
+| `营业总收入滚动环比增长(%)` | float64 | -    |
+| `销售净利率(%)`             | float64 | -    |
+| 净利润                      | int64   | -    |
+| `净利润滚动环比增长(%)`     | float64 | -    |
+| `股东权益回报率(%)`         | float64 | -    |
+| 市盈率                      | float64 | -    |
+| 市净率                      | float64 | -    |
+| `总资产回报率(%)`           | float64 | -    |
 
 接口示例
 

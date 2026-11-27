@@ -529,9 +529,9 @@ print(stock_notice_report_df)
 
 | 名称         | 类型  | 描述                                                                                      |
 |------------|-----|-----------------------------------------------------------------------------------------|
-| security   | str | security="300237"；股票代码                                                                 |
-| symbol     | str | symbol='财务报告'; choice of {"全部", "重大事项", "财务报告", "融资公告", "风险提示", "资产重组", "信息变更", "持股变动"} |
-| begin_date | str | date="20250408"；指定开始日期；默认为空即不限制开始日期                                                   |
+| symbol   | str | symbol="300237"；股票代码                                                                 |
+| indicator     | str | indicator='财务报告'; choice of {"全部", "重大事项", "财务报告", "融资公告", "风险提示", "资产重组", "信息变更", "持股变动"} |
+| start_date | str | date="20250408"；指定开始日期；默认为空即不限制开始日期                                                   |
 | end_date   | str | date="20260408"；指定结束日期；默认为空即不限制结束日期                                                   |
 
 输出参数
@@ -550,7 +550,7 @@ print(stock_notice_report_df)
 ```python
 import akshare as ak
 
-stock_individual_notice_report_df = ak.stock_individual_notice_report(security="300237", symbol="财务报告", begin_date="20250401", end_date="20260101")
+stock_individual_notice_report_df = ak.stock_individual_notice_report(symbol="300237", indicator="财务报告", start_date="20250401", end_date="20260101")
 print(stock_individual_notice_report_df)
 ```
 
@@ -598,7 +598,7 @@ print(stock_individual_notice_report_df)
 
 | 名称     | 类型  | 描述                                                                                                                 |
 |--------|-----|--------------------------------------------------------------------------------------------------------------------|
-| symbol | str | symbol="行业关注度"; choice of {'最新投资评级', '上调评级股票', '下调评级股票', '股票综合评级', '首次评级股票', '目标涨幅排名', '机构关注度', '行业关注度', '投资评级选股'} |
+| symbol | str | symbol="最新投资评级"; choice of {'最新投资评级', '上调评级股票', '下调评级股票', '股票综合评级', '首次评级股票', '目标涨幅排名', '机构关注度', '行业关注度'} |
 
 输出参数
 
@@ -611,25 +611,26 @@ print(stock_individual_notice_report_df)
 ```python
 import akshare as ak
 
-stock_institute_recommend_df = ak.stock_institute_recommend(symbol="投资评级选股")
+stock_institute_recommend_df = ak.stock_institute_recommend(symbol="最新投资评级")
 print(stock_institute_recommend_df)
 ```
 
 数据示例
 
 ```
-        股票代码   股票名称 最新评级     目标价       评级日期↓ 综合评级    平均涨幅    行业
-0     000001   平安银行   买入   19.73  2020-05-27   买入  51.75%    银行
-1     300403   汉宇集团   中性    5.70  2020-05-27   中性  18.26%  白色家电
-2     603288   海天味业   买入  112.85  2020-05-27   买入  -1.32%  食品加工
-3     601238   广汽集团   买入   12.72  2020-05-27   买入  34.62%  汽车整车
-4     002709   天赐材料   增持   34.24  2020-05-27   买入   18.1%  化学制品
-      ...    ...  ...     ...         ...  ...     ...   ...
-1053  601398   工商银行   买入    7.14  2020-05-27   买入  39.54%    银行
-1054  002078   太阳纸业   买入   11.22  2020-05-27   买入  35.64%    造纸
-1055  002080   中材科技   买入   14.59  2020-05-27   买入  22.61%  化学制品
-1056  002081  金 螳 螂   增持   12.55  2020-05-27   买入  55.51%  装修装饰
-1057  601658   邮储银行   增持    6.52  2020-05-27   买入  28.25%    银行
+        股票代码  股票名称   目标价 最新评级    评级机构         分析师     行业        评级日期
+0     601288  农业银行   NaN   买入    华福证券          林虎    NaN  2026-11-14
+1     603997  继峰股份   NaN   买入    国信证券      唐旭霞,余珊  汽车零部件  2026-11-14
+2     603197  保隆科技   NaN   买入    国信证券      唐旭霞,余珊  汽车零部件  2026-11-14
+3     301265  华新科技   NaN   买入    华西证券         刘泽晶    NaN  2026-11-14
+4     688122  西部超导   NaN   增持  国联民生证券  邱祖学,李挺,冯心怡    NaN  2026-11-14
+...      ...   ...   ...  ...     ...         ...    ...         ...
+9995  000902   新洋丰   NaN   买入    国海证券     董伯骏,李娟廷    NaN  2026-10-28
+9996  002626   金达威   NaN   买入    山西证券      熊鹏,刘清羽   食品加工  2026-10-28
+9997  603283  赛腾股份   NaN   买入    东吴证券     周尔双,李文意    NaN  2026-10-28
+9998  000858   五粮液   NaN   买入    东吴证券       苏铖,周源    NaN  2026-10-28
+9999  002487  大金重工  36.4   买入    中金公司         曲昊源    NaN  2026-10-28
+[10000 rows x 8 columns]
 ```
 
 (stock_institute_recommend_detail)=
@@ -692,10 +693,10 @@ print(stock_institute_recommend_detail_df)
 245  002709  天赐材料    NaN   买入  国海证券        代鹏举  化学制品  2017-09-04
 ```
 
-(stock_rank_forecast_cninfo)=
+(stock_rating_forecast_cninfo)=
 #### 投资评级
 
-接口：stock_rank_forecast_cninfo
+接口：stock_rating_forecast_cninfo
 
 目标地址：https://webapi.cninfo.com.cn/#/thematicStatistics
 
@@ -730,8 +731,8 @@ print(stock_institute_recommend_detail_df)
 ```python
 import akshare as ak
 
-stock_rank_forecast_cninfo_df = ak.stock_rank_forecast_cninfo(date="20230817")
-print(stock_rank_forecast_cninfo_df)
+stock_rating_forecast_cninfo_df = ak.stock_rating_forecast_cninfo(date="20230817")
+print(stock_rating_forecast_cninfo_df)
 ```
 
 数据示例
@@ -1194,17 +1195,17 @@ print(stock_share_hold_change_bse_df)
 
 输出参数
 
-| 名称       | 类型      | 描述       |
-|----------|---------|----------|
-| 证劵代码     | str     | -        |
-| 证券简称     | str     | -        |
-| 变动日期     | object  | -        |
-| 本期股东人数   | int64   | -        |
-| 上期股东人数   | float64 | -        |
-| 股东人数增幅   | float64 | 注意单位：%  |
+| 名称             | 类型    | 描述           |
+|------------------|---------|----------------|
+| 证券代码         | str     | -              |
+| 证券简称         | str     | -              |
+| 变动日期         | object  | -              |
+| 本期股东人数     | int64   | -              |
+| 上期股东人数     | float64 | -              |
+| 股东人数增幅     | float64 | 注意单位：%    |
 | 本期人均持股数量 | int64   | 注意单位：万股 |
-| 上期人均持股数量 | float64 | 注意单位：%  |
-| 人均持股数量增幅 | float64 | 注意单位：%  |
+| 上期人均持股数量 | float64 | 注意单位：%    |
+| 人均持股数量增幅 | float64 | 注意单位：%    |
 
 接口示例
 
@@ -1233,10 +1234,10 @@ print(stock_hold_num_cninfo_df)
 [4208 rows x 9 columns]
 ```
 
-(stock_hold_change_cninfo)=
+(stock_share_change_all_cninfo)=
 #### 股本变动
 
-接口：stock_hold_change_cninfo
+接口：stock_share_change_all_cninfo
 
 目标地址：https://webapi.cninfo.com.cn/#/thematicStatistics
 
@@ -1270,8 +1271,8 @@ print(stock_hold_num_cninfo_df)
 ```python
 import akshare as ak
 
-stock_hold_change_cninfo_df = ak.stock_hold_change_cninfo(symbol="全部")
-print(stock_hold_change_cninfo_df)
+stock_share_change_all_cninfo_df = ak.stock_share_change_all_cninfo(symbol="全部")
+print(stock_share_change_all_cninfo_df)
 ```
 
 数据示例
@@ -1311,16 +1312,16 @@ print(stock_hold_change_cninfo_df)
 
 输出参数
 
-| 名称      | 类型      | 描述       |
-|---------|---------|----------|
-| 证劵代码    | str     | -        |
-| 证券简称    | str     | -        |
-| 变动日期    | object  | -        |
-| 实际控制人名称 | str     | -        |
-| 控股数量    | float64 | 注意单位：万股 |
-| 控股比例    | float64 | 注意单位：%  |
-| 直接控制人名称 | str     | -        |
-| 控制类型    | str     | -        |
+| 名称           | 类型    | 描述           |
+|----------------|---------|----------------|
+| 证券代码       | str     | -              |
+| 证券简称       | str     | -              |
+| 变动日期       | object  | -              |
+| 实际控制人名称 | str     | -              |
+| 控股数量       | float64 | 注意单位：万股 |
+| 控股比例       | float64 | 注意单位：%    |
+| 直接控制人名称 | str     | -              |
+| 控制类型       | str     | -              |
 
 接口示例
 
@@ -1368,24 +1369,24 @@ print(stock_hold_control_cninfo_df)
 
 输出参数
 
-| 名称        | 类型      | 描述       |
-|-----------|---------|----------|
-| 证劵代码      | str     | -        |
-| 证券简称      | str     | -        |
-| 截止日期      | object  | -        |
-| 公告日期      | object  | -        |
-| 高管姓名      | str     | -        |
-| 董监高姓名     | str     | -        |
-| 董监高职务     | str     | -        |
-| 变动人与董监高关系 | str     | -        |
-| 期初持股数量    | float64 | 注意单位：万股 |
-| 期末持股数量    | float64 | 注意单位：万股 |
-| 变动数量      | float64 | -        |
-| 变动比例      | int64   | 注意单位：%  |
-| 成交均价      | float64 | 注意单位：元  |
-| 期末市值      | float64 | 注意单位：万元 |
-| 持股变动原因    | str     | -        |
-| 数据来源      | str     | -        |
+| 名称               | 类型    | 描述           |
+|--------------------|---------|----------------|
+| 证券代码           | str     | -              |
+| 证券简称           | str     | -              |
+| 截止日期           | object  | -              |
+| 公告日期           | object  | -              |
+| 高管姓名           | str     | -              |
+| 董监高姓名         | str     | -              |
+| 董监高职务         | str     | -              |
+| 变动人与董监高关系 | str     | -              |
+| 期初持股数量       | float64 | 注意单位：万股 |
+| 期末持股数量       | float64 | 注意单位：万股 |
+| 变动数量           | float64 | -              |
+| 变动比例           | int64   | 注意单位：%    |
+| 成交均价           | float64 | 注意单位：元   |
+| 期末市值           | float64 | 注意单位：万元 |
+| 持股变动原因       | str     | -              |
+| 数据来源           | str     | -              |
 
 接口示例
 
@@ -1558,15 +1559,15 @@ print(stock_hold_management_person_em_df)
 
 输出参数
 
-| 名称          | 类型      | 描述       |
-|-------------|---------|----------|
-| 证劵代码        | str     | -        |
-| 证券简称        | str     | -        |
-| 公告统计区间      | str     | -        |
-| 担保笔数        | int64   | -        |
-| 担保金额        | float64 | 注意单位：万元 |
+| 名称                   | 类型    | 描述           |
+|------------------------|---------|----------------|
+| 证券代码               | str     | -              |
+| 证券简称               | str     | -              |
+| 公告统计区间           | str     | -              |
+| 担保笔数               | int64   | -              |
+| 担保金额               | float64 | 注意单位：万元 |
 | 归属于母公司所有者权益 | float64 | 注意单位：万元 |
-| 担保金融占净资产比例  | float64 | 注意单位：%  |
+| 担保金融占净资产比例   | float64 | 注意单位：%    |
 
 接口示例
 
@@ -1754,10 +1755,10 @@ print(stock_cg_equity_mortgage_cninfo_df)
 54  603661   恒林股份  ...  本公司持股5%以上股东安吉恒林商贸有限公司将持有的本公司1500000股流通A股质押给浙商证...
 ```
 
-(stock_price_js)=
+(stock_target_price_js)=
 ### 美港目标价
 
-接口：stock_price_js
+接口：stock_target_price_js
 
 目标地址：https://www.ushknews.com/report.html
 
@@ -1787,8 +1788,8 @@ print(stock_cg_equity_mortgage_cninfo_df)
 ```python
 import akshare as ak
 
-stock_price_js_df = ak.stock_price_js(symbol="us")
-print(stock_price_js_df)
+stock_target_price_js_df = ak.stock_target_price_js(symbol="us")
+print(stock_target_price_js_df)
 ```
 
 数据示例
@@ -2184,10 +2185,10 @@ print(stock_profit_forecast_ths_df)
 
 ## 资讯数据
 
-(stock_info_cjzc_em)=
+(stock_news_cjzc_em)=
 ### 财经早餐-东财财富
 
-接口：stock_info_cjzc_em
+接口：stock_news_cjzc_em
 
 目标地址：https://stock.eastmoney.com/a/czpnc.html
 
@@ -2215,8 +2216,8 @@ print(stock_profit_forecast_ths_df)
 ```python
 import akshare as ak
 
-stock_info_cjzc_em_df = ak.stock_info_cjzc_em()
-print(stock_info_cjzc_em_df)
+stock_news_cjzc_em_df = ak.stock_news_cjzc_em()
+print(stock_news_cjzc_em_df)
 ```
 
 数据示例
@@ -2237,10 +2238,10 @@ print(stock_info_cjzc_em_df)
 [343 rows x 4 columns]
 ```
 
-(stock_info_global_em)=
+(stock_news_global_em)=
 ### 全球财经快讯-东财财富
 
-接口：stock_info_global_em
+接口：stock_news_global_em
 
 目标地址：https://kuaixun.eastmoney.com/7_24.html
 
@@ -2268,8 +2269,8 @@ print(stock_info_cjzc_em_df)
 ```python
 import akshare as ak
 
-stock_info_global_em_df = ak.stock_info_global_em()
-print(stock_info_global_em_df)
+stock_news_global_em_df = ak.stock_news_global_em()
+print(stock_news_global_em_df)
 ```
 
 数据示例
@@ -2290,10 +2291,10 @@ print(stock_info_global_em_df)
 [200 rows x 4 columns]
 ```
 
-(stock_info_global_sina)=
+(stock_news_global_sina)=
 ### 全球财经快讯-新浪财经
 
-接口：stock_info_global_sina
+接口：stock_news_global_sina
 
 目标地址：https://finance.sina.com.cn/7x24
 
@@ -2319,8 +2320,8 @@ print(stock_info_global_em_df)
 ```python
 import akshare as ak
 
-stock_info_global_sina_df = ak.stock_info_global_sina()
-print(stock_info_global_sina_df)
+stock_news_global_sina_df = ak.stock_news_global_sina()
+print(stock_news_global_sina_df)
 ```
 
 数据示例
@@ -2349,10 +2350,10 @@ print(stock_info_global_sina_df)
 19  2024-03-13 16:04:07  【中国或将调查法国酒业是否与欧盟调查中国电车有关？外交部回应】外交部发言人汪文斌主持例行记者...
 ```
 
-(stock_info_global_futu)=
+(stock_news_global_futu)=
 ### 快讯-富途牛牛
 
-接口：stock_info_global_futu
+接口：stock_news_global_futu
 
 目标地址：https://news.futunn.com/main/live
 
@@ -2380,8 +2381,8 @@ print(stock_info_global_sina_df)
 ```python
 import akshare as ak
 
-stock_info_global_futu_df = ak.stock_info_global_futu()
-print(stock_info_global_futu_df)
+stock_news_global_futu_df = ak.stock_news_global_futu()
+print(stock_news_global_futu_df)
 ```
 
 数据示例
@@ -2441,10 +2442,10 @@ print(stock_info_global_futu_df)
 [50 rows x 4 columns]
 ```
 
-(stock_info_global_ths)=
+(stock_news_global_ths)=
 ### 全球财经直播-同花顺财经
 
-接口：stock_info_global_ths
+接口：stock_news_global_ths
 
 目标地址：https://news.10jqka.com.cn/realtimenews.html
 
@@ -2472,8 +2473,8 @@ print(stock_info_global_futu_df)
 ```python
 import akshare as ak
 
-stock_info_global_ths_df = ak.stock_info_global_ths()
-print(stock_info_global_ths_df)
+stock_news_global_ths_df = ak.stock_news_global_ths()
+print(stock_news_global_ths_df)
 ```
 
 数据示例
@@ -2503,10 +2504,10 @@ print(stock_info_global_ths_df)
 [20 rows x 4 columns]
 ```
 
-(stock_info_global_cls)=
+(stock_news_global_cls)=
 ### 电报-财联社
 
-接口：stock_info_global_cls
+接口：stock_news_global_cls
 
 目标地址：https://www.cls.cn/telegraph
 
@@ -2536,8 +2537,8 @@ print(stock_info_global_ths_df)
 ```python
 import akshare as ak
 
-stock_info_global_cls_df = ak.stock_info_global_cls(symbol="全部")
-print(stock_info_global_cls_df)
+stock_news_global_cls_df = ak.stock_news_global_cls(symbol="全部")
+print(stock_news_global_cls_df)
 ```
 
 数据示例

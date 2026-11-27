@@ -10,9 +10,10 @@ from functools import lru_cache
 from io import StringIO
 
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
 from tqdm import tqdm
+
+from akshare.utils import http
 
 
 @lru_cache()
@@ -36,7 +37,7 @@ def _currency_boc_sina_map(
         "money_code": "EUR",
         "type": "0",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     r.encoding = "gbk"
     soup = BeautifulSoup(r.text, "lxml")
     data_dict = dict(
@@ -54,7 +55,7 @@ def _currency_boc_sina_map(
     return data_dict
 
 
-def currency_boc_sina(
+def fx_boc_rate_sina(
     symbol: str = "美元", start_date: str = "20230304", end_date: str = "20231110"
 ) -> pd.DataFrame:
     """
@@ -79,7 +80,7 @@ def currency_boc_sina(
         "page": "1",
         "call_type": "ajax",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     soup = BeautifulSoup(r.text, features="lxml")
     soup.find(attrs={"id": "money_code"})
     page_element_list = soup.find_all("a", attrs={"class": "page"})
@@ -87,16 +88,24 @@ def currency_boc_sina(
     big_df = pd.DataFrame()
     for page in tqdm(range(1, page_num + 1), leave=False):
         params.update({"page": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         temp_df = pd.read_html(StringIO(r.text), header=0)[0]
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-    big_df.columns = [
-        "日期",
-        "中行汇买价",
-        "中行钞买价",
-        "中行钞卖价/汇卖价",
-        "央行中间价",
-        "中行折算价",
+    big_df = big_df.rename(
+        columns={
+            "中行汇买价(元)": "中行汇买价",
+            "中行钞买价(元)": "中行钞买价",
+        }
+    )
+    big_df = big_df[
+        [
+            "日期",
+            "中行汇买价",
+            "中行钞买价",
+            "中行钞卖价/汇卖价",
+            "央行中间价",
+            "中行折算价",
+        ]
     ]
     big_df["日期"] = pd.to_datetime(big_df["日期"], errors="coerce").dt.date
     big_df["中行汇买价"] = pd.to_numeric(big_df["中行汇买价"], errors="coerce")
@@ -106,12 +115,12 @@ def currency_boc_sina(
     )
     big_df["央行中间价"] = pd.to_numeric(big_df["央行中间价"], errors="coerce")
     big_df["中行折算价"] = pd.to_numeric(big_df["中行折算价"], errors="coerce")
-    big_df.sort_values(by=["日期"], inplace=True, ignore_index=True)
+    big_df = big_df.sort_values(by=["日期"], ignore_index=True)
     return big_df
 
 
 if __name__ == "__main__":
-    currency_boc_sina_df = currency_boc_sina(
+    fx_boc_rate_sina_df = fx_boc_rate_sina(
         symbol="美元", start_date="20230304", end_date="20231110"
     )
-    print(currency_boc_sina_df)
+    print(fx_boc_rate_sina_df)

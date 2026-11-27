@@ -1,30 +1,32 @@
 #!/usr/bin/env python
 # -*- coding:utf-8 -*-
 """
-Date: 2023/8/14 11:10
+Date: 2026/11/4 21:40
 Desc: 国家金融与发展实验室-中国宏观杠杆率数据
-http://114.115.232.154:8080/
+http://www.nifd.cn/cdata/
 """
 
 import pandas as pd
 
+from akshare.utils import http
 
-def macro_cnbs() -> pd.DataFrame:
+
+def macro_china_leverage_nifd() -> pd.DataFrame:
     """
     国家金融与发展实验室-中国宏观杠杆率数据
-    http://114.115.232.154:8080/
+    http://www.nifd.cn/cdata/
     :return: 中国宏观杠杆率数据
     :rtype: pandas.DataFrame
     """
-    url = "http://114.115.232.154:8080/handler/download.ashx"
+    url = "http://www.nifd.cn/cdata/handler/download.ashx"
     temp_df = pd.read_excel(
-        url, sheet_name="Data", header=0, skiprows=1, engine="openpyxl"
+        http.get_buffer(url), sheet_name="Data", header=0, skiprows=1, engine="openpyxl"
     )
 
     temp_df["Period"] = pd.to_datetime(temp_df["Period"]).dt.strftime("%Y-%m")
-    temp_df.dropna(axis=1, inplace=True)
+    temp_df = temp_df.dropna(axis=1)
 
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "Period": "年份",
             "Household": "居民部门",
@@ -36,7 +38,6 @@ def macro_cnbs() -> pd.DataFrame:
             "Financial sector(asset side)": "金融部门资产方",
             "Financial sector(liability side)": "金融部门负债方",
         },
-        inplace=True,
     )
 
     column_order = [
@@ -69,5 +70,5 @@ def macro_cnbs() -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    macro_cnbs_df = macro_cnbs()
-    print(macro_cnbs_df)
+    macro_china_leverage_nifd_df = macro_china_leverage_nifd()
+    print(macro_china_leverage_nifd_df)

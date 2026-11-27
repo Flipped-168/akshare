@@ -2,10 +2,10 @@
 
 ## 汽车销量排行
 
-(car_market_total_cpca)=
+(alternative_car_market_total_cpca)=
 ### 乘联会-统计数据-总体市场
 
-接口：car_market_total_cpca
+接口：alternative_car_market_total_cpca
 
 目标地址：http://data.cpcadata.com/TotalMarket
 
@@ -33,8 +33,8 @@
 ```python
 import akshare as ak
 
-car_market_total_cpca_df = ak.car_market_total_cpca(symbol="狭义乘用车", indicator="产量")
-print(car_market_total_cpca_df)
+alternative_car_market_total_cpca_df = ak.alternative_car_market_total_cpca(symbol="狭义乘用车", indicator="产量")
+print(alternative_car_market_total_cpca_df)
 ```
 
 数据示例
@@ -55,10 +55,10 @@ print(car_market_total_cpca_df)
 11  12月  267.8423       NaN
 ```
 
-(car_market_man_rank_cpca)=
+(alternative_car_market_man_rank_cpca)=
 ### 乘联会-统计数据-厂商排名
 
-接口：car_market_man_rank_cpca
+接口：alternative_car_market_man_rank_cpca
 
 目标地址：http://data.cpcadata.com/ManRank
 
@@ -86,8 +86,8 @@ print(car_market_total_cpca_df)
 ```python
 import akshare as ak
 
-car_market_man_rank_cpca_df = ak.car_market_man_rank_cpca(symbol="狭义乘用车-单月", indicator="批发")
-print(car_market_man_rank_cpca_df)
+alternative_car_market_man_rank_cpca_df = ak.alternative_car_market_man_rank_cpca(symbol="狭义乘用车-单月", indicator="批发")
+print(alternative_car_market_man_rank_cpca_df)
 ```
 
 数据示例
@@ -106,10 +106,10 @@ print(car_market_man_rank_cpca_df)
 9    华晨宝马   5.2871   4.1604
 ```
 
-(car_market_cate_cpca)=
+(alternative_car_market_cate_cpca)=
 ### 乘联会-统计数据-车型大类
 
-接口：car_market_cate_cpca
+接口：alternative_car_market_cate_cpca
 
 目标地址：http://data.cpcadata.com/CategoryMarket
 
@@ -137,32 +137,32 @@ print(car_market_man_rank_cpca_df)
 ```python
 import akshare as ak
 
-car_market_cate_cpca_df = ak.car_market_cate_cpca(symbol="轿车", indicator="批发")
-print(car_market_cate_cpca_df)
+alternative_car_market_cate_cpca_df = ak.alternative_car_market_cate_cpca(symbol="轿车", indicator="批发")
+print(alternative_car_market_cate_cpca_df)
 ```
 
 数据示例
 
 ```
-     月份   2023年    2024年
-0    1月   63.2478  87.1795
-1    2月   72.2022  54.5316
-2    3月   90.4165      NaN
-3    4月   79.3741      NaN
-4    5月   89.9973      NaN
-5    6月   98.1894      NaN
-6    7月   91.2119      NaN
-7    8月   97.8467      NaN
-8    9月  106.0477      NaN
-9   10月  105.2851      NaN
-10  11月  110.8935      NaN
-11  12月  122.1150      NaN
+     月份     2025年    2026年
+0    1月   86.8113  74.3614
+1    2月   75.0818  53.5656
+2    3月  104.7853  83.3945
+3    4月   95.7043  71.4627
+4    5月   98.1848  74.2175
+5    6月  103.8838  75.9407
+6    7月   93.6575  73.0923
+7    8月  102.5221  77.7514
+8    9月  112.8438  84.6902
+9   10月  118.4009      NaN
+10  11月  124.3667      NaN
+11  12月  109.1863      NaN
 ```
 
-(car_market_country_cpca)=
+(alternative_car_market_country_cpca)=
 ### 乘联会-统计数据-国别细分市场
 
-接口：car_market_country_cpca
+接口：alternative_car_market_country_cpca
 
 目标地址：http://data.cpcadata.com/CountryMarket
 
@@ -194,8 +194,8 @@ print(car_market_cate_cpca_df)
 ```python
 import akshare as ak
 
-car_market_country_cpca_df = ak.car_market_country_cpca()
-print(car_market_country_cpca_df)
+alternative_car_market_country_cpca_df = ak.alternative_car_market_country_cpca()
+print(alternative_car_market_country_cpca_df)
 ```
 
 数据示例
@@ -217,10 +217,10 @@ print(car_market_country_cpca_df)
 [12 rows x 8 columns]
 ```
 
-(car_market_segment_cpca)=
+(alternative_car_market_segment_cpca)=
 ### 乘联会-统计数据-级别细分市场
 
-接口：car_market_segment_cpca
+接口：alternative_car_market_segment_cpca
 
 目标地址：http://data.cpcadata.com/SegmentMarket
 
@@ -250,8 +250,8 @@ print(car_market_country_cpca_df)
 ```python
 import akshare as ak
 
-car_market_segment_cpca_df = ak.car_market_segment_cpca(symbol="轿车")
-print(car_market_segment_cpca_df)
+alternative_car_market_segment_cpca_df = ak.alternative_car_market_segment_cpca(symbol="轿车")
+print(alternative_car_market_segment_cpca_df)
 ```
 
 数据示例
@@ -272,10 +272,10 @@ print(car_market_segment_cpca_df)
 11   2024-2月   7.976292   7.585693  36.759968  36.646090  11.031953
 ```
 
-(car_market_fuel_cpca)=
+(alternative_car_market_fuel_cpca)=
 ### 乘联会-统计数据-新能源细分市场
 
-接口：car_market_fuel_cpca
+接口：alternative_car_market_fuel_cpca
 
 目标地址：http://data.cpcadata.com/FuelMarket
 
@@ -302,8 +302,8 @@ print(car_market_segment_cpca_df)
 ```python
 import akshare as ak
 
-car_market_fuel_cpca_df = ak.car_market_fuel_cpca()
-print(car_market_fuel_cpca_df)
+alternative_car_market_fuel_cpca_df = ak.alternative_car_market_fuel_cpca()
+print(alternative_car_market_fuel_cpca_df)
 ```
 
 数据示例
@@ -324,260 +324,10 @@ print(car_market_fuel_cpca_df)
 11  12月  94.7347      NaN
 ```
 
-(car_sale_rank_gasgoo)=
-### 盖世研究院
-
-接口：car_sale_rank_gasgoo
-
-目标地址：https://i.gasgoo.com/data/ranking
-
-描述：盖世汽车资讯的汽车销量排行榜数据
-
-限量：单次返回指定 symbol 和 date 的汽车销量排行榜数据
-
-输入参数
-
-| 名称     | 类型  | 描述                                            |
-|--------|-----|-----------------------------------------------|
-| symbol | str | symbol="车型榜"; choice of {"车企榜", "品牌榜", "车型榜"} |
-| date   | str | date="202104"；指定到月份即可                        |
-
-输出参数-品牌
-
-| 名称               | 类型      | 描述      |
-|------------------|---------|---------|
-| 品牌               | str     | -       |
-| {当前年份}-{当前月份}    | int64   | -       |
-| {当前月份}月同比        | str     | 注意单位：% |
-| {当前月份}月环比        | str     | 注意单位：% |
-| {年份}-1到{当前年份}    | int64   | -       |
-| {前一年年份}-1到{当前年份} | float64 | -       |
-| {前二年年份}-1到{当前年份} | float64 | -       |
-
-接口示例-品牌
-
-```python
-import akshare as ak
-
-car_sale_rank_gasgoo_df = ak.car_sale_rank_gasgoo(symbol="品牌榜", date="202311")
-print(car_sale_rank_gasgoo_df)
-```
-
-数据示例-品牌
-
-```
-        品牌  2023-11     11月同比    11月环比  2023-1到11  2022-1到11  2021-1到11
-0      比亚迪   288501    27.38%  -88.71%    2555783  1624029.0   632103.0
-1       大众   221777    21.99%   -88.8%    1980099  2121093.0  1919352.0
-2       丰田   147329    -1.78%  -90.55%    1559377  1702881.0  1469092.0
-3       奇瑞   139740   108.22%  -87.68%    1134561   816824.0   574646.0
-4       本田   134117    61.18%  -87.74%    1093812  1270576.0  1376184.0
-5       吉利   120547    21.71%  -87.63%     974251   926424.0   951106.0
-6       长安    95311    -0.09%  -91.29%    1094738   992620.0   933211.0
-7      特斯拉    82432   -17.81%  -90.34%     853603   655069.0   402256.0
-8       MG    78270    34.39%  -87.73%     638034   456532.0   385893.0
-9       哈弗    75012    39.11%  -88.45%     649610   572224.0   675621.0
-10      日产    73018     68.3%  -87.87%     602037   761575.0   912243.0
-11      宝马    69383    18.55%  -89.26%     645834   604931.0   602558.0
-12      奥迪    65884    58.94%  -88.75%     585474   545416.0   456250.0
-13      别克    55035     4.39%  -89.79%     539012   630581.0   737814.0
-14  五菱（银标）    49087    70.89%  -85.34%     334780   166310.0    95086.0
-15      理想    41030   172.91%   -87.4%     325677   112013.0    76404.0
-16      捷途    41027   139.69%  -84.98%     273109   158025.0   133941.0
-17      埃安    39785    27.79%  -91.16%     450061   256482.0   106684.0
-18      奔驰    37822   -26.89%  -93.34%     567773   577944.0   541329.0
-19      传祺    37216    43.97%  -89.98%     371396   326970.0   297541.0
-20      红旗    36458    44.45%  -88.67%     321851   270656.0   261465.0
-21      五菱    33674   -60.14%  -78.26%     154915   623255.0   603066.0
-22      领克    29657    70.39%  -84.39%     189935   149007.0   194518.0
-23      宝骏    25374    98.59%  -86.85%     192905   165377.0   199681.0
-24      荣威    24352    97.98%   -87.2%     190307   271754.0   318099.0
-25      现代    21661     0.51%  -89.87%     213916   225368.0   320232.0
-26      欧尚    21438    31.61%  -90.66%     229442   194186.0   183196.0
-27      问界    20977   153.44%  -71.22%      72886    67901.0        0.0
-28      小鹏    20935   260.27%  -83.12%     124054   109465.0    82155.0
-29      几何    20057    92.62%  -87.63%     162196   106314.0    22652.0
-30      零跑    18508      130%     -84%     115704   102675.0    37099.0
-31      起亚    18245    89.13%  -87.69%     148164   120301.0   137916.0
-32     雪佛兰    16965   -35.93%  -91.65%     203194   256671.0   225789.0
-33      蔚来    15959    12.56%  -88.76%     142026   106670.0    80940.0
-34      福特    15941    -7.17%  -92.57%     214618   202684.0   222890.0
-35      星途    15296   173.34%  -86.26%     111352    48518.0    32039.0
-36    凯迪拉克    15000   -36.97%  -90.26%     154053   188654.0   207341.0
-37    东风风神    14761   -35.05%  -88.31%     126292   197831.0   111713.0
-38      坦克    14386    31.75%  -88.64%     126643   112859.0    72630.0
-39      银河    13770  1377000%  -80.72%      71409        NaN        NaN
-40      深蓝    13242   101.09%  -88.02%     110527    21704.0        0.0
-41      极氪    13104    19.01%  -87.54%     105209    60604.0     2211.0
-42      江淮    12517  1278.52%  -82.04%      69697    15863.0    32147.0
-43      哪吒    12506   -17.02%  -89.78%     122361   144278.0    59547.0
-44      奔腾    12473    55.78%  -87.93%     103380    62845.0    57952.0
-45      腾势    11843   243.18%  -89.78%     115911     3976.0     4268.0
-46     沃尔沃    11524    19.19%  -91.35%     133154   130017.0   127395.0
-47      北京    11017    28.27%  -88.54%      96124    63546.0    57260.0
-48      捷达    10031    -6.25%  -92.88%     140886   140599.0   158024.0
-49      欧拉    10025    47.95%  -89.82%      98492    97069.0   114102.0
-```
-
-输出参数-车型
-
-| 名称               | 类型      | 描述      |
-|------------------|---------|---------|
-| 车型               | str     | -       |
-| {当前年份}-{当前月份}    | int64   | -       |
-| {当前月份}月同比        | str     | 注意单位：% |
-| {当前月份}月环比        | str     | 注意单位：% |
-| {年份}-1到{当前年份}    | int64   | -       |
-| {前一年年份}-1到{当前年份} | float64 | -       |
-| {前二年年份}-1到{当前年份} | float64 | -       |
-
-接口示例-车型
-
-```python
-import akshare as ak
-
-car_sale_rank_gasgoo_df = ak.car_sale_rank_gasgoo(symbol="车型榜", date="202311")
-print(car_sale_rank_gasgoo_df)
-```
-
-数据示例-车型
-
-```
-                  车型  2023-11     11月同比  ... 2023-1到11  2022-1到11  2021-1到11
-0            Model Y    58433   -15.43%  ...    584687   419341.0   159573.0
-1                 海鸥    44603  4460300%  ...    229692        NaN        NaN
-2              元PLUS    40798    38.76%  ...    371187   172590.0        0.0
-3                 轩逸    37790    54.93%  ...    321318   394270.0   453422.0
-4                 海豚    35246    35.23%  ...    330905   179343.0    19582.0
-5                 速腾    33142    90.75%  ...    259438   180872.0   212128.0
-6               五菱缤果    31844  3184400%  ...    184756        NaN        NaN
-7                 朗逸    30494     5.64%  ...    309728   342740.0   355451.0
-8           宋PLUS DM    30298   -46.98%  ...    296624   349338.0    64388.0
-9               哈弗H6    30050    42.09%  ...    241702   261106.0   327651.0
-10          秦PLUS DM    28952   129.27%  ...    297911   182769.0    96370.0
-11            本田CR-V    26197   108.46%  ...    175263   198756.0   180645.0
-12               瑞虎7    25924   126.39%  ...    217862   146335.0    78371.0
-13               星越L    25198   117.47%  ...    171504   120192.0    31402.0
-14         宏光MINI EV    24027   -64.96%  ...     68273   481058.0   370742.0
-15           Model 3    23999   -23.06%  ...    268916   235728.0   242683.0
-16               瑞虎8    22835    98.32%  ...    199775   170637.0   142371.0
-17             MG ZS    22763     2.89%  ...    171950   120701.0   115075.0
-18            Aion Y    22640    95.85%  ...    205537   105376.0    28088.0
-19                帝豪    22441    33.44%  ...    161565   146803.0   158902.0
-20  长安CS75/CS75 PLUS    21331     6.18%  ...    240522   210197.0   266699.0
-21           宋Pro DM    20317  2031700%  ...    180180        0.0        0.0
-22               帕萨特    19756    10.36%  ...    178451   158503.0   100236.0
-23               凯美瑞    18868     -5.3%  ...    178870   205322.0   157253.0
-24              MG 5    18393    25.53%  ...    129196   154682.0   120284.0
-25                缤越    17954     1.21%  ...    179121   168534.0   126381.0
-26                迈腾    17860    76.73%  ...    170408   139776.0   116435.0
-27              问界M7    17542   397.08%  ...     42919    17269.0        0.0
-28             奥迪A6L    17289   174.52%  ...    147624   102698.0   132483.0
-29              艾瑞泽8    17198   164.46%  ...     96986    16915.0        0.0
-30               锋兰达    17067     39.5%  ...    145091    88045.0        0.0
-31            丰田RAV4    16828    76.78%  ...    144088   132580.0   148556.0
-32              宝马5系    16692   100.22%  ...    125570   144766.0   138789.0
-33                星瑞    16632    30.21%  ...    110288   100359.0   120481.0
-34              理想L7    16599  1659900%  ...    113661        NaN        NaN
-35          奔驰C级 48V    16000    13.45%  ...    145691   122143.0    70559.0
-36             捷途X70    15936    41.92%  ...    138254   121603.0   107899.0
-37                雅阁    15915    -4.48%  ...    121787   166329.0   150189.0
-38                思域    15859    56.23%  ...    142072   137032.0   142701.0
-39            MG4 EV    15824   141.96%  ...    135732    27769.0        0.0
-40               途观L    15799     59.2%  ...    117049   139337.0   117218.0
-41              瑞虎5X    15789     80.1%  ...    147678   103524.0    88171.0
-42               威兰达    15425    52.48%  ...    121522   111790.0    84454.0
-43              ID.3    15307   332.16%  ...     66762    23055.0     4090.0
-44            熊猫mini    15188  1518800%  ...     97104        NaN        NaN
-45           长安Lumin    14943    12.91%  ...    130944    57799.0        0.0
-46             奥迪A4L    14250    43.95%  ...    124693   123037.0   111849.0
-47              宝马3系    13879    28.27%  ...    136511   130519.0   158939.0
-48                逍客    13784    79.76%  ...     92625   139157.0   141591.0
-49          奥迪Q5/Q5L    13777    34.65%  ...    137290   127375.0    16057.0
-[50 rows x 7 columns]
-```
-
-输出参数-车企
-
-| 名称               | 类型      | 描述      |
-|------------------|---------|---------|
-| 厂商               | str     | -       |
-| {当前年份}-{当前月份}    | int64   | -       |
-| {当前月份}月同比        | str     | 注意单位：% |
-| {当前月份}月环比        | str     | 注意单位：% |
-| {年份}-1到{当前年份}    | int64   | -       |
-| {前一年年份}-1到{当前年份} | float64 | -       |
-| {前二年年份}-1到{当前年份} | float64 | -       |
-
-接口示例-车企
-
-```python
-import akshare as ak
-
-car_sale_rank_gasgoo_df = ak.car_sale_rank_gasgoo(symbol="车企榜", date="202311")
-print(car_sale_rank_gasgoo_df)
-```
-
-数据示例-车企
-
-```
-         厂商  2023-11     11月同比    11月环比  2023-1到11  2022-1到11  2021-1到11
-0     比亚迪汽车   301378    31.07%  -88.72%    2672728  1628005.0   636371.0
-1      吉利汽车   198086     42.2%  -86.93%    1515954  1258013.0  1183520.0
-2      奇瑞汽车   185361    106.4%   -87.6%    1494624  1023335.0   744148.0
-3      一汽大众   178679    43.95%  -89.17%    1649213  1647343.0  1479988.0
-4      长安汽车   137767    16.48%  -90.68%    1478251  1208510.0  1116407.0
-5      上汽大众   120013     7.32%  -88.81%    1072354  1199332.0  1105439.0
-6     上汽乘用车   113367    53.62%  -87.07%     876474   756808.0   719710.0
-7    上汽通用五菱   108135   -14.17%  -84.16%     682600   954942.0   897833.0
-8      长城汽车   106480    44.42%  -88.57%     931419   817153.0   910651.0
-9      上汽通用    87000   -15.53%  -90.29%     896259  1075906.0  1170944.0
-10     广汽丰田    86000     0.94%  -89.91%     852600   930808.0   729477.0
-11    特斯拉汽车    82432   -17.81%  -90.34%     853603   655069.0   402256.0
-12     东风日产    78038    58.18%  -88.16%     658924   851754.0   971111.0
-13     东风本田    72876    93.51%  -86.53%     540836   603695.0   686996.0
-14     华晨宝马    69383    18.55%  -89.26%     645834   604931.0   602558.0
-15     广汽本田    61778    34.68%  -88.86%     554516   678771.0   699191.0
-16     一汽丰田    61648    -6.36%  -91.32%     710409   774196.0   743246.0
-17  广汽埃安新能源    41738    34.05%  -90.79%     453113   256580.0   106933.0
-18     理想汽车    41030   172.91%   -87.4%     325677   112013.0    76404.0
-19    广汽乘用车    37565    45.56%  -89.89%     371596   324566.0   292050.0
-20     北京奔驰    35400   -28.63%  -93.41%     537270   547001.0   508425.0
-21     一汽红旗    32428    28.48%  -89.32%     303546   270656.0   261465.0
-22     北京现代    21661     0.51%  -89.87%     213916   225368.0   320232.0
-23      赛力斯    21170   155.74%  -72.23%      76243    67952.0     7080.0
-24     小鹏汽车    20935   260.27%  -83.12%     124054   109465.0    82155.0
-25    东风乘用车    20668    17.93%  -85.21%     139755   187717.0   110939.0
-26   江苏悦达起亚    18941    96.34%  -87.57%     152429   120301.0   137916.0
-27     零跑汽车    18508      130%     -84%     115704   102675.0    37099.0
-28     长安福特    16576   -12.07%  -91.76%     201208   225077.0   268196.0
-29     江淮蔚来    14046     25.3%  -86.41%     103345   102451.0    80940.0
-30     江淮汽车    13126     8.21%  -92.87%     184220   150072.0   143871.0
-31     合众汽车    12506   -17.02%  -89.78%     122361   144278.0    59547.0
-32     一汽奔腾    10995    37.32%  -88.51%      95676    62845.0    57952.0
-33     开瑞汽车    10851  6436.75%  -57.34%      25438     1517.0     2233.0
-34    吉利沃尔沃    10573    28.31%   -91.2%     120200   114353.0   114362.0
-35    长安马自达     9360    69.44%  -86.66%      70190    86847.0   123827.0
-36     东风柳汽     9199    14.94%  -88.31%      78675   110896.0   113336.0
-37     凯翼汽车     7137   126.21%   -86.9%      54464    24828.0    14020.0
-38     神龙汽车     6127   -36.89%  -91.91%      75711   114721.0    86519.0
-39    北汽新能源     5741    10.77%  -88.37%      49343    28716.0    17186.0
-40     一汽轿车     5508   550800%  -78.82%      26009        0.0        0.0
-41     上汽大通     4521    13.56%  -90.92%      49791    42714.0    48073.0
-42   奇瑞捷豹路虎     4384   -10.18%   -90.6%      46650    47502.0    51128.0
-43    智马达汽车     4302   430200%  -93.02%      61609        NaN        NaN
-44     开沃汽车     3936   119.77%  -83.97%      24547    14399.0     2866.0
-45     东风小康     3878   -35.22%   -90.6%      41256    83981.0   102497.0
-46    北汽麦格纳     3849   384900%  -82.51%      22012     9829.0     4933.0
-47     北汽越野     3522    32.31%  -87.87%      29043    21515.0    23858.0
-48     江铃汽车     3513    47.85%  -95.03%      70651    44282.0    30558.0
-49     睿蓝汽车     2861   -32.82%  -90.86%      31290    26141.0        0.0
-```
-
-(news_cctv)=
+(alternative_news_cctv)=
 ## 新闻联播文字稿
 
-接口：news_cctv
+接口：alternative_news_cctv
 
 目标地址：https://tv.cctv.com/lm/xwlb
 
@@ -604,8 +354,8 @@ print(car_sale_rank_gasgoo_df)
 ```python
 import akshare as ak
 
-news_cctv_df = ak.news_cctv(date="20240424")
-print(news_cctv_df)
+alternative_news_cctv_df = ak.alternative_news_cctv(date="20240424")
+print(alternative_news_cctv_df)
 ```
 
 数据示例
@@ -629,14 +379,14 @@ print(news_cctv_df)
 
 ## 日出和日落
 
-(sunrise_daily)=
+(alternative_sunrise_daily_tad)=
 ### 日出和日落-天
 
-接口：sunrise_daily
+接口：alternative_sunrise_daily_tad
 
 目标地址：https://www.timeanddate.com/sun/china/
 
-描述：中国各大城市-日出和日落时间，数据区间从 19990101-至今，推荐使用代理访问
+描述：中国各大城市-日出和日落时间，数据区间从 19990101-至今，推荐使用代理访问；该网站启用了 Cloudflare 人机验证，程序访问被拒绝时会报错
 
 限量：单次返回指定日期和指定城市的数据
 
@@ -670,8 +420,8 @@ print(news_cctv_df)
 ```python
 import akshare as ak
 
-sunrise_daily_df = ak.sunrise_daily(date="20240428", city="beijing")
-print(sunrise_daily_df)
+alternative_sunrise_daily_tad_df = ak.alternative_sunrise_daily_tad(date="20240428", city="beijing")
+print(alternative_sunrise_daily_tad_df)
 ```
 
 数据示例
@@ -682,14 +432,14 @@ print(sunrise_daily_df)
 [1 rows x 14 columns]
 ```
 
-(sunrise_monthly)=
+(alternative_sunrise_monthly_tad)=
 ### 日出和日落-月
 
-接口：sunrise_monthly
+接口：alternative_sunrise_monthly_tad
 
 目标地址：https://www.timeanddate.com/sun/china/
 
-描述：中国各大城市-日出和日落时间，数据区间从 19990101-至今，推荐使用代理访问
+描述：中国各大城市-日出和日落时间，数据区间从 19990101-至今，推荐使用代理访问；该网站启用了 Cloudflare 人机验证，程序访问被拒绝时会报错
 
 限量：单次返回指定日期所在月份每天的数据，如果是未来日期则为预测值
 
@@ -724,8 +474,8 @@ print(sunrise_daily_df)
 ```python
 import akshare as ak
 
-sunrise_monthly_df = ak.sunrise_monthly(date="20240428", city="beijing")
-print(sunrise_monthly_df)
+alternative_sunrise_monthly_tad_df = ak.alternative_sunrise_monthly_tad(date="20240428", city="beijing")
+print(alternative_sunrise_monthly_tad_df)
 ```
 
 数据示例
@@ -767,10 +517,10 @@ print(sunrise_monthly_df)
 
 ## 空气质量-河北
 
-(air_quality_hebei)=
+(alternative_air_quality_hebei)=
 ### 近期空气质量
 
-接口：air_quality_hebei
+接口：alternative_air_quality_hebei
 
 目标地址：http://218.11.10.130:8080/#/application/home
 
@@ -817,8 +567,8 @@ print(sunrise_monthly_df)
 ```python
 import akshare as ak
 
-air_quality_hebei_df = ak.air_quality_hebei()
-print(air_quality_hebei_df)
+alternative_air_quality_hebei_df = ak.alternative_air_quality_hebei()
+print(alternative_air_quality_hebei_df)
 ```
 
 数据示例
@@ -841,10 +591,10 @@ print(air_quality_hebei_df)
 
 ## 空气质量-全国
 
-(air_city_table)=
+(alternative_air_city_table_zhenqi)=
 ### 城市列表
 
-接口：air_city_table
+接口：alternative_air_city_table_zhenqi
 
 目标地址：https://www.aqistudy.cn/
 
@@ -875,8 +625,8 @@ print(air_quality_hebei_df)
 ```python
 import akshare as ak
 
-air_city_table_df = ak.air_city_table()
-print(air_city_table_df)
+alternative_air_city_table_zhenqi_df = ak.alternative_air_city_table_zhenqi()
+print(alternative_air_city_table_zhenqi_df)
 ```
 
 数据示例
@@ -896,25 +646,25 @@ print(air_city_table_df)
 167  168  海南  海口   32.0     优   14 ug/m3   NaN
 ```
 
-(air_quality_hist)=
+(alternative_air_quality_hist_zhenqi)=
 ### 空气质量历史数据
 
-接口：air_quality_hist
+接口：alternative_air_quality_hist_zhenqi
 
 目标地址：https://www.zq12369.com/
 
 描述：指定城市和数据频率下并且在指定时间段内的空气质量数据
 
-限量：单次返回所有的数据，在提取一小时频率数据时请注意时间跨度不宜过长，提取日频率数据的早年数据请分段提取
+限量：单次返回所有的数据；上游的日频率数据只提供最近约一年，小时频率数据只提供最近约两周，更早的日期返回空表；提取小时频率数据时时间跨度不宜过长
 
 输入参数
 
 | 名称         | 类型  | 描述                                                                             |
 |------------|-----|--------------------------------------------------------------------------------|
-| city       | str | city="北京"；调用 ak.air_city_table() 接口获取所有城市列表                                   |
-| period     | str | period="day"; "hour": 每小时一个数据，由于数据量比较大，下载较慢；"day": 每天一个数据；"month": 每个月一个数据 |
-| start_date | str | start_date="20200320"；注意 **start_date** 和 **end_date** 跨度不宜过长                 |
-| end_date   | str | end_date="20200427"；注意 **start_date** 和 **end_date** 跨度不宜过长                   |
+| city       | str | city="北京"；调用 ak.alternative_air_city_table_zhenqi() 接口获取所有城市列表                                   |
+| period     | str | period="day"; "hour": 每小时一个数据，由于数据量比较大，下载较慢；"day": 每天一个数据；"month": 每个月一个数据，上游目前返回其他城市的数据，会报错 |
+| start_date | str | start_date="20260901"；注意 **start_date** 和 **end_date** 跨度不宜过长                 |
+| end_date   | str | end_date="20261028"；注意 **start_date** 和 **end_date** 跨度不宜过长                   |
 
 输出参数
 
@@ -942,25 +692,28 @@ print(air_city_table_df)
 ```python
 import akshare as ak
 
-air_quality_hist_df = ak.air_quality_hist(city="北京", period="hour", start_date="20200425", end_date="20200427")
-print(air_quality_hist_df)
+alternative_air_quality_hist_zhenqi_df = ak.alternative_air_quality_hist_zhenqi(city="北京", period="hour", start_date="20261112", end_date="20261113")
+print(alternative_air_quality_hist_zhenqi_df)
 ```
 
 数据示例-小时频率
 
 ```
-                   time  aqi pm2_5 pm10  ... humi windlevel winddirection weather
-0   2020-04-25 00:00:00  111    27  172  ...   16         4           东北风    晴转多云
-1   2020-04-25 01:00:00  103    20  156  ...   16         4           东北风    晴转多云
-2   2020-04-25 02:00:00  110    14  170  ...   18         3            北风    晴转多云
-3   2020-04-25 03:00:00   87    11  123  ...   18         4            北风    晴转多云
-4   2020-04-25 04:00:00   68     9   85  ...   16         4            北风    晴转多云
-..                  ...  ...   ...  ...  ...  ...       ...           ...     ...
-67  2020-04-27 19:00:00   68    48   85  ...   25         2           西南风       晴
-68  2020-04-27 20:00:00   66    47   82  ...   25         2           西南风       晴
-69  2020-04-27 21:00:00   67    46   84  ...   30         2           西南风       晴
-70  2020-04-27 22:00:00   68    42   86  ...   28         3           西南风       晴
-71  2020-04-27 23:00:00   69    43   87  ...   32         2           西南风       晴
+                      aqi  pm2_5  pm10  ...  windlevel winddirection weather
+time                                    ...
+2026-10-27 00:00:00  28.0    2.0   8.0  ...        5.0            西风       晴
+2026-10-27 01:00:00  27.0    2.0   7.0  ...        3.0           西北风       晴
+2026-10-27 02:00:00  27.0    1.0   6.0  ...        4.0            西风       晴
+2026-10-27 03:00:00  28.0    1.0   6.0  ...        3.0           西北风       晴
+2026-10-27 04:00:00  27.0    1.0   7.0  ...        3.0           西北风       晴
+...
+2026-10-28 19:00:00  74.0   45.0  83.0  ...        1.0           东南风       晴
+2026-10-28 20:00:00  78.0   48.0  88.0  ...        1.0            南风       晴
+2026-10-28 21:00:00  76.0   48.0  86.0  ...        1.0           西南风       晴
+2026-10-28 22:00:00  73.0   45.0  81.0  ...        1.0            北风       霾
+2026-10-28 23:00:00  66.0   40.0  72.0  ...        1.0           东北风       -
+
+[48 rows x 15 columns]
 ```
 
 接口示例-天频率
@@ -968,85 +721,34 @@ print(air_quality_hist_df)
 ```python
 import akshare as ak
 
-air_quality_hist_df = ak.air_quality_hist(city="北京", period="day", start_date="20200320", end_date="20200427")
-print(air_quality_hist_df)
+alternative_air_quality_hist_zhenqi_df = ak.alternative_air_quality_hist_zhenqi(city="北京", period="day", start_date="20260901", end_date="20261028")
+print(alternative_air_quality_hist_zhenqi_df)
 ```
 
 数据示例-天频率
 
 ```
-          time  aqi pm2_5 pm10  ...    humi windlevel winddirection weather
-0   2020-03-20   60    29   70  ...  28.667     1.542
-1   2020-03-21   72    27   94  ...  25.250     2.042
-2   2020-03-22   62    30   74  ...  32.375     2.167
-3   2020-03-23   53    28   55  ...  35.333     1.542
-4   2020-03-24   70    51   68  ...  36.958     1.458
-5   2020-03-25  153   117  111  ...  49.833     1.792
-6   2020-03-26   39     8   24  ...  41.500     3.125
-7   2020-03-27   40     5   21  ...  15.083     2.500
-8   2020-03-28   39    10   28  ...  23.917     1.792
-9   2020-03-29   63    45   72  ...  35.292     1.958
-10  2020-03-30   92    68   87  ...  48.208     2.208
-11  2020-03-31   87    64   75  ...  53.826     2.130
-12  2020-04-01   42     9   21  ...  19.250     2.250
-13  2020-04-02   42    16   34  ...  34.458     1.500
-14  2020-04-03   47    14   36  ...  28.000     2.000
-15  2020-04-04  102    23  154  ...  24.708     2.500
-16  2020-04-05   69    30   88  ...  32.250     1.667
-17  2020-04-06   86    62  122  ...  42.500     1.667
-18  2020-04-07   77    45  103  ...  34.167     2.042
-19  2020-04-08   55    21   60  ...  33.042     1.750
-20  2020-04-09   49    34   47  ...  56.500     1.875
-21  2020-04-10   70    39   50  ...  46.542     1.417
-22  2020-04-11   51    20   38  ...  30.083     1.708
-23  2020-04-12   54    17   52  ...  13.333     1.958
-24  2020-04-13   59    26   67  ...  31.435     1.391
-25  2020-04-14  104    66  102  ...  35.500     1.750
-26  2020-04-15   95    63   93  ...  45.292     1.875
-27  2020-04-16   63    23   75  ...  54.583     2.250
-28  2020-04-17   78    23   37  ...  36.292     2.167
-29  2020-04-18   75    33   45  ...  40.000     1.500
-30  2020-04-19   94    39   54  ...  49.227     2.546
-31  2020-04-20   45     7   31  ...  23.708     3.167
-32  2020-04-21   42     7   33  ...  18.917     2.833
-33  2020-04-22   43     6   24  ...  12.125     2.667
-34  2020-04-23   45     7   21  ...  13.727     2.091
-35  2020-04-24   91    19  132  ...  12.375     2.875
-36  2020-04-25   52    10   53  ...  16.375     2.458
-37  2020-04-26   50    14   33  ...  25.375     1.792
-38  2020-04-27   76    41   63  ...  35.958     1.875
+              aqi  pm2_5   pm10  ...  windlevel winddirection weather
+time                             ...
+2026-09-01   47.0    8.0   18.0  ...      1.611                     晴
+2026-09-02   85.0   14.0   31.0  ...      1.409                     晴
+2026-09-03   78.0   16.0   32.0  ...      1.333                     晴
+2026-09-04   70.0   13.0   30.0  ...      1.292                     晴
+2026-09-05  110.0   18.0   38.0  ...      1.458                     晴
+...
+2026-10-24  117.0   78.0  103.0  ...      1.083                     霾
+2026-10-25   43.0   30.0   41.0  ...      1.417                     阴
+2026-10-26   32.0    6.0   10.0  ...      1.958                     阴
+2026-10-27   31.0    4.0   17.0  ...      2.417                     晴
+2026-10-28   53.0   26.0   53.0  ...      1.500                     霾
+
+[58 rows x 15 columns]
 ```
 
-接口示例-月频率
-
-```python
-import akshare as ak
-
-air_quality_hist_df = ak.air_quality_hist(city="北京", period="month", start_date="20190425", end_date="20200427")
-print(air_quality_hist_df)
-```
-
-数据示例-月频率
-
-```
-     aqi cityname     time  ... complexindex fcomplexindex primary_pollutant
-0    94       北京  2019-05  ...         None         4.596              None
-1   123       北京  2019-06  ...         None         4.629              None
-2   106       北京  2019-07  ...         None         4.150              None
-3    71       北京  2019-08  ...         None         3.206              None
-4    97       北京  2019-09  ...         None         4.295              None
-5    68       北京  2019-10  ...         None         3.829              None
-6    76       北京  2019-11  ...         None         4.402              None
-7    74       北京  2019-12  ...         None         4.225              None
-8    87       北京  2020-01  ...         None         4.774              None
-9    88       北京  2020-02  ...         None         4.349              None
-10   62       北京  2020-03  ...         None         3.174              None
-```
-
-(air_quality_rank)=
+(alternative_air_quality_rank_zhenqi)=
 ### 空气质量排名
 
-接口：air_quality_rank
+接口：alternative_air_quality_rank_zhenqi
 
 目标地址：https://www.zq12369.com/environment.php
 
@@ -1077,8 +779,8 @@ print(air_quality_hist_df)
 ```python
 import akshare as ak
 
-air_quality_rank_df = ak.air_quality_rank(date="")
-print(air_quality_rank_df)
+alternative_air_quality_rank_zhenqi_df = ak.alternative_air_quality_rank_zhenqi(date="")
+print(alternative_air_quality_rank_zhenqi_df)
 ```
 
 数据示例-实时
@@ -1102,8 +804,8 @@ print(air_quality_rank_df)
 
 ```python
 import akshare as ak
-air_quality_rank_df = ak.air_quality_rank(date="2020-03-20")
-print(air_quality_rank_df)
+alternative_air_quality_rank_zhenqi_df = ak.alternative_air_quality_rank_zhenqi(date="2020-03-20")
+print(alternative_air_quality_rank_zhenqi_df)
 ```
 
 数据示例-具体某天
@@ -1127,8 +829,8 @@ print(air_quality_rank_df)
 
 ```python
 import akshare as ak
-air_quality_rank_df = ak.air_quality_rank(date="2020-03")
-print(air_quality_rank_df)
+alternative_air_quality_rank_zhenqi_df = ak.alternative_air_quality_rank_zhenqi(date="2020-03")
+print(alternative_air_quality_rank_zhenqi_df)
 ```
 
 数据示例-具体某月
@@ -1152,8 +854,8 @@ print(air_quality_rank_df)
 
 ```python
 import akshare as ak
-air_quality_rank_df = ak.air_quality_rank(date="2019")
-print(air_quality_rank_df)
+alternative_air_quality_rank_zhenqi_df = ak.alternative_air_quality_rank_zhenqi(date="2019")
+print(alternative_air_quality_rank_zhenqi_df)
 ```
 
 数据示例-具体某年
@@ -1173,24 +875,24 @@ print(air_quality_rank_df)
 168  168.0  西藏   拉萨  2.39  0.81     O3
 ```
 
-(air_quality_watch_point)=
+(alternative_air_quality_watch_point_zhenqi)=
 ### 监测点空气质量
 
-接口：air_quality_watch_point
+接口：alternative_air_quality_watch_point_zhenqi
 
 目标地址：https://www.zq12369.com/environment.php
 
 描述：获取每个城市的所有空气质量监测点的数据
 
-限量：单次返回指定城市指定日期区间的所有监测点的空气质量数据
+限量：单次返回指定城市指定日期区间的所有监测点的空气质量数据；上游只提供近期的数据，2022 年及更早的日期返回空表
 
 输入参数
 
 | 名称         | 类型     | 描述                                           |
 |------------|--------|----------------------------------------------|
-| city       | object | city="杭州"；调用 ak.air_city_table() 接口获取所有城市列表 | |
-| start_date | object | start_date="2018-01-01"                      |
-| end_date   | object | end_date="2020-04-27"                        |
+| city       | object | city="杭州"；调用 ak.alternative_air_city_table_zhenqi() 接口获取所有城市列表 | |
+| start_date | object | start_date="20261027"                        |
+| end_date   | object | end_date="20261028"                          |
 
 输出参数
 
@@ -1210,31 +912,40 @@ print(air_quality_rank_df)
 ```python
 import akshare as ak
 
-air_quality_watch_point_df = ak.air_quality_watch_point(city="杭州", start_date="2018-01-01", end_date="2020-04-27")
-print(air_quality_watch_point_df)
+alternative_air_quality_watch_point_zhenqi_df = ak.alternative_air_quality_watch_point_zhenqi(city="杭州", start_date="20261027", end_date="20261028")
+print(alternative_air_quality_watch_point_zhenqi_df)
 ```
 
 数据示例
 
 ```
    pointname      aqi  ...                  o3                  co
-0       朝晖五区  83.9315  ...               162.4  1.3581999999999999
-1       浙江农大  82.7099  ...                 183                 1.3
-2        城厢镇  82.2618  ...                 175              1.2643
-3         下沙  81.5554  ...                 175                 1.2
-4        临平镇  80.2429  ...               174.6              1.2182
-5       和睦小学  79.7488  ...                 170              1.2209
-6         西溪  78.5832  ...                 173                 1.1
-7         滨江  77.9729  ...                 172                 1.3
-8        卧龙桥  71.1863  ...                 161             1.13265
-9         云栖  70.4404  ...                 168                 1.2
-10       千岛湖  55.8762  ...  143.00000000000003                   1
+0         滨江  62.0000  ...               119.9                0.59
+1       和睦小学  59.5000  ...  123.39999999999999               0.595
+2        临平镇  59.0000  ...  116.30000000000001  0.6849999999999999
+3         下沙  58.0000  ...               119.2                0.69
+4       消防大队  56.0000  ...               116.9                0.69
+5        城厢镇  55.5000  ...  110.10000000000001                0.69
+6       市府大楼  55.5000  ...               113.5                0.49
+7        镇二中  54.0000  ...               110.2                0.69
+8       浙江农大  52.5000  ...               110.9                0.69
+9         西溪  52.5000  ...               107.2                0.49
+10        云栖  49.0000  ...  101.10000000000001                0.69
+11       卧龙桥  48.5000  ...               104.1                0.49
+12      桐庐江北  43.0000  ...                   0                0.79
+13      桐庐江南  42.5000  ...                   0               0.795
+14      第二中学  40.5000  ...                   0               0.795
+15    建德监测大楼  38.0000  ...                   0                 0.7
+16    淳安环保大楼  31.0000  ...                   0                 0.6
+17    老年活动中心  28.5000  ...                   0               0.595
+
+[18 rows x 8 columns]
 ```
 
-(forbes_rank)=
+(alternative_rank_forbes)=
 ## 福布斯中国榜单
 
-接口：forbes_rank
+接口：alternative_rank_forbes
 
 目标地址：https://www.forbeschina.com/lists
 
@@ -1352,8 +1063,8 @@ print(air_quality_watch_point_df)
 ```python
 import akshare as ak
 
-forbes_rank_df = ak.forbes_rank(symbol="2020福布斯中国400富豪榜")
-print(forbes_rank_df)
+alternative_rank_forbes_df = ak.alternative_rank_forbes(symbol="2020福布斯中国400富豪榜")
+print(alternative_rank_forbes_df)
 ```
 
 数据示例
@@ -1373,67 +1084,10 @@ print(forbes_rank_df)
 399  399    卢竑岩   103.4        吉比特  43   厦门
 ```
 
-(xincaifu_rank)=
-## 新财富富豪榜
-
-接口：xincaifu_rank
-
-目标地址：http://www.xcf.cn/zhuanti/ztzz/hdzt1/500frb/index.html
-
-描述：新财富 500 富豪榜，从 2003 年至今
-
-限量：单次返回指定年份的富豪榜数据
-
-输入参数
-
-| 名称   | 类型  | 描述                      |
-|------|-----|-------------------------|
-| year | str | year="2020"；从 2003 年至今 |
-
-输出参数
-
-| 名称   | 类型      | 描述       |
-|------|---------|----------|
-| 排名   | int64   | -        |
-| 财富   | float64 | 注意单位：亿元 |
-| 姓名   | str     | -        |
-| 主要公司 | str     | -        |
-| 相关行业 | str     | -        |
-| 公司总部 | str     | -        |
-| 性别   | str     | -        |
-| 年龄   | str     | -        |
-| 年份   | int64   | -        |
-
-接口示例
-
-```python
-import akshare as ak
-
-xincaifu_rank_df = ak.xincaifu_rank(year="2022")
-print(xincaifu_rank_df)
-```
-
-数据示例
-
-```
-      排名      财富       姓名       主要公司        相关行业     公司总部   性别     年龄    年份
-0      1  4983.5      钟睒睒  农夫山泉/万泰生物  矿泉水饮料、医药生物  浙江杭州/北京    男     68  2022
-1      2  3348.2      曾毓群       宁德时代        动力电池     福建宁德    男     54  2022
-2      3  3010.8      马化腾       腾讯控股     互联网综合服务     广东深圳    男     51  2022
-3      4  2916.0      张一鸣       今日头条  推荐引擎产品、短视频       北京    男     39  2022
-4      5  1972.0       黄峥        拼多多          电商       上海    男     42  2022
-..   ...     ...      ...        ...         ...      ...  ...    ...   ...
-495  496    94.7      崔志祥     方圆有色金属     铜、金、银生产     山东东营    男     59  2022
-496  497    94.6    胡成中家族        德力西  低压电器、仪器仪表等     浙江温州    男     61  2022
-497  498    94.2  张宏亮/张秀根       曙光股份        汽车整车     辽宁丹东  男/男  38,61  2022
-498  499    94.0       金磊       长春高新        生长激素     吉林长春    男     57  2022
-499  500    93.7    赵轶/徐昕       长川科技    集成电路测试装备     浙江杭州  男/女  56,56  2022
-```
-
-(hurun_rank)=
+(alternative_rank_hurun)=
 ## 胡润排行榜
 
-接口：hurun_rank
+接口：alternative_rank_hurun
 
 目标地址：https://www.hurun.net/zh-CN/Rank/HsRankDetails?num=QWDD234E
 
@@ -1463,8 +1117,8 @@ print(xincaifu_rank_df)
 ```python
 import akshare as ak
 
-hurun_rank_df = ak.hurun_rank(indicator="胡润百富榜", year="2023")
-print(hurun_rank_df)
+alternative_rank_hurun_df = ak.alternative_rank_hurun(indicator="胡润百富榜", year="2023")
+print(alternative_rank_hurun_df)
 ```
 
 数据示例-胡润百富榜
@@ -1500,8 +1154,8 @@ print(hurun_rank_df)
 ```python
 import akshare as ak
 
-hurun_rank_df = ak.hurun_rank(indicator="胡润全球富豪榜", year="2023")
-print(hurun_rank_df)
+alternative_rank_hurun_df = ak.alternative_rank_hurun(indicator="胡润全球富豪榜", year="2023")
+print(alternative_rank_hurun_df)
 ```
 
 数据示例-胡润全球富豪榜
@@ -1537,8 +1191,8 @@ print(hurun_rank_df)
 ```python
 import akshare as ak
 
-hurun_rank_df = ak.hurun_rank(indicator="胡润全球独角兽榜", year="2023")
-print(hurun_rank_df)
+alternative_rank_hurun_df = ak.alternative_rank_hurun(indicator="胡润全球独角兽榜", year="2023")
+print(alternative_rank_hurun_df)
 ```
 
 数据示例-胡润全球独角兽榜
@@ -1575,8 +1229,8 @@ print(hurun_rank_df)
 ```python
 import akshare as ak
 
-hurun_rank_df = ak.hurun_rank(indicator="胡润世界500强", year="2022")
-print(hurun_rank_df)
+alternative_rank_hurun_df = ak.alternative_rank_hurun(indicator="胡润世界500强", year="2022")
+print(alternative_rank_hurun_df)
 ```
 
 数据示例-胡润世界500强
@@ -1613,8 +1267,8 @@ print(hurun_rank_df)
 ```python
 import akshare as ak
 
-hurun_rank_df = ak.hurun_rank(indicator="胡润艺术榜", year="2023")
-print(hurun_rank_df)
+alternative_rank_hurun_df = ak.alternative_rank_hurun(indicator="胡润艺术榜", year="2023")
+print(alternative_rank_hurun_df)
 ```
 
 数据示例-胡润艺术榜
@@ -1635,10 +1289,10 @@ print(hurun_rank_df)
 [100 rows x 6 columns]
 ```
 
-(fortune_rank)=
+(alternative_rank_fortune)=
 ## 财富世界 500 强
 
-接口：fortune_rank
+接口：alternative_rank_fortune
 
 目标地址：https://www.fortunechina.com/fortune500/index.htm
 
@@ -1671,8 +1325,8 @@ print(hurun_rank_df)
 ```python
 import akshare as ak
 
-fortune_rank_df = ak.fortune_rank(year="2025")
-print(fortune_rank_df)
+alternative_rank_fortune_df = ak.alternative_rank_fortune(year="2025")
+print(alternative_rank_fortune_df)
 ```
 
 数据示例
@@ -1696,10 +1350,10 @@ print(fortune_rank_df)
 
 ## 电影票房
 
-(movie_boxoffice_realtime)=
+(alternative_movie_boxoffice_realtime_yien)=
 ### 实时票房
 
-接口：movie_boxoffice_realtime
+接口：alternative_movie_boxoffice_realtime_yien
 
 目标地址：https://ys.endata.cn/BoxOffice/Movie
 
@@ -1731,8 +1385,8 @@ print(fortune_rank_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_realtime_df = ak.movie_boxoffice_realtime()
-print(movie_boxoffice_realtime_df)
+alternative_movie_boxoffice_realtime_yien_df = ak.alternative_movie_boxoffice_realtime_yien()
+print(alternative_movie_boxoffice_realtime_yien_df)
 ```
 
 数据示例
@@ -1752,16 +1406,16 @@ print(movie_boxoffice_realtime_df)
 10  11               其它    10.25   1.00     0       0.00
 ```
 
-(movie_boxoffice_daily)=
+(alternative_movie_boxoffice_daily_yien)=
 ### 单日票房
 
-接口：movie_boxoffice_daily
+接口：alternative_movie_boxoffice_daily_yien
 
 目标地址：https://www.endata.com.cn/BoxOffice/BO/Day/index.html
 
 描述：指定日期的电影票房数据，每日 10:30, 12:30更新日票房，16:30 同时补充前 7 日票房
 
-限量：只能指定最近的日期
+限量：只能查询当天及前 2 天的数据，更早的日期需要登录艺恩账号，调用时抛出 APIError
 
 说明：接口已迁移至艺恩当前 `ys.endata.cn/enlib-api` 数据源；由于新站公开列表未返回口碑字段，`口碑指数` 当前统一返回空值
 
@@ -1769,7 +1423,7 @@ print(movie_boxoffice_realtime_df)
 
 | 名称   | 类型  | 描述                         |
 |------|-----|----------------------------|
-| date | str | date="20240219"；只能选择最近的日期 |
+| date | str | date=""；默认为空字符串，表示前一天；也可指定日期，如 date="20261104"；只能查询当天及前 2 天 |
 
 输出参数
 
@@ -1790,89 +1444,33 @@ print(movie_boxoffice_realtime_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_daily_df = ak.movie_boxoffice_daily(date="20240219")
-print(movie_boxoffice_daily_df)
+alternative_movie_boxoffice_daily_yien_df = ak.alternative_movie_boxoffice_daily_yien(date="20261104")
+print(alternative_movie_boxoffice_daily_yien_df)
 ```
 
 数据示例
 
 ```
-   排序             影片名称   单日票房  环比变化    累计票房  平均票价  场均人次  口碑指数  上映天数
-0   1             第二十条  12808 -23.0  158075    45    10  8.99    21
-1   2            飞驰人生2  12693 -26.0  264702    46    10  9.04    17
-2   3             热辣滚烫  13094 -29.0  297624    45    10  8.98    17
-3   4         熊出没·逆转时空   9263 -27.0  156650    44    10  8.78    22
-4   5               秋田     15  47.0      68    42    26  0.00    27
-5   6           年会不能停！     17  18.0  128754    41    53  9.05     3
-6   7        海王2：失落的王国     10  10.0   46449    39    62   NaN     6
-7   8               孤军      7  14.0    2516    41    54  0.00   102
-8   9  泰勒·斯威夫特：时代巡回演唱会      6   0.0    9590    48    51  0.00    11
-9  10          八戒之天蓬下界     14 -64.0     342    42    10  0.00     2
+      排序         影片名称        单日票房   环比变化           累计票房  平均票价  场均人次  口碑指数  上映天数
+0      1        神探之痕迹  335.551683   5.65   67179.566102    35     1  <NA>    35
+1      2     生化危机：爆发夜  272.583571  -2.16   48728.989075    38     1  <NA>    31
+2      3       什么意思夫妇  184.049119   0.07   40185.555052    35     1  <NA>    35
+3      4         疾速追杀  123.206666 -10.87    1924.403373    39     1  <NA>     6
+4      5       欢迎来龙餐馆   73.365483   6.85  239775.583197    32     1  <NA>    86
+..   ...          ...         ...    ...            ...   ...   ...   ...   ...
+126  127  山河故事-我和我的城市    0.000000   0.00       2.847874     0     0  <NA>    50
+127  128     摇啊摇·1995    0.000000   0.00       0.138237     0     0  <NA>  <NA>
+128  129         半条被子    0.000000   0.00       0.242888     0     0  <NA>  <NA>
+129  130           侦战    0.000000   0.00     469.932698     0     0  <NA>    35
+130  131       无可替代的你    0.000000   0.00       4.412480     0     0  <NA>    -6
+
+[131 rows x 9 columns]
 ```
 
-(movie_boxoffice_weekly)=
-### 单周票房
-
-接口：movie_boxoffice_weekly
-
-目标地址：https://www.endata.com.cn/BoxOffice/BO/Week/oneWeek.html
-
-描述：指定日期所在完整周的票房数据，影片周票房数据初始更新周期为每周二，下周二补充数据
-
-限量：指定日期所在完整周的票房数据
-
-说明：艺恩新站公开周榜接口当前返回权限限制，调用时会抛出明确的上游权限异常，不再返回旧版 `JSONDecodeError`
-
-输入参数
-
-| 名称   | 类型  | 描述                             |
-|------|-----|--------------------------------|
-| date | str | date="20240218"；指定日期所在周必须已经完整 |
-
-输出参数
-
-| 名称   | 类型      | 描述      |
-|------|---------|---------|
-| 排序   | int64   | 票房排名    |
-| 影片名称 | str     | -       |
-| 排名变化 | int64   | -       |
-| 单周票房 | int64   | 注意单位：万 |
-| 环比变化 | int64   | 注意单位：% |
-| 累计票房 | int64   | 注意单位：万 |
-| 平均票价 | int64   | -       |
-| 场均人次 | int64   | -       |
-| 口碑指数 | float64 | -       |
-| 上映天数 | int64   | -       |
-
-接口示例
-
-```python
-import akshare as ak
-
-movie_boxoffice_weekly_df = ak.movie_boxoffice_weekly(date="20240218")
-print(movie_boxoffice_weekly_df)
-```
-
-数据示例
-
-```
-   排序     影片名称  排名变化  单周票房 环比变化 累计票房  平均票价 场均人次 口碑指数 上映天数
-0   1       热辣滚烫  9999  208829  163  288355    49    40  9.02     9
-1   2      飞驰人生2  9999  180105  139  255362    49    39  9.08     9
-2   3       第二十条     1  114864  244  148245    48    39  9.03     9
-3   4   熊出没·逆转时空    -1  106105  142  149889    47    41  8.98     9
-4   5    我们一起摇太阳     2    4926    7    9512    49    16  9.20     9
-5   6       红毯先生  9999    2977  -46    8488    54     8  8.52     9
-6   7     年会不能停！    -2     264  -96  128733    45     9  9.06    52
-7   8    八戒之天蓬下界    15     225  102     337    43     3   NaN     9
-8   9  海王2：失落的王国     1     119  -88   46438    41    12  8.10    61
-9  10   还是觉得你最好2     0      75    0      75    61    95   NaN    -5
-```
-
-(movie_boxoffice_monthly)=
+(alternative_movie_boxoffice_monthly_yien)=
 ### 单月票房
 
-接口：movie_boxoffice_monthly
+接口：alternative_movie_boxoffice_monthly_yien
 
 目标地址：https://www.endata.com.cn/BoxOffice/BO/Month/oneMonth.html
 
@@ -1907,8 +1505,8 @@ print(movie_boxoffice_weekly_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_monthly_df = ak.movie_boxoffice_monthly(date="20240218")
-print(movie_boxoffice_monthly_df)
+alternative_movie_boxoffice_monthly_yien_df = ak.alternative_movie_boxoffice_monthly_yien(date="20240218")
+print(alternative_movie_boxoffice_monthly_yien_df)
 ```
 
 数据示例
@@ -1928,10 +1526,10 @@ print(movie_boxoffice_monthly_df)
 10  999         其他   12222   1.3    38     2        None   NaN   NaN
 ```
 
-(movie_boxoffice_yearly)=
+(alternative_movie_boxoffice_yearly_yien)=
 ### 年度票房
 
-接口：movie_boxoffice_yearly
+接口：alternative_movie_boxoffice_yearly_yien
 
 目标地址：https://www.endata.com.cn/BoxOffice/BO/Year/index.html
 
@@ -1965,8 +1563,8 @@ print(movie_boxoffice_monthly_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_yearly_df = ak.movie_boxoffice_yearly(date="20240218")
-print(movie_boxoffice_yearly_df)
+alternative_movie_boxoffice_yearly_yien_df = ak.alternative_movie_boxoffice_yearly_yien(date="20240218")
+print(alternative_movie_boxoffice_yearly_yien_df)
 ```
 
 数据示例
@@ -2000,10 +1598,10 @@ print(movie_boxoffice_yearly_df)
 24  25         志愿军：雄兵出击   战争    1047    96  55.0       中国  2023-09-28
 ```
 
-(movie_boxoffice_yearly_first_week)=
+(alternative_movie_boxoffice_yearly_first_week_yien)=
 ### 年度首周票房
 
-接口：movie_boxoffice_yearly_first_week
+接口：alternative_movie_boxoffice_yearly_first_week_yien
 
 目标地址：https://www.endata.com.cn/BoxOffice/BO/Year/firstWeek.html
 
@@ -2038,8 +1636,8 @@ print(movie_boxoffice_yearly_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_yearly_first_week_df = ak.movie_boxoffice_yearly_first_week(date="20201018")
-print(movie_boxoffice_yearly_first_week_df)
+alternative_movie_boxoffice_yearly_first_week_yien_df = ak.alternative_movie_boxoffice_yearly_first_week_yien(date="20201018")
+print(alternative_movie_boxoffice_yearly_first_week_yien_df)
 ```
 
 数据示例
@@ -2056,16 +1654,16 @@ print(movie_boxoffice_yearly_first_week_df)
 7   8                格萨尔藏戏  剧情     0       0     1     中国  2020-08-21  -186
 ```
 
-(movie_boxoffice_cinema_daily)=
+(alternative_movie_boxoffice_cinema_daily_yien)=
 ### 影院票房-日票房排行
 
-接口：movie_boxoffice_cinema_daily
+接口：alternative_movie_boxoffice_cinema_daily_yien
 
 目标地址：https://www.endata.com.cn/BoxOffice/BO/Cinema/day.html
 
 描述：指定日期的每日各影院的票房数据
 
-限量：指定日期各影院的票房数据，注意当前日期的数据需要第二日才可以获取
+限量：指定日期各影院的票房数据，只能查询当天及前 2 天，更早的日期需要登录艺恩账号，调用时抛出 APIError
 
 说明：接口已迁移至艺恩当前 `ys.endata.cn/enlib-api` 数据源
 
@@ -2073,7 +1671,7 @@ print(movie_boxoffice_yearly_first_week_df)
 
 | 名称   | 类型  | 描述                         |
 |------|-----|----------------------------|
-| date | str | date="20240219"；输入具体的日期即可 |
+| date | str | date=""；默认为空字符串，表示前一天；也可指定日期，如 date="20261104"；只能查询当天及前 2 天 |
 
 输出参数
 
@@ -2092,318 +1690,33 @@ print(movie_boxoffice_yearly_first_week_df)
 ```python
 import akshare as ak
 
-movie_boxoffice_cinema_daily_df = ak.movie_boxoffice_cinema_daily(date="20240219")
-print(movie_boxoffice_cinema_daily_df)
+alternative_movie_boxoffice_cinema_daily_yien_df = ak.alternative_movie_boxoffice_cinema_daily_yien(date="20261104")
+print(alternative_movie_boxoffice_cinema_daily_yien_df)
 ```
 
 数据示例
 
 ```
-     排序            影院名称       单日票房  单日场次   场均人次    场均票价    上座率
-0     1       廊坊市橙天国际影城  381255.31    46  56.61  146.41  42.69
-1     2       阜阳颍州万达广场店  254175.95    72  68.56   51.49  34.26
-2     3       庆阳市M3电影城堡  234791.42    49  85.02   56.36  61.32
-3     4  北京耀莱成龙影城（五棵松店）  231814.17   107  41.48   52.23  22.59
-4     5     厦门万达影城SM广场店  218179.01    84  51.15   50.77  28.54
-..  ...             ...        ...   ...    ...     ...    ...
-95   96      长垣县艾影汇国际影城  127034.18    54  43.65   53.90  34.51
-96   97       呼和浩特万达广场店  126514.62    58  41.71   52.30  24.82
-97   98       西安高新万达广场店  126260.37   109  21.03   55.09  17.56
-98   99  阜阳市星轶影城（吾悦广场店）  126209.61    34  61.76   60.10  38.07
-99  100     中影国际影城燕郊永旺店  126176.63    52  46.17   52.55  23.97
+     排序                  影院名称      单日票房  单日场次  场均人次    场均票价    上座率
+0     1         SFC上影影城（八佰伴店）  46247.40    46    26   38.44  19.05
+1     2               中国电影博物馆  42130.00     7    48  125.01  14.66
+2     3      SFC上影影城（SHO杜比剧场）  33280.82    41    12   70.36   4.41
+3     4              首都电影院西单店  31635.05    73     9   50.45   5.49
+4     5         SFC上影影城（美罗城店）  27000.01    23    32   37.04  13.60
+..  ...                   ...       ...   ...   ...     ...    ...
+95   96      金逸影城深圳宝安大仟里IMAX店   6615.38    60     3   44.10   1.27
+96   97      万象影城济南万象城IMAX激光店   6611.01    30     5   44.37   2.09
+97   98        辽宁省科技馆IMAX巨幕影院   6591.00     2    44   74.90   7.38
+98   99  星轶STARX影城（上海奉贤龙湖天街店）   6580.66    25     7   36.36   4.28
+99  100             大连高新万达广场店   6575.86    44     4   33.90   2.81
+
 [100 rows x 7 columns]
 ```
 
-(movie_boxoffice_cinema_weekly)=
-### 影院票房-周票房排行
-
-接口：movie_boxoffice_cinema_weekly
-
-目标地址：https://www.endata.com.cn/BoxOffice/BO/Cinema/week.html
-
-描述：指定日期的完整周各影院的票房数据
-
-限量：指定日期的完整周各影院的票房数据，注意当前日期的数据只能返回上周的数据
-
-说明：艺恩新站公开影院周榜接口当前返回系统错误，调用时会抛出明确的上游权限异常，不再返回旧版 `JSONDecodeError`
-
-输入参数
-
-| 名称   | 类型  | 描述                         |
-|------|-----|----------------------------|
-| date | str | date="20240219"；输入具体的日期即可 |
-
-输出参数
-
-| 名称     | 类型      | 描述      |
-|--------|---------|---------|
-| 排序     | int64   | 票房排名    |
-| 影院名称   | str     | -       |
-| 当周票房   | float64 | 注意单位：万 |
-| 单银幕票房  | float64 | 注意单位：元 |
-| 场均人次   | float64 | -       |
-| 单日单厅票房 | float64 | -       |
-| 单日单厅场次 | float64 | -       |
-
-接口示例
-
-```python
-import akshare as ak
-
-movie_boxoffice_cinema_weekly_df = ak.movie_boxoffice_cinema_weekly(date="20240219")
-print(movie_boxoffice_cinema_weekly_df)
-```
-
-数据示例
-
-```
-     排序     影院名称   当周票房   单银幕票房   场均人次  单日单厅票房  单日单厅场次
-0     1      鄢陵奥斯卡国际影城  672.0  112.00   4.00   22.40    0.20
-1     2      睢县奥斯卡天空影城  528.0  528.00  22.00   88.00    0.17
-2     3         台山天悦影城  489.3   69.90   1.00   13.98    0.20
-3     4  东莞中影南方国际影城地王店  462.0   33.00   1.00    9.43    0.29
-4     5      三明永安华夏大剧院  454.0   75.67   1.67   15.13    0.20
-..  ...            ...    ...     ...    ...     ...     ...
-95   96  乳源瑶族自治县华景汇聚影城    0.0    0.00   0.00    0.00    0.20
-96   97      来宾金秀县秀河影院    0.0    0.00   0.00    0.00    1.00
-97   98        灵川县大唐影院    0.0    0.00   0.00    0.00    0.33
-98   99      闽清县六都国际影城    0.0    0.00   0.00    0.00    0.33
-99  100         建瓯市电影院    0.0    0.00   0.00    0.00    0.25
-[100 rows x 7 columns]
-```
-
-## 视频播映
-
-(video_tv)=
-### 电视剧集
-
-接口：video_tv
-
-目标地址：https://www.endata.com.cn/Video/index.html
-
-描述：艺恩-视频放映-电视剧集
-
-限量：返回前一日的电视剧播映数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称   | 类型      | 描述  |
-|------|---------|-----|
-| 排序   | int64   | -   |
-| 名称   | object  | -   |
-| 类型   | str     | -   |
-| 播映指数 | float64 | -   |
-| 媒体热度 | float64 | -   |
-| 用户热度 | float64 | -   |
-| 好评度  | float64 | -   |
-| 观看度  | float64 | -   |
-| 统计日期 | float64 | -   |
-
-接口示例
-
-```python
-import akshare as ak
-
-video_tv_df = ak.video_tv()
-print(video_tv_df)
-```
-
-数据示例
-
-```
-   排序    名称     类型   播映指数   媒体热度  用户热度 好评度  观看度     统计日期
-0   1    在暴雪时分  爱情/都市  79.44  74.46  75.72  68.00  80.43  2024-02-18
-1   2     南来北往     爱情  78.67  76.24  75.63  53.39  83.90  2024-02-18
-2   3     烟火人家  剧情/爱情  72.98  72.04  71.43  52.47  74.73  2024-02-18
-3   4      莲花楼     古装  72.84  68.92  76.22  85.00  56.97  2024-02-18
-4   5       繁花  剧情/爱情  72.40  75.92  65.39  86.00  63.16  2024-02-18
-5   6     一念关山     古装  69.52  60.02  79.51  64.00  57.42  2024-02-18
-6   7     要久久爱     剧情  69.45  63.88  71.14  72.00  60.50  2024-02-18
-7   8   长相思第一季  爱情/奇幻  68.41  62.20  67.88  78.00  59.09  2024-02-18
-8   9   乡村爱情16  喜剧/乡村  67.16  65.22  62.70  52.07  70.66  2024-02-18
-9  10  繁花[沪语版]     剧情  66.96  75.93  65.39  51.32  63.16  2024-02-18
-```
-
-(video_variety_show)=
-### 综艺节目
-
-接口：video_variety_show
-
-目标地址：https://www.endata.com.cn/Video/index.html
-
-描述：艺恩-视频放映-综艺节目
-
-限量：返回前一日的综艺播映数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称   | 类型      | 描述  |
-|------|---------|-----|
-| 排序   | int64   | -   |
-| 名称   | object  | -   |
-| 类型   | str     | -   |
-| 播映指数 | float64 | -   |
-| 媒体热度 | float64 | -   |
-| 用户热度 | float64 | -   |
-| 好评度  | float64 | -   |
-| 观看度  | float64 | -   |
-| 统计日期 | float64 | -   |
-
-接口示例
-
-```python
-import akshare as ak
-
-video_variety_show_df = ak.video_variety_show()
-print(video_variety_show_df)
-```
-
-数据示例
-
-```
-   排序         名称      类型   播映指数   媒体热度   用户热度    好评度  观看度    统计日期
-0   1         声生不息家年华     真人秀  81.62  73.82  94.64  68.00  67.75  2024-02-18
-1   2       你好星期六2024     真人秀  71.46  66.35  78.16  51.66  66.63  2024-02-18
-2   3  声生不息·家年华 舞台纯享版  真人秀/衍生  71.35  73.82  94.64  49.75  47.48  2024-02-18
-3   4          奔跑吧第七季     真人秀  70.35  73.40  73.98  72.00  56.05  2024-02-18
-4   5        名侦探学院第七季     真人秀  64.80  73.86  68.72  50.51  55.14  2024-02-18
-5   6     花儿与少年丝路季第五季     真人秀  63.89  64.07  65.74  91.00  42.49  2024-02-18
-6   7         极限挑战第九季     真人秀  63.42  70.93  71.96  54.00  47.89  2024-02-18
-7   8             毛雪汪     真人秀  62.93  41.64  65.67  74.00  56.81  2024-02-18
-8   9        王牌对王牌第八季     真人秀  62.48  63.42  64.12  53.00  56.81  2024-02-18
-9  10      极限挑战宝藏行第四季     真人秀  62.34  56.96  67.96  50.64  56.37  2024-02-18
-```
-
-## 艺人
-
-(business_value_artist)=
-### 艺人商业价值
-
-接口：business_value_artist
-
-目标地址：https://www.endata.com.cn/Marketing/Artist/business.html
-
-描述：艺恩-艺人-艺人商业价值
-
-限量：返回当前的艺人商业价值数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称   | 类型      | 描述                                                                                                         |
-|------|---------|------------------------------------------------------------------------------------------------------------|
-| 排名   | int64   | -                                                                                                          |
-| 艺人   | str     | -                                                                                                          |
-| 商业价值 | float64 | 商业价值由专业度，关注度，预测热度加权汇总计算后得出，分值范围0~100，综合反映明星作品、代言表现、近期热度及舆情口碑。                                              |
-| 专业热度 | float64 | 艺人专业热度主要表现艺人历史作品及品牌代言的效果情况，参与计算的指标维度包括历史主演电影票房表现，历史主演视频节目播映热度，电影作品豆瓣评分，作品相关微博内容评论正负向，历史代言品牌数量，品牌热度，艺人获奖数量。 |
-| 关注热度 | float64 | 艺人关注热度主要表现艺人网络中的舆情声量，参与计算的指标维度包括百度搜索指数，百度新闻数量，今日头条新闻数，微博转发量，微博评论量，微博点赞量，微博粉丝数量，贴吧关注数量，微博话题数量。              |
-| 预测热度 | float64 | 预测热度的数值反映明星的未来发展潜力，包括粉丝增长规模，作品口碑以及未来作品预测。                                                                  |
-| 美誉度  | float64 | 根据艺人近三年参演电影、视频作品在豆瓣等平台的评分、微博正向评价，以及微博好评率等指标综合加权得出。                                                         |
-| 统计日期 | object  | -                                                                                                          |
-
-接口示例
-
-```python
-import akshare as ak
-
-business_value_artist_df = ak.business_value_artist()
-print(business_value_artist_df)
-```
-
-数据示例
-
-```
-     排名  艺人 商业价值 专业热度 关注热 预测热度  美誉度     统计日期
-0     1    杨幂  88.90  88.80  78.47  78.36  63.00  2021-11-16
-1     2   朱一龙  85.09  92.40  71.17  13.76  72.00  2021-11-16
-2     3  易烊千玺  84.65  85.73  75.19  57.26  65.67  2021-11-16
-3     4   黄晓明  82.81  88.81  66.14  48.59  59.00  2021-11-16
-4     5    刘涛  82.62  83.44  71.61  71.27  49.33  2021-11-16
-..  ...   ...    ...    ...    ...    ...    ...         ...
-95   96   张涵予  72.06  74.19  63.89  34.97  58.67  2021-11-16
-96   97   胡一天  72.02  73.85  59.71  67.64  53.33  2021-11-16
-97   98    徐峥  71.95  72.16  61.45  74.32  79.67  2021-11-16
-98   99    魏晨  71.91  75.15  63.19  25.54  73.00  2021-11-16
-99  100   钟楚曦  71.87  72.61  63.14  55.64  44.00  2021-11-16
-```
-
-(online_value_artist)=
-### 艺人流量价值
-
-接口：online_value_artist
-
-目标地址：https://www.endata.com.cn/Marketing/Artist/business.html
-
-描述：艺恩-艺人-艺人流量价值
-
-限量：返回当前的艺人流量价值数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称   | 类型      | 描述                                                                                                         |
-|------|---------|------------------------------------------------------------------------------------------------------------|
-| 排名   | int64   | -                                                                                                          |
-| 艺人   | str     | -                                                                                                          |
-| 流量价值 | float64 | 流量价值由专业度，关注度，预测热度，带货力加权汇总计算后得出，分值范围0~100，在商业价值的基础上增加了明星近期热度及带货力的权重。                                        |
-| 专业热度 | float64 | 艺人专业热度主要表现艺人历史作品及品牌代言的效果情况，参与计算的指标维度包括历史主演电影票房表现，历史主演视频节目播映热度，电影作品豆瓣评分，作品相关微博内容评论正负向，历史代言品牌数量，品牌热度，艺人获奖数量。 |
-| 关注热度 | float64 | 艺人关注热度主要表现艺人网络中的舆情声量，参与计算的指标维度包括百度搜索指数，百度新闻数量，今日头条新闻数，微博转发量，微博评论量，微博点赞量，微博粉丝数量，贴吧关注数量，微博话题数量。              |
-| 预测热度 | float64 | 预测热度的数值反映明星的未来发展潜力，包括粉丝增长规模，作品口碑以及未来作品预测。                                                                  |
-| 带货力  | float64 | 带货力的数值代表艺人的带货号召力，包括艺人的铁杆粉丝规模，超话粉丝规模。                                                                       |
-| 统计日期 | object  | -                                                                                                          |
-
-接口示例
-
-```python
-import akshare as ak
-
-online_value_artist_df = ak.online_value_artist()
-print(online_value_artist_df)
-```
-
-数据示例
-
-```
-     排名  艺人 流量价值 专业热度 关注热度 预测热度 带货力    统计日期
-0     1   杨紫  85.47  74.30  76.06  97.80  83.95  2021-11-16
-1     2   杨幂  85.15  88.80  78.47  78.36  89.24  2021-11-16
-2     3  王一博  82.18  81.34  71.35  87.57  94.60  2021-11-16
-3     4   龚俊  80.94  70.46  72.67  87.62  88.60  2021-11-16
-4     5  陈伟霆  79.42  80.35  74.84  73.49  77.83  2021-11-16
-..  ...  ...    ...    ...    ...    ...    ...         ...
-95   96  佟丽娅  67.11  81.30  60.15  57.87  73.44  2021-11-16
-96   97  郭麒麟  67.09  81.95  62.45  44.96  76.56  2021-11-16
-97   98   杨迪  67.06  65.26  63.42  55.52  73.07  2021-11-16
-98   99  钟楚曦  67.03  72.61  63.14  55.64  68.99  2021-11-16
-99  100  张子枫  67.02  74.36  65.76  41.24  71.71  2021-11-16
-```
-
-(stock_js_weibo_report)=
+(alternative_weibo_stock_report_js)=
 ## 微博舆情报告
 
-接口：stock_js_weibo_report
+接口：alternative_weibo_stock_report_js
 
 目标地址：https://datacenter.jin10.com/market
 
@@ -2415,7 +1728,7 @@ print(online_value_artist_df)
 
 | 名称          | 类型  | 描述                                                                                     |
 |-------------|-----|----------------------------------------------------------------------------------------|
-| time_period | str | time_period="CNHOUR12"；详见下表**time_period参数一览表**，可通过调用 **stock_js_weibo_nlp_time** 获取 |
+| time_period | str | time_period="CNHOUR12"；详见下表**time_period参数一览表**，可通过调用 **alternative_weibo_stock_time_js** 获取 |
 
 time_period 参数一览表
 
@@ -2440,8 +1753,8 @@ time_period 参数一览表
 ```python
 import akshare as ak
 
-stock_js_weibo_report_df = ak.stock_js_weibo_report(time_period="CNHOUR12")
-print(stock_js_weibo_report_df)
+alternative_weibo_stock_report_js_df = ak.alternative_weibo_stock_report_js(time_period="CNHOUR12")
+print(alternative_weibo_stock_report_js_df)
 ```
 
 数据示例
@@ -2500,67 +1813,57 @@ print(stock_js_weibo_report_df)
 49  四维图新   8.76
 ```
 
-## 彭博亿万富豪指数
+(alternative_weibo_stock_time_js)=
+## 微博舆情报告-时间段
 
-(index_bloomberg_billionaires)=
-### 彭博实时亿万富豪指数
+接口：alternative_weibo_stock_time_js
 
-接口：index_bloomberg_billionaires
+目标地址：https://datacenter.jin10.com/market
 
-目标地址：https://www.bloomberg.com/billionaires/
+描述：金十数据-微博舆情报告可选的时间段，“代码”列可作为 alternative_weibo_stock_report_js 的 time_period 参数
 
-描述：彭博亿万富豪指数，全球前 500 名；该接口需要使用代理访问
-
-限量：单次返回所有数据彭博亿万富豪排名数据
+限量：单次返回全部时间段
 
 输入参数
 
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
 
 输出参数
 
-| 名称              | 类型  | 描述              |
-|-----------------|-----|-----------------|
-| rank            | str | Rank            |
-| name            | str | Name            |
-| total_net_worth | str | Total net worth |
-| last_change     | str | $ Last change   |
-| YTD_change      | str | $ YTD change    |
-| country         | str | Country         |
-| industry        | str | Industry        |
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| 代码 | object | 可作为 alternative_weibo_stock_report_js 的 time_period 参数 |
+| 名称 | object | 时间段的名称 |
 
 接口示例
 
 ```python
 import akshare as ak
 
-index_bloomberg_billionaires_df = ak.index_bloomberg_billionaires()
-print(index_bloomberg_billionaires_df)
+alternative_weibo_stock_time_js_df = ak.alternative_weibo_stock_time_js()
+print(alternative_weibo_stock_time_js_df)
 ```
 
 数据示例
 
 ```
-    rank                        name  ...             country     industry
-0      1                  Jeff Bezos  ...       United States   Technology
-1      2                  Bill Gates  ...       United States   Technology
-2      3             Mark Zuckerberg  ...       United States   Technology
-3      4             Bernard Arnault  ...              France     Consumer
-4      5               Steve Ballmer  ...       United States   Technology
-..   ...                         ...  ...                 ...          ...
-494  496                 Ira Rennert  ...       United States  Commodities
-495  497  Traudl Engelhorn-Vechiatto  ...         Switzerland  Diversified
-496  498            Sergey Galitskiy  ...  Russian Federation       Retail
-497  499                  Xu Jingren  ...               China  Health Care
-498  500                Shi Yonghong  ...           Singapore     Consumer
+         代码    名称
+0   CNHOUR2   2小时
+1   CNHOUR6   6小时
+2  CNHOUR12  12小时
+3  CNHOUR24    1天
+4    CNDAY7    1周
+5   CNDAY30    1月
 ```
 
-(index_bloomberg_billionaires_hist)=
+## 彭博亿万富豪指数
+
+(alternative_billionaires_hist_bloomberg)=
 ### 历史彭博亿万富豪指数
 
-接口：index_bloomberg_billionaires_hist
+接口：alternative_billionaires_hist_bloomberg
 
 目标地址：https://stats.areppim.com/stats/links_billionairexlists.htm
 
@@ -2592,8 +1895,8 @@ print(index_bloomberg_billionaires_df)
 ```python
 import akshare as ak
 
-index_bloomberg_billionaires_hist_df=ak.index_bloomberg_billionaires_hist(year='2019')
-print(index_bloomberg_billionaires_hist_df)
+alternative_billionaires_hist_bloomberg_df=ak.alternative_billionaires_hist_bloomberg(year='2019')
+print(alternative_billionaires_hist_bloomberg_df)
 ```
 
 数据示例
@@ -2613,10 +1916,10 @@ print(index_bloomberg_billionaires_hist_df)
 498  500                Shi Yonghong  ...           Singapore     Consumer
 ```
 
-(game_hot_rank_taptap)=
+(alternative_game_hot_rank_taptap)=
 ### TapTap 游戏榜单
 
-接口：game_hot_rank_taptap
+接口：alternative_game_hot_rank_taptap
 
 目标地址：https://www.taptap.cn/top/played
 
@@ -2653,8 +1956,8 @@ print(index_bloomberg_billionaires_hist_df)
 ```python
 import akshare as ak
 
-game_hot_rank_taptap_df = ak.game_hot_rank_taptap(symbol="热玩榜")
-print(game_hot_rank_taptap_df)
+alternative_game_hot_rank_taptap_df = ak.alternative_game_hot_rank_taptap(symbol="热玩榜")
+print(alternative_game_hot_rank_taptap_df)
 ```
 
 数据示例
@@ -2673,4 +1976,220 @@ print(game_hot_rank_taptap_df)
 148  149  ...  你睁开眼睛，\n发现自己身处于一个完全陌生的世界上——\n这是一场无限轮回的游戏，\n只有获...
 149  150  ...  你说得对，但是《星落》是一款探险队沿途对抗大魔王的异世界冒险扫荡RPG。（绝赞发行中^^）\...
 [150 rows x 13 columns]
+```
+
+## 人口迁徙-百度
+
+(alternative_migration_area_baidu)=
+### 迁入与迁出地详情
+
+接口：alternative_migration_area_baidu
+
+目标地址：https://qianxi.baidu.com/?from=shoubai#city=0
+
+描述：百度-百度地图慧眼-百度迁徙-迁入/迁出地数据接口
+
+限量：单次返回前 100 个城市的数据
+
+输入参数
+
+| 名称        | 类型  | 描述                                                          |
+|-----------|-----|-------------------------------------------------------------|
+| area      | str | area="乌鲁木齐市"，输入需要查询的省份或者城市，都需要用全称，比如："浙江省", "乌鲁木齐市"     |
+| indicator | str | indicator="move_in"，返回迁入地详情，indicator="move_out"，返回迁出地详情 |
+| date      | str | date="20261110"；默认为空，取最近一个有数据的日期；百度通常滞后 2～3 天，过早的日期也已不提供 |
+
+输出参数
+
+| 名称            | 类型      | 描述       |
+|---------------|---------|----------|
+| city_name     | str     | 城市名称     |
+| province_name | str     | 所属省份     |
+| value         | float64 | 迁徙规模，比例 |
+
+接口示例
+
+```python
+import akshare as ak
+
+alternative_migration_area_baidu_df = ak.alternative_migration_area_baidu(area="重庆市", indicator="move_in", date="20261110")
+print(alternative_migration_area_baidu_df)
+```
+
+数据示例
+
+```
+   city_name province_name  value
+0        成都市           四川省  12.01
+1        广安市           四川省   8.08
+2        达州市           四川省   5.44
+3        泸州市           四川省   5.02
+4        遵义市           贵州省   4.87
+..       ...           ...    ...
+95     呼和浩特市        内蒙古自治区   0.12
+96       银川市       宁夏回族自治区   0.12
+97       芜湖市           安徽省   0.12
+98       渭南市           陕西省   0.12
+99       北海市       广西壮族自治区   0.11
+[100 rows x 3 columns]
+```
+
+(alternative_migration_scale_baidu)=
+### 迁徙规模
+
+接口：alternative_migration_scale_baidu
+
+目标地址：https://qianxi.baidu.com/?from=shoubai#city=0
+
+描述：百度-百度地图慧眼-百度迁徙-迁徙规模
+
+- 迁徙规模指数：反映迁入或迁出人口规模，城市间可横向对比
+- 城市迁徙边界采用该城市行政区划，包含该城市管辖的区、县、乡、村
+
+限量：单次返回所有迁徙规模数据
+
+输入参数
+
+| 名称        | 类型  | 描述                                                          |
+|-----------|-----|-------------------------------------------------------------|
+| area      | str | area="广州市"，输入需要查询的省份或者城市，都需要用全称，比如："浙江省", "乌鲁木齐市"       |
+| indicator | str | indicator="move_in"，返回迁入地详情，indicator="move_out"，返回迁出地详情 |
+
+输出参数
+
+| 名称     | 类型      | 描述     |
+|--------|---------|--------|
+| 日期     | object  | -      |
+| 迁徙规模指数 | float64 | 定义参见百度 |
+
+接口示例
+
+```python
+import akshare as ak
+
+alternative_migration_scale_baidu_df = ak.alternative_migration_scale_baidu(area="广州市", indicator="move_in")
+print(alternative_migration_scale_baidu_df)
+```
+
+数据示例
+
+```
+         日期     迁徙规模指数
+0     2019-01-12   8.413535
+1     2019-01-13   7.877218
+2     2019-01-14   8.920660
+3     2019-01-15   7.426858
+4     2019-01-16   7.339183
+          ...        ...
+1100  2023-09-18  13.620539
+1101  2023-09-19   9.761666
+1102  2023-09-20   9.755867
+1103  2023-09-21  10.397938
+1104  2023-09-22  10.492319
+[1105 rows x 2 columns]
+```
+
+## 金融监管行政处罚
+
+(alternative_bank_penalty_nfra)=
+### 银保监分局本级行政处罚
+
+接口：alternative_bank_penalty_nfra
+
+目标地址：https://www.cbirc.gov.cn/cn/view/pages/ItemDetail.html?docId=881574&itemId=4115&generaltype=9
+
+描述：首页-政务信息-行政处罚-银保监分局本级-XXXX行政处罚信息公开表，是信息公开表不是处罚决定书书
+
+限量：单次返回银保监分局本级行政处罚中的指定页数的所有表格数据
+
+输入参数
+
+| 名称    | 类型  | 描述                                          |
+|-------|-----|---------------------------------------------|
+| page  | int | page=5；获取前 5 页数据，并返回处理好后的数据框              |
+| item  | int | item="分局本级"; choice of {"机关", "本级", "分局本级"} |
+| begin | int | begin=1；开始页面                               |
+
+输出参数-分局本级
+
+| 名称           | 类型 | 描述 |
+|--------------|----|----|
+| 行政处罚决定书文号    | -  | -  |
+| 姓名           | -  | -  |
+| 单位           | -  | -  |
+| 单位名称         | -  | -  |
+| 主要负责人姓名      | -  | -  |
+| 主要违法违规事实（案由） | -  | -  |
+| 行政处罚依据       | -  | -  |
+| 行政处罚决定       | -  | -  |
+| 作出处罚决定的机关名称  | -  | -  |
+| 作出处罚决定的日期    | -  | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+alternative_bank_penalty_nfra_df = ak.alternative_bank_penalty_nfra(page=5, item="分局本级")
+print(alternative_bank_penalty_nfra_df)
+```
+
+数据示例
+
+```
+      行政处罚决定书文号  ...             处罚公布日期
+0    楚金罚决字〔2024〕9号  ...  2024-02-08 18:38:00
+1    楚金罚决字〔2024〕8号  ...  2024-02-08 18:28:00
+2    楚金罚决字〔2024〕7号  ...  2024-02-08 18:18:00
+3    遵金罚决字〔2024〕4号  ...  2024-02-08 17:04:00
+4    遵金罚决字〔2024〕3号  ...  2024-02-08 17:03:00
+..             ...  ...                  ...
+85  吉金监罚决字〔2024〕9号  ...  2024-02-02 12:19:02
+86  吉金监罚决字〔2024〕8号  ...  2024-02-02 12:18:30
+87  吉金监罚决字〔2024〕7号  ...  2024-02-02 12:17:47
+88  吉金监罚决字〔2024〕6号  ...  2024-02-02 12:17:08
+89  吉金监罚决字〔2024〕5号  ...  2024-02-02 11:47:50
+[90 rows x 12 columns]
+```
+
+## 智能问答
+
+(alternative_nlp_answer)=
+### 智能问答
+
+接口：alternative_nlp_answer
+
+目标地址：https://ownthink.com/robot.html
+
+描述：思知-对话机器人的接口，以此来进行智能问答
+
+限量：单次返回查询的数据结果
+
+输入参数
+
+| 名称       | 类型  | 描述               |
+|----------|-----|------------------|
+| question | str | question="姚明的身高" |
+
+输出参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| 问题 | object | 输入的问题 |
+| 回答 | object | 回答的文本 |
+
+接口示例
+
+```python
+import akshare as ak
+
+alternative_nlp_answer_df = ak.alternative_nlp_answer(question="姚明的身高")
+print(alternative_nlp_answer_df)
+```
+
+数据示例
+
+```
+      问题                          回答
+0  姚明的身高  姚明的官方身高是 **2.26米（226厘米）**。
 ```

@@ -7,7 +7,7 @@ Desc: 期货-中国-交易所-会员持仓数据接口
 采集前 20 会员持仓数据；
 建议下午 16:30 以后采集当天数据，避免交易所数据更新不稳定；
 郑州商品交易所格式分为三类
-大连商品交易所有具体合约的持仓排名，通过 futures_dce_position_rank 获取
+大连商品交易所有具体合约的持仓排名，通过 futures_position_rank_dce 获取
 20171228
 http://www.czce.com.cn/cn/DFSStaticFiles/Future/2020/20200727/FutureDataHolding.txt
 20100825
@@ -17,19 +17,19 @@ http://www.czce.com.cn/cn/exchange/2014/datatradeholding/20140515.txt
 import datetime
 import json
 import re
-import time
 import warnings
 import zipfile
 from io import BytesIO
 from io import StringIO
 
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
 
+from akshare.exceptions import APIError
 from akshare.futures import cons
 from akshare.futures.requests_fun import requests_link
 from akshare.futures.symbol_var import symbol_varieties
+from akshare.utils import http
 
 calendar = cons.get_calendar()
 rank_columns = [
@@ -53,22 +53,22 @@ intColumns = [
 ]
 
 
-def get_rank_sum_daily(
-    start_day: str = "20210510",
-    end_day: str = "20210510",
-    vars_list: list = cons.contract_symbols,
-):
+def futures_rank_sum_daily(
+    start_date: str = "20210510",
+    end_date: str = "20210510",
+    symbols: str = "",
+) -> pd.DataFrame:
     """
     采集四个期货交易所前 5、前 10、前 15、前 20 会员持仓排名数据
     注1：由于上期所和中金所只公布每个品种内部的标的排名，没有公布品种的总排名；
         所以函数输出的品种排名是由品种中的每个标的加总获得，并不是真实的品种排名列表
     注2：大商所只公布了品种排名，未公布标的排名
-    :param start_day: 开始日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
-    :type start_day: str
-    :param end_day: 结束数据 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
-    :type end_day: str
-    :param vars_list: 合约品种如 ['RB'、'AL'] 等列表为空时为所有商品
-    :type vars_list: list
+    :param start_date: 开始日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
+    :type start_date: str
+    :param end_date: 结束数据 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
+    :type end_date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
     :return:  会员持仓排名数据
     :rtype: pandas.DataFrame
     symbol                           标的合约                     string
@@ -81,33 +81,35 @@ def get_rank_sum_daily(
     short_open_interest_chg_top5     持空单前5会员持空单变化总和      int
     vol_top10                        成交量前10会员成交量总和        int
     """
-    start_day = (
-        cons.convert_date(start_day) if start_day is not None else datetime.date.today()
+    symbols = cons.parse_symbols(symbols)
+    start_date = (
+        cons.convert_date(start_date)
+        if start_date is not None
+        else datetime.date.today()
     )
-    end_day = (
-        cons.convert_date(end_day)
-        if end_day is not None
+    end_date = (
+        cons.convert_date(end_date)
+        if end_date is not None
         else cons.convert_date(cons.get_latest_data_date(datetime.datetime.now()))
     )
     records = pd.DataFrame()
-    while start_day <= end_day:
-        print(start_day)
-        if start_day.strftime("%Y%m%d") in calendar:
-            data = get_rank_sum(start_day, vars_list)
+    while start_date <= end_date:
+        if start_date.strftime("%Y%m%d") in calendar:
+            data = _futures_rank_sum(start_date, symbols)
             if data is False:
-                print(
-                    f"{start_day.strftime('%Y-%m-%d')}日交易所数据连接失败，已超过20次，您的地址被网站墙了，请保存好返回数据，稍后从该日期起重试"
+                warnings.warn(
+                    f"{start_date.strftime('%Y-%m-%d')}日交易所数据连接失败，已超过20次，您的地址被网站墙了，请保存好返回数据，稍后从该日期起重试"
                 )
                 return records.reset_index(drop=True)
             records = pd.concat(objs=[records, data], ignore_index=True)
         else:
-            warnings.warn(f"{start_day.strftime('%Y%m%d')}非交易日")
-        start_day += datetime.timedelta(days=1)
+            warnings.warn(f"{start_date.strftime('%Y%m%d')}非交易日")
+        start_date += datetime.timedelta(days=1)
 
     return records.reset_index(drop=True)
 
 
-def get_rank_sum(date: str = "20210525", vars_list: list = cons.contract_symbols):
+def _futures_rank_sum(date: str = "20210525", symbols: str = ""):
     """
     采集五个期货交易所前5、前10、前15、前20会员持仓排名数据
     注1：由于上期所和中金所只公布每个品种内部的标的排名，没有公布品种的总排名；
@@ -115,9 +117,9 @@ def get_rank_sum(date: str = "20210525", vars_list: list = cons.contract_symbols
     注2：大商所只公布了品种排名，未公布标的排名
     :param date: 日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
     :type date: date
-    :param vars_list: 合约品种如 ['RB', 'AL'] 等列表为空时为所有商品
-    :type vars_list: list
-    :return: 持仓排名数据
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
+    :return: 持仓排名数据；非交易日返回 None，交易所取数失败返回 False
     :rtype: pandas.DataFrame
     symbol                           标的合约                     string
     var                              商品品种                     string
@@ -129,38 +131,39 @@ def get_rank_sum(date: str = "20210525", vars_list: list = cons.contract_symbols
     short_open_interest_chg_top5     持空单前5会员持空单变化总和      int
     vol_top10                        成交量前10会员成交量总和        int
     """
+    symbols = cons.parse_symbols(symbols)
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
         return None
-    dce_var = [i for i in vars_list if i in cons.market_exchange_symbols["dce"]]
-    shfe_var = [i for i in vars_list if i in cons.market_exchange_symbols["shfe"]]
-    czce_var = [i for i in vars_list if i in cons.market_exchange_symbols["czce"]]
-    cffex_var = [i for i in vars_list if i in cons.market_exchange_symbols["cffex"]]
-    gfex_var = [i for i in vars_list if i in cons.market_exchange_symbols["gfex"]]
+    dce_var = [i for i in symbols if i in cons.market_exchange_symbols["dce"]]
+    shfe_var = [i for i in symbols if i in cons.market_exchange_symbols["shfe"]]
+    czce_var = [i for i in symbols if i in cons.market_exchange_symbols["czce"]]
+    cffex_var = [i for i in symbols if i in cons.market_exchange_symbols["cffex"]]
+    gfex_var = [i for i in symbols if i in cons.market_exchange_symbols["gfex"]]
     big_dict = {}
     if len(dce_var) > 0:
-        data = futures_dce_position_rank(date, dce_var)
+        data = _futures_position_rank_dce_dict(date, dce_var)
         if data is False:
             return False
         big_dict.update(data)
     if len(shfe_var) > 0:
-        data = get_shfe_rank_table(date, shfe_var)
+        data = _futures_rank_table_shfe_dict(date, shfe_var)
         if data is False:
             return False
         big_dict.update(data)
     if len(czce_var) > 0:
-        data = get_rank_table_czce(date)
+        data = _futures_rank_table_czce_dict(date)
         if data is False:
             return False
         big_dict.update(data)
     if len(cffex_var) > 0:
-        data = get_cffex_rank_table(date, cffex_var)
+        data = _futures_rank_table_cffex_dict(date, cffex_var)
         if data is False:
             return False
         big_dict.update(data)
     if len(gfex_var) > 0:
-        data = futures_gfex_position_rank(date, gfex_var)
+        data = _futures_position_rank_gfex_dict(date, gfex_var)
         if data is False:
             return False
         big_dict.update(data)
@@ -168,9 +171,9 @@ def get_rank_sum(date: str = "20210525", vars_list: list = cons.contract_symbols
 
     for symbol, table in big_dict.items():
         table = table.map(lambda x: 0 if x == "" else x)
-        for symbol_inner in set(table["symbol"]):
+        for symbol_inner in dict.fromkeys(table["symbol"]):
             var = symbol_varieties(symbol_inner)
-            if var in vars_list:
+            if var in symbols:
                 if var in czce_var:
                     for col in [
                         item
@@ -272,9 +275,46 @@ def get_rank_sum(date: str = "20210525", vars_list: list = cons.contract_symbols
     return records.reset_index(drop=True)
 
 
-def get_shfe_rank_table(
-    date: str = None, vars_list: list = cons.contract_symbols
-) -> dict:
+RANK_SUM_COLUMNS = (
+    ["symbol", "variety"]
+    + [
+        f"{field}_top{top}"
+        for top in (5, 10, 15, 20)
+        for field in (
+            "vol",
+            "vol_chg",
+            "long_open_interest",
+            "long_open_interest_chg",
+            "short_open_interest",
+            "short_open_interest_chg",
+        )
+    ]
+    + ["date"]
+)
+
+
+def futures_rank_sum(date: str = "20210525", symbols: str = "") -> pd.DataFrame:
+    """
+    采集五个期货交易所前5、前10、前15、前20会员持仓排名数据
+    注1：由于上期所和中金所只公布每个品种内部的标的排名，没有公布品种的总排名；
+        所以函数输出的品种排名是由品种中的每个标的加总获得，并不是真实的品种排名列表
+    注2：大商所只公布了品种排名，未公布标的排名
+    :param date: 日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
+    :type date: date
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
+    :return: 持仓排名数据；非交易日返回空表
+    :rtype: pandas.DataFrame
+    """
+    data = _futures_rank_sum(date=date, symbols=symbols)
+    if data is False:
+        raise APIError(f"{date} 的会员持仓排名数据获取失败，交易所没有返回数据")
+    if data is None or data.empty:
+        return pd.DataFrame(columns=RANK_SUM_COLUMNS)
+    return data
+
+
+def _futures_rank_table_shfe_dict(date: str = None, symbols: str = "") -> dict:
     """
     上海期货交易所会员成交及持仓排名表
     https://www.shfe.com.cn/
@@ -283,8 +323,8 @@ def get_shfe_rank_table(
     数据从 20020107 开始，每交易日 16:30 左右更新数据
     :param date: 交易日
     :type date: str
-    :param vars_list: 合约品种如 RB、AL等列表；为空时为所有商品
-    :type vars_list: list
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
     :return: 上海期货交易所会员成交及持仓排名表
     :rtype: dict
     rank                        排名                        int
@@ -301,9 +341,10 @@ def get_shfe_rank_table(
     var                         品种                        string
     date                        日期                        string YYYYMMDD
     """
+    symbols = cons.parse_symbols(symbols)
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date < datetime.date(year=2002, month=1, day=7):
-        print("shfe数据源开始日期为 20020107，跳过")
+        warnings.warn("shfe数据源开始日期为 20020107，跳过")
         return {}
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
@@ -312,7 +353,7 @@ def get_shfe_rank_table(
     r = requests_link(url, encoding="utf-8", headers=cons.shfe_headers)
     try:
         context = json.loads(r.text)
-    except:  # noqa: E722
+    except Exception:
         return {}
     df = pd.DataFrame(context["o_cursor"])
 
@@ -349,13 +390,13 @@ def get_shfe_rank_table(
     ]:
         try:
             del df[col]
-        except:  # noqa: E722
+        except Exception:
             pass
-    get_vars = [var for var in vars_list if var in df["variety"].tolist()]
+    get_vars = [var for var in symbols if var in df["variety"].tolist()]
     big_dict = {}
     for var in get_vars:
         df_var = df[df["variety"] == var]
-        for symbol in set(df_var["symbol"]):
+        for symbol in dict.fromkeys(df_var["symbol"]):
             df_symbol = df_var[df_var["symbol"] == symbol].copy()
             df_symbol["symbol"] = df_symbol["symbol"].str.upper()
             big_dict[symbol] = df_symbol.reset_index(drop=True)
@@ -378,11 +419,6 @@ def _czce_df_read(url, skip_rows, encoding="utf-8", header=0):
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/84.0.4147.89 Safari/537.36",
         "Host": "www.czce.com.cn",
-        "Cookie": "XquW6dFMPxV380S=CAaD3sMkdXv3fUoaJlICIEv0MVegGq5EoMyBcxkOjCgSjmpuovYFuTLtYFcxTZGw; "
-        "XquW6dFMPxV380T=5QTTjUlA6f6WiDO7fMGmqNxHBWz.hKIc8lb_tc1o4nHrJM4nsXCAI9VHaKyV_jkHh4cIVvD25kGQAh."
-        "MvLL1SHRA20HCG9mVVHPhAzktNdPK3evjm0NYbTg2Gu_XGGtPhecxLvdFQ0."
-        "JlAxy_z0C15_KdO8kOI18i4K0rFERNPxjXq5qG1Gs.QiOm976wODY.pe8XCQtAsuLYJ."
-        "N4DpTgNfHJp04jhMl0SntHhr.jhh3dFjMXBx.JEHngXBzY6gQAhER7uSKAeSktruxFeuKlebse.vrPghHqWvJm4WPTEvDQ8q",
     }
     r = requests_link(url, encoding, headers=headers)
 
@@ -405,7 +441,7 @@ def _czce_df_read(url, skip_rows, encoding="utf-8", header=0):
     return data
 
 
-def get_rank_table_czce(date: str = "20251103") -> dict:
+def _futures_rank_table_czce_dict(date: str = "20251103") -> dict:
     """
     郑州商品交易所前 20 会员持仓排名数据明细
     https://www.czce.com.cn/cn/jysj/ccpm/H077003004index_1.htm
@@ -435,7 +471,7 @@ def get_rank_table_czce(date: str = "20251103") -> dict:
     }
     temp_df = pd.DataFrame()
     if date < datetime.date(2015, 10, 8):
-        print("CZCE可获取的数据源开始日期为 20151008, 请输入合适的日期参数")
+        warnings.warn("CZCE可获取的数据源开始日期为 20151008, 请输入合适的日期参数")
         return {}
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
@@ -450,7 +486,7 @@ def get_rank_table_czce(date: str = "20251103") -> dict:
             f"http://www.czce.com.cn/cn/DFSStaticFiles/Future/{date.year}/"
             f"{date.isoformat().replace('-', '')}/FutureDataHolding.xls"
         )
-    r = requests.get(url, headers=headers)
+    r = http.get(url, headers=headers)
     temp_df = pd.read_excel(BytesIO(r.content))
 
     temp_pinzhong_index = [
@@ -486,7 +522,7 @@ def get_rank_table_czce(date: str = "20251103") -> dict:
             "short_open_interest",
             "short_open_interest_chg",
         ]
-        inner_temp_df.reset_index(inplace=True, drop=True)
+        inner_temp_df = inner_temp_df.reset_index(drop=True)
         big_dict[symbol_list[i]] = inner_temp_df
         inner_temp_df = temp_df[temp_symbol_index_list[i + 1] + 2 : -1]
         inner_temp_df.columns = [
@@ -501,7 +537,7 @@ def get_rank_table_czce(date: str = "20251103") -> dict:
             "short_open_interest",
             "short_open_interest_chg",
         ]
-        inner_temp_df.reset_index(inplace=True, drop=True)
+        inner_temp_df = inner_temp_df.reset_index(drop=True)
         big_dict[symbol_list[-1]] = inner_temp_df
     new_big_dict = {}
     for key, value in big_dict.items():
@@ -545,30 +581,26 @@ def _get_dce_contract_list(date, var):
         "contract": "",
     }
 
-    while 1:
-        try:
-            r = requests.post(url, params=params, headers=headers)
-            soup = BeautifulSoup(r.text, "lxml")
-            contract_list = [
-                re.findall(
-                    r"\d+",
-                    item["onclick"].strip("javascript:setContract_id('").strip("');"),
-                )[0]
-                for item in soup.find_all(attrs={"name": "contract"})
-            ]
-            contract_list = [var.lower() + item for item in contract_list]
-            return contract_list  # noqa: E722
-        except:  # noqa: E722
-            time.sleep(5)
-            continue
+    # 原先遇到任何异常都等 5 秒后无限重试，上游故障或改版时接口会一直不返回
+    r = http.request_with_retry("post", url, params=params, headers=headers)
+    soup = BeautifulSoup(r.text, "lxml")
+    contract_list = [
+        re.findall(
+            r"\d+",
+            item["onclick"].strip("javascript:setContract_id('").strip("');"),
+        )[0]
+        for item in soup.find_all(attrs={"name": "contract"})
+    ]
+    contract_list = [var.lower() + item for item in contract_list]
+    return contract_list
 
 
-def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) -> dict:
+def _futures_rank_table_dce_dict(date: str = "20230706", symbols: str = "") -> dict:
     """
     大连商品交易所前 20 会员持仓排名数据明细，由于交易所网站问题，需要 20200720 之后才有数据
     注：该交易所只公布标的合约排名
     :param date: 日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date 对象，为空时为当天
-    :param vars_list: 合约品种如 RB、AL 等列表为空时为所有商品，数据从 20060104 开始，每交易日 16:30 左右更新数据
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
     :return: 持仓排名
     :rtype: pandas.DataFrame
 
@@ -587,18 +619,19 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
     var                         品种                        string
     date                        日期                        string YYYYMMDD
     """
-    print("如果本接口不可用，请使用 ak.futures_dce_position_rank() 接口")
+    symbols = cons.parse_symbols(symbols)
+    warnings.warn("如果本接口不可用，请使用 ak.futures_position_rank_dce() 接口")
     date_string = date
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date < datetime.date(2006, 1, 4):
-        print(Exception("大连商品交易所数据源开始日期为 20060104，跳过"))
+        warnings.warn("大连商品交易所数据源开始日期为 20060104，跳过")
         return {}
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
         return {}
-    vars_list = [i for i in vars_list if i in cons.market_exchange_symbols["dce"]]
+    symbols = [i for i in symbols if i in cons.market_exchange_symbols["dce"]]
     big_dict = {}
-    for var in vars_list:
+    for var in symbols:
         # var = 'V'
         symbol_list = _get_dce_contract_list(date, var)
         for symbol in symbol_list:
@@ -612,12 +645,14 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
                 date.day,
             )
             try:
-                temp_df = pd.read_excel(url[:-3] + "excel", header=0, skiprows=3)
-                temp_df.dropna(how="any", axis=0, inplace=True)
+                temp_df = pd.read_excel(
+                    http.get_buffer(url[:-3] + "excel"), header=0, skiprows=3
+                )
+                temp_df = temp_df.dropna(how="any", axis=0)
                 temp_df = temp_df.map(lambda x: str(x).replace(",", ""))
                 del temp_df["名次.1"]
                 del temp_df["名次.2"]
-                temp_df.rename(
+                temp_df = temp_df.rename(
                     columns={
                         "名次": "rank",
                         "会员简称": "vol_party_name",
@@ -630,7 +665,6 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
                         "持卖单量": "short_open_interest",
                         "增减.2": "short_open_interest_chg",
                     },
-                    inplace=True,
                 )
                 temp_df["symbol"] = symbol.upper()
                 temp_df["var"] = var
@@ -654,7 +688,7 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
                     "short_open_interest_chg"
                 ].astype(float)
                 big_dict[symbol] = temp_df
-            except:  # noqa: E722
+            except Exception:
                 temp_url = "http://portal.dce.com.cn/publicweb/quotesdata/memberDealPosiQuotes.html"
                 payload = {
                     "memberDealPosiQuotes.variety": var.lower(),
@@ -666,14 +700,14 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
                     "contract.variety_id": var.lower(),
                     "contract": "",
                 }
-                r = requests.post(temp_url, data=payload)
+                r = http.post(temp_url, data=payload)
                 if r.status_code != 200:
                     big_dict[symbol] = {}
                 else:
                     temp_df = pd.read_html(StringIO(r.text))[1].iloc[:-1, :]
                     del temp_df["名次.1"]
                     del temp_df["名次.2"]
-                    temp_df.rename(
+                    temp_df = temp_df.rename(
                         columns={
                             "名次": "rank",
                             "会员简称": "vol_party_name",
@@ -686,7 +720,6 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
                             "持卖单量": "short_open_interest",
                             "增减.2": "short_open_interest_chg",
                         },
-                        inplace=True,
                     )
                     temp_df["symbol"] = symbol.upper()
                     temp_df["var"] = var
@@ -713,13 +746,13 @@ def get_dce_rank_table(date: str = "20230706", vars_list=cons.contract_symbols) 
     return big_dict
 
 
-def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols):
+def _futures_rank_table_cffex_dict(date: str = "20190805", symbols: str = ""):
     """
     中国金融期货交易所前 20 会员持仓排名数据明细
     http://www.cffex.com.cn/ccpm/
     注：该交易所既公布品种排名，也公布标的排名
     :param date: 日期 format: YYYY-MM-DD 或 YYYYMMDD 或 datetime.date对象 为空时为当天
-    :param vars_list: 合约品种如RB、AL等列表 为空时为所有商品，数据从20100416开始，每交易日16:30左右更新数据
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
     :return: 持仓排名
     :rtype: pandas.DataFrame
     :rfield:
@@ -738,10 +771,11 @@ def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols
     date                        日期                        string YYYYMMDD
 
     """
-    vars_list = [i for i in vars_list if i in cons.market_exchange_symbols["cffex"]]
+    symbols = cons.parse_symbols(symbols)
+    symbols = [i for i in symbols if i in cons.market_exchange_symbols["cffex"]]
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date < datetime.date(2010, 4, 16):
-        print(Exception("CFFEX 数据源开始日期为 20100416，跳过"))
+        warnings.warn("CFFEX 数据源开始日期为 20100416，跳过")
         return {}
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
@@ -751,7 +785,7 @@ def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols
         "Chrome/81.0.4044.138 Safari/537.36",
     }
     big_dict = {}
-    for var in vars_list:
+    for var in symbols:
         # print(var)
         # var = "IF"
         url = cons.CFFEX_VOL_RANK_URL % (
@@ -761,13 +795,13 @@ def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols
         )
         # url = 'http://www.cffex.com.cn/sj/ccpm/201908/05/IF_1.csv'
         # url = 'http://www.cffex.com.cn/sj/ccpm/202308/08/IF_1.csv'
-        r = requests.get(url, headers=headers)
+        r = http.get(url, headers=headers)
         # 20200316 开始数据结构变化，统一格式
         if r.status_code == 200:
             try:
                 # 当所需要的合约没有数据时
                 temp_df = pd.read_table(BytesIO(r.content), encoding="gbk", header=None)
-            except:  # noqa: E722
+            except Exception:
                 continue
             need_index = temp_df.iloc[:, 0].str.contains("交易日")
             if sum(need_index) > 2:
@@ -776,7 +810,7 @@ def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols
                 )
                 table.columns = table.iloc[0, :]
                 table = table.iloc[2:, :].copy()
-                table.reset_index(inplace=True, drop=True)
+                table = table.reset_index(drop=True)
             else:
                 table = pd.read_csv(BytesIO(r.content), encoding="gbk")
         else:
@@ -784,7 +818,7 @@ def get_cffex_rank_table(date: str = "20190805", vars_list=cons.contract_symbols
         table = table.dropna(how="any")
         table = table.map(lambda x: x.strip() if isinstance(x, str) else x)
         del table["交易日"]
-        for symbol in set(table["合约"]):
+        for symbol in dict.fromkeys(table["合约"]):
             table_cut = table[table["合约"] == symbol]
             table_cut.columns = ["symbol", "rank"] + rank_columns
             table_cut = _table_cut_cal(pd.DataFrame(table_cut), symbol)
@@ -815,19 +849,18 @@ def _table_cut_cal(table_cut, symbol):
     return table_cut
 
 
-def futures_dce_position_rank(
-    date: str = "20160919", vars_list=cons.contract_symbols
-) -> dict:
+def _futures_position_rank_dce_dict(date: str = "20160919", symbols: str = "") -> dict:
     """
     大连商品交易所-每日持仓排名-具体合约
     http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
     :param date: 指定交易日；e.g., "20200511"
     :type date: str
-    :param vars_list: 品种列表
-    :type vars_list: list
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
     :return: 指定日期的持仓排名数据
     :rtype: pandas.DataFrame
     """
+    symbols = cons.parse_symbols(symbols)
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
@@ -841,7 +874,7 @@ def futures_dce_position_rank(
         "tradeType": "1",
         "lang": "zh",
     }
-    r = requests.post(url, json=payload)
+    r = http.post(url, json=payload)
     big_dict = dict()
     with zipfile.ZipFile(BytesIO(r.content), mode="r") as z:
         for i in z.namelist():
@@ -866,7 +899,7 @@ def futures_dce_position_rank(
                     start_list[0] :,
                     data.columns[data.iloc[start_list[0], :].notnull()],
                 ]
-                data.reset_index(inplace=True, drop=True)
+                data = data.reset_index(drop=True)
                 start_list = data[data.iloc[:, 0].str.find("名次") == 0].index.tolist()
                 end_list = data[
                     data.iloc[:, 0].str.contains(r"(?:总计|合计)", na=False)
@@ -955,7 +988,7 @@ def futures_dce_position_rank(
                         encoding="gb2312",
                         skiprows=3,
                     )
-                except:  # noqa: E722
+                except Exception:
                     data = pd.read_table(
                         z.open(i),
                         header=None,
@@ -1043,25 +1076,25 @@ def futures_dce_position_rank(
     dict_keys = list(big_dict.keys())
     for item in dict_keys:
         result = re.sub(r"\d", "", item)
-        if result.upper() not in vars_list:
+        if result.upper() not in symbols:
             del big_dict[item]
     filtered_dict = {k: v for k, v in big_dict.items() if len(v) > 1}
     return filtered_dict
 
 
-def futures_dce_position_rank_other(date: str = "20160104"):
+def futures_position_rank_other_dce(date: str = "20160104") -> pd.DataFrame:
     """
     大连商品交易所-每日持仓排名-具体合约-补充
     http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
     :param date: 交易日
     :type date: str
-    :return: 合约具体名称列表
-    :rtype: list
+    :return: 各合约的会员持仓排名；非交易日返回空表
+    :rtype: pandas.DataFrame
     """
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
-        return {}
+        return cons.dict_to_frame({}, "symbol", cons.RANK_TABLE_COLUMNS)
     url = "http://www.dce.com.cn/publicweb/quotesdata/memberDealPosiQuotes.html"
     payload = {
         "memberDealPosiQuotes.variety": "c",
@@ -1073,7 +1106,7 @@ def futures_dce_position_rank_other(date: str = "20160104"):
         "contract.variety_id": "c",
         "contract": "",
     }
-    r = requests.post(url, data=payload)
+    r = http.post(url, data=payload)
     soup = BeautifulSoup(r.text, features="lxml")
     symbol_list = [
         item["onclick"].strip("javascript:setVariety(").strip("');")
@@ -1091,7 +1124,7 @@ def futures_dce_position_rank_other(date: str = "20160104"):
             "contract.variety_id": symbol,
             "contract": "",
         }
-        r = requests.post(url, data=payload)
+        r = http.post(url, data=payload)
         soup = BeautifulSoup(r.text, features="lxml")
         contract_list = [
             item["onclick"].strip("javascript:setContract_id('").strip("');")
@@ -1111,7 +1144,7 @@ def futures_dce_position_rank_other(date: str = "20160104"):
                         "contract.variety_id": symbol,
                         "contract": "",
                     }
-                    r = requests.post(url, data=payload)
+                    r = http.post(url, data=payload)
                     temp_df = pd.read_html(StringIO(r.text))[1].iloc[:-1, :]
                     temp_df.columns = [
                         "rank",
@@ -1146,7 +1179,7 @@ def futures_dce_position_rank_other(date: str = "20160104"):
                         ]
                     ]
                     big_df[contract] = temp_df
-    return big_df
+    return cons.dict_to_frame(big_df, "symbol", cons.RANK_TABLE_COLUMNS)
 
 
 def __futures_gfex_vars_list() -> list:
@@ -1161,7 +1194,7 @@ def __futures_gfex_vars_list() -> list:
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/119.0.0.0 Safari/537.36"
     }
-    r = requests.post(url=url, headers=headers)
+    r = http.post(url=url, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["data"])
     var_list = temp_df["varietyId"].tolist()
@@ -1188,7 +1221,7 @@ def __futures_gfex_contract_list(symbol: str = "si", date: str = "20240729") -> 
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
         "Chrome/119.0.0.0 Safari/537.36"
     }
-    r = requests.post(url=url, data=payload, headers=headers)
+    r = http.post(url=url, data=payload, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["data"])
     if temp_df.empty:
@@ -1231,30 +1264,28 @@ def __futures_gfex_contract_data(
                 "data_type": page,
             }
         )
-        r = requests.post(url=url, data=payload, headers=headers)
+        r = http.post(url=url, data=payload, headers=headers)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["data"])
         if "qtySub" in temp_df.columns:
-            temp_df.rename(
+            temp_df = temp_df.rename(
                 columns={
                     "abbr": "vol_party_name",
                     "todayQty": "vol",
                     "qtySub": "vol_chg",
                 },
-                inplace=True,
             )
         else:
-            temp_df.rename(
+            temp_df = temp_df.rename(
                 columns={
                     "abbr": "vol_party_name",
                     "todayQty": "vol",
                     "todayQtyChg": "vol_chg",
                 },
-                inplace=True,
             )
         temp_df = temp_df[["vol_party_name", "vol", "vol_chg"]]
         big_df = pd.concat(objs=[big_df, temp_df], axis=1, ignore_index=True)
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df["index"] + 1
     big_df.columns = [
         "rank",
@@ -1289,33 +1320,34 @@ def __futures_gfex_contract_data(
     return big_df
 
 
-def futures_gfex_position_rank(date: str = "20231113", vars_list: list = None):
+def _futures_position_rank_gfex_dict(date: str = "20231113", symbols: str = ""):
     """
     广州期货交易所-日成交持仓排名
     http://www.gfex.com.cn/gfex/rcjccpm/hqsj_tjsj.shtml
     :param date: 开始日期；广州期货交易所的日成交持仓排名从 20231110 开始
     :type date: str
-    :param vars_list: 商品代码列表
-    :type vars_list: list
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "CU,NI"；默认为空，即全部品种
+    :type symbols: str
     :return: 日成交持仓排名
     :rtype: pandas.DataFrame
     """
+    symbols = cons.parse_symbols(symbols, default=[]) or None
     date = cons.convert_date(date) if date is not None else datetime.date.today()
     if date.strftime("%Y%m%d") not in calendar:
         warnings.warn("%s非交易日" % date.strftime("%Y%m%d"))
         return {}
     date = date.strftime("%Y%m%d")
-    if vars_list is None:
-        vars_list = __futures_gfex_vars_list()
+    if symbols is None:
+        symbols = __futures_gfex_vars_list()
     else:
-        vars_list = [item.lower() for item in vars_list]
+        symbols = [item.lower() for item in symbols]
     big_dict = {}
-    for item in vars_list:
+    for item in symbols:
         try:
             futures_contract_list = __futures_gfex_contract_list(
                 symbol=item.lower(), date=date
             )
-        except:  # noqa: E722
+        except Exception:
             return big_dict
         for name in futures_contract_list:
             try:
@@ -1323,59 +1355,173 @@ def futures_gfex_position_rank(date: str = "20231113", vars_list: list = None):
                     symbol=item.lower(), contract_id=name, date=date
                 )
                 big_dict[name] = temp_df
-            except:  # noqa: E722
+            except Exception:
                 return big_dict
     return big_dict
 
 
+def futures_rank_table_shfe(date: str = None, symbols: str = "") -> pd.DataFrame:
+    """
+    上海期货交易所会员成交及持仓排名表
+    https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+    :param date: 交易日，如 "20261113"；默认为空，取最近的交易日
+    :type date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "RB,CU"；默认为空，即全部品种
+    :type symbols: str
+    :return: 各合约前 20 名会员的成交量、持买单量、持卖单量排名，每行是一个合约的一个名次
+    :rtype: pandas.DataFrame
+    """
+    return cons.dict_to_frame(
+        _futures_rank_table_shfe_dict(date, symbols), "symbol", cons.RANK_TABLE_COLUMNS
+    )
+
+
+def futures_rank_table_czce(date: str = "20251103") -> pd.DataFrame:
+    """
+    郑州商品交易所会员成交及持仓排名表，包含品种排名与合约排名
+    https://www.czce.com.cn/cn/jysj/ccpm/H077003004index_1.htm
+    :param date: 交易日
+    :type date: str
+    :return: 各品种、合约前 20 名会员的成交量、持买仓量、持卖仓量排名，每行是一个名次
+    :rtype: pandas.DataFrame
+    """
+    big_df = cons.dict_to_frame(
+        _futures_rank_table_czce_dict(date), "symbol", cons.RANK_TABLE_COLUMNS
+    )
+    for item in cons.RANK_TABLE_COLUMNS:
+        if item.endswith("_party_name") or item in ("symbol", "variety", "rank"):
+            continue
+        big_df[item] = pd.to_numeric(
+            big_df[item].astype("str").str.replace(",", ""), errors="coerce"
+        )
+    return big_df
+
+
+def futures_rank_table_dce(date: str = "20230706", symbols: str = "") -> pd.DataFrame:
+    """
+    大连商品交易所会员成交及持仓排名表
+    http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
+    :param date: 交易日
+    :type date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "M,Y"；默认为空，即全部品种
+    :type symbols: str
+    :return: 各合约前 20 名会员的成交量、持买单量、持卖单量排名，每行是一个合约的一个名次
+    :rtype: pandas.DataFrame
+    """
+    return cons.dict_to_frame(
+        _futures_rank_table_dce_dict(date, symbols), "symbol", cons.RANK_TABLE_COLUMNS
+    )
+
+
+def futures_rank_table_cffex(date: str = "20261113", symbols: str = "") -> pd.DataFrame:
+    """
+    中国金融期货交易所会员成交及持仓排名表
+    http://www.cffex.com.cn/ccpm/
+    :param date: 交易日
+    :type date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "IF,IC"；默认为空，即全部品种
+    :type symbols: str
+    :return: 各合约前 20 名会员的成交量、持买单量、持卖单量排名，每行是一个合约的一个名次
+    :rtype: pandas.DataFrame
+    """
+    return cons.dict_to_frame(
+        _futures_rank_table_cffex_dict(date, symbols), "symbol", cons.RANK_TABLE_COLUMNS
+    )
+
+
+def futures_position_rank_dce(
+    date: str = "20160919", symbols: str = ""
+) -> pd.DataFrame:
+    """
+    大连商品交易所-每日持仓排名-具体合约
+    http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
+    :param date: 交易日
+    :type date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "M,Y"；默认为空，即全部品种
+    :type symbols: str
+    :return: 各合约的持仓排名，每行是一个合约的一个名次
+    :rtype: pandas.DataFrame
+    """
+    return cons.dict_to_frame(
+        _futures_position_rank_dce_dict(date, symbols),
+        "symbol",
+        cons.RANK_TABLE_COLUMNS,
+    )
+
+
+def futures_position_rank_gfex(
+    date: str = "20231113", symbols: str = ""
+) -> pd.DataFrame:
+    """
+    广州期货交易所-日成交持仓排名
+    http://www.gfex.com.cn/gfex/rcjccpm/hqsj_tjsj.shtml
+    :param date: 交易日
+    :type date: str
+    :param symbols: 品种代码，多个品种用英文逗号分隔，如 "SI,LC"；默认为空，即全部品种
+    :type symbols: str
+    :return: 各合约的成交持仓排名，每行是一个合约的一个名次
+    :rtype: pandas.DataFrame
+    """
+    return cons.dict_to_frame(
+        _futures_position_rank_gfex_dict(date, symbols),
+        "symbol",
+        cons.RANK_TABLE_COLUMNS,
+    )
+
+
 if __name__ == "__main__":
     # 郑州商品交易所
-    get_rank_table_czce_df = get_rank_table_czce(date="20230109")
-    print(get_rank_table_czce_df)
+    futures_rank_table_czce_df = futures_rank_table_czce(date="20230109")
+    print(futures_rank_table_czce_df)
 
-    get_rank_table_czce_df = get_rank_table_czce(date="20201026")
-    print(get_rank_table_czce_df)
+    futures_rank_table_czce_df = futures_rank_table_czce(date="20201026")
+    print(futures_rank_table_czce_df)
 
     # 中国金融期货交易所
-    get_cffex_rank_table_df = get_cffex_rank_table(date="20250721")
-    print(get_cffex_rank_table_df)
+    futures_rank_table_cffex_df = futures_rank_table_cffex(date="20250721")
+    print(futures_rank_table_cffex_df)
 
     # 上海期货交易所
-    get_shfe_rank_table_df = get_shfe_rank_table(date="20240509")
-    print(get_shfe_rank_table_df)
+    futures_rank_table_shfe_df = futures_rank_table_shfe(date="20240509")
+    print(futures_rank_table_shfe_df)
 
     # 大连商品交易所-老接口
-    get_dce_rank_table_first_df = get_dce_rank_table(date="20131227")
-    print(get_dce_rank_table_first_df)
+    futures_rank_table_dce_first_df = futures_rank_table_dce(date="20131227")
+    print(futures_rank_table_dce_first_df)
 
-    get_dce_rank_table_second_df = get_dce_rank_table(date="20171227")
-    print(get_dce_rank_table_second_df)
+    futures_rank_table_dce_second_df = futures_rank_table_dce(date="20171227")
+    print(futures_rank_table_dce_second_df)
 
-    get_dce_rank_table_third_df = get_dce_rank_table(date="20200929")
-    print(get_dce_rank_table_third_df)
+    futures_rank_table_dce_third_df = futures_rank_table_dce(date="20200929")
+    print(futures_rank_table_dce_third_df)
 
-    get_dce_rank_table_third_df = get_dce_rank_table(date="20230706")
-    print(get_dce_rank_table_third_df)
+    futures_rank_table_dce_third_df = futures_rank_table_dce(date="20230706")
+    print(futures_rank_table_dce_third_df)
 
-    get_dce_rank_table_fourth_df = get_dce_rank_table(date="20210517", vars_list=["V"])
-    print(get_dce_rank_table_fourth_df)
+    futures_rank_table_dce_fourth_df = futures_rank_table_dce(
+        date="20210517", symbols="V"
+    )
+    print(futures_rank_table_dce_fourth_df)
 
     # 大连商品交易所-新接口
-    futures_dce_detail_dict = futures_dce_position_rank(date="20240517")
-    print(futures_dce_detail_dict)
+    futures_position_rank_dce_df = futures_position_rank_dce(date="20240517")
+    print(futures_position_rank_dce_df)
 
-    futures_dce_position_rank_other_df = futures_dce_position_rank_other(
+    futures_position_rank_other_dce_df = futures_position_rank_other_dce(
         date="20200727"
     )
-    print(futures_dce_position_rank_other_df)
+    print(futures_position_rank_other_dce_df)
 
     # 广州期货交易所
-    futures_gfex_position_rank_df = futures_gfex_position_rank(date="20250718")
-    print(futures_gfex_position_rank_df)
+    futures_position_rank_gfex_df = futures_position_rank_gfex(date="20250718")
+    print(futures_position_rank_gfex_df)
 
     # 总接口
-    get_rank_sum_daily_df = get_rank_sum_daily(
-        start_day="20251031",
-        end_day="20251103",
+    futures_rank_sum_daily_df = futures_rank_sum_daily(
+        start_date="20251031",
+        end_date="20251103",
     )
-    print(get_rank_sum_daily_df)
+    print(futures_rank_sum_daily_df)
+
+    futures_rank_sum_df = futures_rank_sum(date="20261113", symbols="IF,RB")
+    print(futures_rank_sum_df)

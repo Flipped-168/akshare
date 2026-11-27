@@ -10,7 +10,8 @@ from datetime import datetime, timedelta
 
 import numpy as np
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
 def __convert_date_format(date: str) -> str:
@@ -35,7 +36,7 @@ def __format_date(date: str) -> int:
     return int(datetime_obj.timestamp())
 
 
-def macro_info_ws(date: str = "20240514") -> pd.DataFrame:
+def macro_calendar_ws(date: str = "20240514") -> pd.DataFrame:
     """
     华尔街见闻-日历-宏观
     https://wallstreetcn.com/calendar
@@ -51,7 +52,7 @@ def macro_info_ws(date: str = "20240514") -> pd.DataFrame:
     new_datetime = datetime_obj + one_day
     date_str = new_datetime.strftime("%Y-%m-%d %H:%M:%S")
     params = {"start": __format_date(date), "end": __format_date(date_str)}
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["data"]["items"])
     temp_df["public_date"] = pd.to_datetime(
@@ -96,5 +97,5 @@ def macro_info_ws(date: str = "20240514") -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    macro_info_ws_df = macro_info_ws(date="20240514")
-    print(macro_info_ws_df)
+    macro_calendar_ws_df = macro_calendar_ws(date="20240514")
+    print(macro_calendar_ws_df)

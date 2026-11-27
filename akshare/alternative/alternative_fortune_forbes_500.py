@@ -6,12 +6,15 @@ Desc: 福布斯中国-榜单
 https://www.forbeschina.com/lists
 """
 
+from io import StringIO
+
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
 
+from akshare.utils import http
 
-def forbes_rank(symbol: str = "2021福布斯中国创投人100") -> pd.DataFrame:
+
+def alternative_rank_forbes(symbol: str = "2021福布斯中国创投人100") -> pd.DataFrame:
     """
     福布斯中国-榜单
     https://www.forbeschina.com/lists
@@ -22,7 +25,7 @@ def forbes_rank(symbol: str = "2021福布斯中国创投人100") -> pd.DataFrame
     :rtype: pandas.DataFrame
     """
     url = "https://www.forbeschina.com/lists"
-    r = requests.get(url, verify=False)
+    r = http.get(url)
     soup = BeautifulSoup(r.text, "lxml")
     need_list = [
         item.find_all("a") for item in soup.find_all("div", attrs={"class": "col-sm-4"})
@@ -36,11 +39,13 @@ def forbes_rank(symbol: str = "2021福布斯中国创投人100") -> pd.DataFrame
             ["https://www.forbeschina.com" + item["href"] for item in all_list],
         )
     )
-    r = requests.get(name_url_dict[symbol], verify=False)
-    temp_df = pd.read_html(r.text)[0]
+    r = http.get(name_url_dict[symbol])
+    temp_df = pd.read_html(StringIO(r.text))[0]
     return temp_df
 
 
 if __name__ == "__main__":
-    forbes_rank_df = forbes_rank(symbol="2021福布斯中国香港富豪榜")
-    print(forbes_rank_df)
+    alternative_rank_forbes_df = alternative_rank_forbes(
+        symbol="2021福布斯中国香港富豪榜"
+    )
+    print(alternative_rank_forbes_df)

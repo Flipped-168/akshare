@@ -29,7 +29,7 @@ def _process_suspend_data(data_list: list) -> pd.DataFrame:
         "isSkip": "是否跳过",
         "end": "复牌时间",
     }
-    temp_df.rename(columns=rename_dict, inplace=True)
+    temp_df = temp_df.rename(columns=rename_dict)
     if "复牌时间" not in temp_df.columns:
         temp_df["复牌时间"] = "-"
     temp_df = temp_df[
@@ -51,7 +51,7 @@ def _process_suspend_data(data_list: list) -> pd.DataFrame:
     return temp_df
 
 
-def news_trade_notify_suspend_baidu(
+def stock_calendar_suspend_baidu(
     date: str = "20251126", cookie: str = None
 ) -> pd.DataFrame:
     """
@@ -89,7 +89,7 @@ def _process_dividend_data(data_list: list) -> pd.DataFrame:
         "transfer": "转增",
         "physical": "实物",
     }
-    temp_df.rename(columns=rename_dict, inplace=True)
+    temp_df = temp_df.rename(columns=rename_dict)
 
     # 确保必要列存在
     if "分红" not in temp_df.columns:
@@ -125,7 +125,7 @@ def _process_dividend_data(data_list: list) -> pd.DataFrame:
     return temp_df
 
 
-def news_trade_notify_dividend_baidu(
+def stock_calendar_dividend_baidu(
     date: str = "20251126", cookie: str = None
 ) -> pd.DataFrame:
     """
@@ -162,7 +162,7 @@ def _process_report_data(data_list: list) -> pd.DataFrame:
         "capitalization": "总市值",
         "date": "发布日期",
     }
-    temp_df.rename(columns=rename_dict, inplace=True)
+    temp_df = temp_df.rename(columns=rename_dict)
 
     # 确保必要列存在
     if "财报类型" not in temp_df.columns:
@@ -204,7 +204,9 @@ def _process_report_data(data_list: list) -> pd.DataFrame:
     return temp_df
 
 
-def news_report_time_baidu(date: str = "20251126", cookie: str = None) -> pd.DataFrame:
+def stock_calendar_report_baidu(
+    date: str = "20251126", cookie: str = None
+) -> pd.DataFrame:
     """
     百度股市通-财报发行
     https://finance.baidu.com/calendar
@@ -218,15 +220,11 @@ def news_report_time_baidu(date: str = "20251126", cookie: str = None) -> pd.Dat
 
 
 if __name__ == "__main__":
-    news_trade_notify_suspend_baidu_df = news_trade_notify_suspend_baidu(
-        date="20251126"
-    )
-    print(news_trade_notify_suspend_baidu_df)
+    stock_calendar_suspend_baidu_df = stock_calendar_suspend_baidu(date="20251126")
+    print(stock_calendar_suspend_baidu_df)
 
-    news_trade_notify_dividend_baidu_df = news_trade_notify_dividend_baidu(
-        date="20251126"
-    )
-    print(news_trade_notify_dividend_baidu_df)
+    stock_calendar_dividend_baidu_df = stock_calendar_dividend_baidu(date="20251126")
+    print(stock_calendar_dividend_baidu_df)
 
-    news_report_time_baidu_df = news_report_time_baidu(date="20251126")
-    print(news_report_time_baidu_df)
+    stock_calendar_report_baidu_df = stock_calendar_report_baidu(date="20251126")
+    print(stock_calendar_report_baidu_df)

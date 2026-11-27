@@ -7,7 +7,8 @@ http://data.eastmoney.com/cjsj/foreign_2_0.html
 """
 
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
 def macro_swiss_core(symbol: str = "EMG00341602") -> pd.DataFrame:
@@ -34,10 +35,10 @@ def macro_swiss_core(symbol: str = "EMG00341602") -> pd.DataFrame:
         "pageNo": "1",
         "pageNum": "1",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "COUNTRY": "-",
             "INDICATOR_ID": "-",
@@ -49,7 +50,6 @@ def macro_swiss_core(symbol: str = "EMG00341602") -> pd.DataFrame:
             "PRE_VALUE": "前值",
             "INDICATOR_IDOLD": "-",
         },
-        inplace=True,
     )
     temp_df = temp_df[
         [
@@ -62,12 +62,12 @@ def macro_swiss_core(symbol: str = "EMG00341602") -> pd.DataFrame:
     temp_df["前值"] = pd.to_numeric(temp_df["前值"])
     temp_df["现值"] = pd.to_numeric(temp_df["现值"])
     temp_df["发布日期"] = pd.to_datetime(temp_df["发布日期"]).dt.date
-    temp_df.sort_values(["发布日期"], inplace=True, ignore_index=True)
+    temp_df = temp_df.sort_values(["发布日期"], ignore_index=True)
     return temp_df
 
 
 # SVME采购经理人指数
-def macro_swiss_svme():
+def macro_swiss_svme() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-SVME采购经理人指数
     http://data.eastmoney.com/cjsj/foreign_2_0.html
@@ -79,7 +79,7 @@ def macro_swiss_svme():
 
 
 # 贸易帐
-def macro_swiss_trade():
+def macro_swiss_trade() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-贸易帐
     http://data.eastmoney.com/cjsj/foreign_2_1.html
@@ -91,7 +91,7 @@ def macro_swiss_trade():
 
 
 # 消费者物价指数年率
-def macro_swiss_cpi_yearly():
+def macro_swiss_cpi_yoy() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-消费者物价指数年率
     http://data.eastmoney.com/cjsj/foreign_2_2.html
@@ -103,7 +103,7 @@ def macro_swiss_cpi_yearly():
 
 
 # GDP季率
-def macro_swiss_gdp_quarterly():
+def macro_swiss_gdp_qoq() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-GDP季率
     http://data.eastmoney.com/cjsj/foreign_2_3.html
@@ -115,7 +115,7 @@ def macro_swiss_gdp_quarterly():
 
 
 # GDP年率
-def macro_swiss_gbd_yearly():
+def macro_swiss_gdp_yoy() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-GDP 年率
     http://data.eastmoney.com/cjsj/foreign_2_4.html
@@ -127,7 +127,7 @@ def macro_swiss_gbd_yearly():
 
 
 # 央行公布利率决议
-def macro_swiss_gbd_bank_rate():
+def macro_swiss_bank_rate() -> pd.DataFrame:
     """
     东方财富-经济数据-瑞士-央行公布利率决议
     http://data.eastmoney.com/cjsj/foreign_2_5.html
@@ -145,14 +145,14 @@ if __name__ == "__main__":
     macro_swiss_trade_df = macro_swiss_trade()
     print(macro_swiss_trade_df)
 
-    macro_swiss_cpi_yearly_df = macro_swiss_cpi_yearly()
-    print(macro_swiss_cpi_yearly_df)
+    macro_swiss_cpi_yoy_df = macro_swiss_cpi_yoy()
+    print(macro_swiss_cpi_yoy_df)
 
-    macro_swiss_gdp_quarterly_df = macro_swiss_gdp_quarterly()
-    print(macro_swiss_gdp_quarterly_df)
+    macro_swiss_gdp_qoq_df = macro_swiss_gdp_qoq()
+    print(macro_swiss_gdp_qoq_df)
 
-    macro_swiss_gbd_yearly_df = macro_swiss_gbd_yearly()
-    print(macro_swiss_gbd_yearly_df)
+    macro_swiss_gdp_yoy_df = macro_swiss_gdp_yoy()
+    print(macro_swiss_gdp_yoy_df)
 
-    macro_swiss_gbd_bank_rate_df = macro_swiss_gbd_bank_rate()
-    print(macro_swiss_gbd_bank_rate_df)
+    macro_swiss_bank_rate_df = macro_swiss_bank_rate()
+    print(macro_swiss_bank_rate_df)

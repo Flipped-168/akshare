@@ -2,12 +2,12 @@
 
 ## 中国宏观
 
-(macro_cnbs)=
+(macro_china_leverage_nifd)=
 ### 中国宏观杠杆率
 
-接口：macro_cnbs
+接口：macro_china_leverage_nifd
 
-目标地址：http://114.115.232.154:8080/
+目标地址：http://www.nifd.cn/cdata/
 
 描述：中国国家金融与发展实验室-中国宏观杠杆率数据
 
@@ -38,36 +38,36 @@
 ```python
 import akshare as ak
 
-macro_cnbs_df = ak.macro_cnbs()
-print(macro_cnbs_df)
+macro_china_leverage_nifd_df = ak.macro_china_leverage_nifd()
+print(macro_china_leverage_nifd_df)
 ```
 
 数据示例
 
 ```
-       年份  居民部门  非金融企业部门  政府部门 中央政府 地方政府 实体经济部门 金融部门资产方 金融部门负债方
-0    1992-12   7.5     90.0   8.3   4.4   3.9   105.8      7.8      7.2
-1    1993-03   7.5     91.1   8.1   4.2   3.9   106.7      7.8      7.3
-2    1993-06   7.4     91.1   8.2   4.4   3.8   106.7      7.7      7.3
-3    1993-09   7.3     90.2   8.3   4.6   3.7   105.8      7.7      7.3
-4    1993-12   7.0     87.8   7.8   4.2   3.6   102.6      8.9      7.1
-..       ...   ...      ...   ...   ...   ...     ...      ...      ...
-121  2023-03  63.6    167.7  51.7  21.5  30.2   283.0     52.9     65.9
-122  2023-06  63.6    168.4  52.1  21.5  30.6   284.1     53.8     66.8
-123  2023-09  63.9    169.2  53.9  22.7  31.2   287.0     52.1     65.5
-124  2023-12  63.5    168.4  56.1  23.8  32.3   288.0     52.5     67.2
-125  2024-03  64.0    174.1  56.7  23.9  32.8   294.8     53.6     68.8
-[126 rows x 9 columns]
+         年份  居民部门  非金融企业部门  政府部门  中央政府  地方政府  实体经济部门  金融部门资产方  金融部门负债方
+0   2005-03  17.6    104.6  26.4  18.0   8.4   148.6     20.9     21.1
+1   2005-06  17.6    101.1  26.6  18.0   8.6   145.3     23.0     22.4
+2   2005-09  17.3    100.1  26.7  17.9   8.8   144.1     23.9     23.6
+3   2005-12  16.6     98.4  26.2  17.2   9.0   141.2     24.1     23.9
+4   2006-03  17.2    100.5  25.5  16.2   9.3   143.2     24.9     24.6
+..      ...   ...      ...   ...   ...   ...     ...      ...      ...
+75  2023-12  61.9    163.9  54.7  23.2  31.5   280.5     51.1     65.5
+76  2024-03  62.3    169.5  55.3  23.4  31.9   287.1     52.2     67.0
+77  2024-06  61.8    169.7  56.3  24.0  32.3   287.8     50.5     68.6
+78  2024-09  61.6    169.9  58.7  25.1  33.6   290.2     50.9     70.8
+79  2024-12  61.4    168.4  60.8  25.6  35.2   290.6     51.2     70.2
+[80 rows x 9 columns]
 ```
 
 ### 国民经济运行状况
 
 #### 经济状况
 
-(macro_china_qyspjg)=
+(macro_china_cgpi)=
 ##### 企业商品价格指数
 
-接口：macro_china_qyspjg
+接口：macro_china_cgpi
 
 目标地址：http://data.eastmoney.com/cjsj/qyspjg.html
 
@@ -104,8 +104,8 @@ print(macro_cnbs_df)
 ```python
 import akshare as ak
 
-macro_china_qyspjg_df = ak.macro_china_qyspjg()
-print(macro_china_qyspjg_df)
+macro_china_cgpi_df = ak.macro_china_cgpi()
+print(macro_china_cgpi_df)
 ```
 
 数据示例
@@ -180,60 +180,6 @@ print(macro_china_fdi_df)
 [185 rows x 6 columns]
 ```
 
-(macro_china_lpr)=
-##### LPR品种数据
-
-接口：macro_china_lpr
-
-目标地址：https://data.eastmoney.com/cjsj/globalRateLPR.html
-
-描述：中国 LPR 品种数据，数据区间从 19910421-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称         | 类型      | 描述                  |
-|------------|---------|---------------------|
-| TRADE_DATE | object  | 日期                  |
-| LPR1Y      | float64 | LPR_1Y利率(%)         |
-| LPR5Y      | float64 | LPR_5Y利率(%)         |
-| RATE_1     | float64 | 短期贷款利率：6个月至1年（含）(%) |
-| RATE_2     | float64 | 中长期贷款利率：5年以上(%)     |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_lpr_df = ak.macro_china_lpr()
-print(macro_china_lpr_df)
-```
-
-数据示例
-
-```
-      TRADE_DATE  LPR1Y  LPR5Y  RATE_1  RATE_2
-0     1991-04-21    NaN    NaN    8.64    9.72
-1     1993-05-15    NaN    NaN    9.36   12.24
-2     1993-07-11    NaN    NaN   10.98   14.04
-3     1995-01-01    NaN    NaN   10.98   14.76
-4     1995-07-01    NaN    NaN   12.06   15.30
-          ...    ...    ...     ...     ...
-1533  2023-03-20   3.65    4.3    4.35    4.90
-1534  2023-04-20   3.65    4.3    4.35    4.90
-1535  2023-05-22   3.65    4.3    4.35    4.90
-1536  2023-06-20   3.55    4.2    4.35    4.90
-1537  2023-07-20   3.55    4.2    4.35    4.90
-[1538 rows x 5 columns]
-```
-
 (macro_china_urban_unemployment)=
 ##### 城镇调查失业率
 
@@ -286,10 +232,10 @@ print(macro_china_urban_unemployment_df)
 [288 rows x 3 columns]
 ```
 
-(macro_china_shrzgm)=
+(macro_china_social_financing)=
 ##### 社会融资规模增量统计
 
-接口：macro_china_shrzgm
+接口：macro_china_social_financing
 
 目标地址：http://data.mofcom.gov.cn/gnmy/shrzgm.shtml
 
@@ -322,8 +268,8 @@ print(macro_china_urban_unemployment_df)
 ```python
 import akshare as ak
 
-macro_china_shrzgm_df = ak.macro_china_shrzgm()
-print(macro_china_shrzgm_df)
+macro_china_social_financing_df = ak.macro_china_social_financing()
+print(macro_china_social_financing_df)
 ```
 
 数据示例
@@ -343,438 +289,12 @@ print(macro_china_shrzgm_df)
 86  202203     46531     32291  ...           287     3573           958.0
 ```
 
-(macro_china_gdp_yearly)=
-##### 中国 GDP 年率
-
-接口：macro_china_gdp_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_gdp_yoy
-
-描述：金十数据中心-中国 GDP 年率报告，数据区间从 20110120-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_gdp_yearly_df = ak.macro_china_gdp_yearly()
-print(macro_china_gdp_yearly_df)
-```
-
-数据示例
-
-```
-           商品          日期    今值   预测值    前值
-0   中国GDP年率报告  2011-01-20   9.8   9.5   9.6
-1   中国GDP年率报告  2011-04-15   9.7   9.4   9.8
-2   中国GDP年率报告  2011-07-13   9.5   9.5   9.7
-3   中国GDP年率报告  2011-10-18   9.1   9.2   9.5
-4   中国GDP年率报告  2012-01-17   8.9   8.8   9.1
-5   中国GDP年率报告  2012-04-13   8.1   8.3   8.9
-6   中国GDP年率报告  2012-07-13   7.6   7.6   8.1
-7   中国GDP年率报告  2012-10-18   7.4   7.4   7.6
-8   中国GDP年率报告  2013-01-18   7.9   7.8   7.4
-9   中国GDP年率报告  2013-04-15   7.7   8.0   7.9
-10  中国GDP年率报告  2013-07-15   7.5   7.5   7.7
-11  中国GDP年率报告  2013-10-18   7.8   7.8   7.5
-12  中国GDP年率报告  2014-01-20   7.7   7.6   7.8
-13  中国GDP年率报告  2014-04-16   7.4   7.3   7.7
-14  中国GDP年率报告  2014-07-16   7.5   7.4   7.4
-15  中国GDP年率报告  2014-10-21   7.3   7.2   7.5
-16  中国GDP年率报告  2015-01-20   7.3   7.2   7.3
-17  中国GDP年率报告  2015-04-15   7.0   7.0   7.3
-18  中国GDP年率报告  2015-07-15   7.0   6.9   7.0
-19  中国GDP年率报告  2015-10-19   6.9   6.8   7.0
-20  中国GDP年率报告  2016-01-19   6.8   6.8   6.9
-21  中国GDP年率报告  2016-04-15   6.7   6.7   6.8
-22  中国GDP年率报告  2016-07-15   6.7   6.6   6.7
-23  中国GDP年率报告  2016-10-19   6.7   6.7   6.7
-24  中国GDP年率报告  2017-01-20   6.8   6.7   6.7
-25  中国GDP年率报告  2017-04-17   6.9   6.8   6.8
-26  中国GDP年率报告  2017-07-17   6.9   6.8   6.9
-27  中国GDP年率报告  2017-10-19   6.8   6.8   6.9
-28  中国GDP年率报告  2018-01-18   6.8   6.7   6.8
-29  中国GDP年率报告  2018-04-17   6.8   6.8   6.8
-30  中国GDP年率报告  2018-07-16   6.7   6.7   6.8
-31  中国GDP年率报告  2018-10-19   6.5   6.6   6.7
-32  中国GDP年率报告  2019-01-21   6.4   6.4   6.5
-33  中国GDP年率报告  2019-04-17   6.4   6.3   6.4
-34  中国GDP年率报告  2019-07-15   6.2   6.2   6.4
-35  中国GDP年率报告  2019-10-18   6.0   6.1   6.2
-36  中国GDP年率报告  2020-01-17   6.0   6.0   6.0
-37  中国GDP年率报告  2020-04-17  -6.8  -6.5   6.0
-38  中国GDP年率报告  2020-07-16   3.2   2.5  -6.8
-39  中国GDP年率报告  2020-10-19   4.9   5.2   3.2
-40  中国GDP年率报告  2021-01-18   6.5   6.1   4.9
-41  中国GDP年率报告  2021-04-16  18.3  19.0   6.5
-42  中国GDP年率报告  2021-07-15   7.9   8.1  18.3
-43  中国GDP年率报告  2021-10-18   4.9   5.2   7.9
-44  中国GDP年率报告  2022-01-17   4.0   3.6   4.9
-45  中国GDP年率报告  2022-04-18   4.8   4.4   4.0
-46  中国GDP年率报告  2022-07-15   0.4   1.0   4.8
-47  中国GDP年率报告  2022-10-18   NaN   3.4   0.4
-48  中国GDP年率报告  2022-10-24   3.9   3.4   0.4
-49  中国GDP年率报告  2022-10-26   NaN   3.4   0.4
-50  中国GDP年率报告  2023-01-17   2.9   1.8   3.9
-51  中国GDP年率报告  2023-04-18   4.5   4.0   2.9
-52  中国GDP年率报告  2023-07-17   6.3   7.3   4.5
-53  中国GDP年率报告  2023-10-18   4.9   4.4   6.3
-54  中国GDP年率报告  2024-01-17   5.2   5.3   4.9
-55  中国GDP年率报告  2024-04-16   NaN   NaN   5.2
-```
-
-#### 物价水平
-
-(macro_china_cpi_yearly)=
-##### 中国 CPI 年率报告
-
-接口：macro_china_cpi_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_cpi_yoy
-
-描述：中国年度 CPI 数据，数据区间从 19860201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_cpi_yearly_df = ak.macro_china_cpi_yearly()
-print(macro_china_cpi_yearly_df)
-```
-
-数据示例
-
-```
-            商品          日期   今值  预测值   前值
-0    中国CPI年率报告  1986-02-01  7.1  NaN  NaN
-1    中国CPI年率报告  1986-03-01  7.1  NaN  7.1
-2    中国CPI年率报告  1986-04-01  7.1  NaN  7.1
-3    中国CPI年率报告  1986-05-01  7.1  NaN  7.1
-4    中国CPI年率报告  1986-06-01  7.1  NaN  7.1
-..         ...         ...  ...  ...  ...
-454  中国CPI年率报告  2023-12-09 -0.5 -0.1 -0.2
-455  中国CPI年率报告  2024-01-12 -0.3 -0.4 -0.5
-456  中国CPI年率报告  2024-02-08 -0.8 -0.5 -0.3
-457  中国CPI年率报告  2024-03-09  0.7  0.3 -0.8
-458  中国CPI年率报告  2024-04-11  NaN  NaN  0.7
-[459 rows x 5 columns]
-```
-
-(macro_china_cpi_monthly)=
-##### 中国 CPI 月率报告
-
-接口：macro_china_cpi_monthly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_cpi_mom
-
-描述：中国月度 CPI 数据，数据区间从 19960201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_cpi_monthly_df = ak.macro_china_cpi_monthly()
-print(macro_china_cpi_monthly_df)
-```
-
-数据示例
-
-```
-            商品          日期   今值  预测值   前值
-0    中国CPI月率报告  1996-02-01  2.1  NaN  NaN
-1    中国CPI月率报告  1996-03-01  2.3  NaN  2.1
-2    中国CPI月率报告  1996-04-01  0.6  NaN  2.3
-3    中国CPI月率报告  1996-05-01  0.7  NaN  0.6
-4    中国CPI月率报告  1996-06-01 -0.5  NaN  0.7
-..         ...         ...  ...  ...  ...
-334  中国CPI月率报告  2023-12-09 -0.5 -0.1 -0.1
-335  中国CPI月率报告  2024-01-12  0.1  0.2 -0.5
-336  中国CPI月率报告  2024-02-08  0.3  0.4  0.1
-337  中国CPI月率报告  2024-03-09  1.0  0.7  0.3
-338  中国CPI月率报告  2024-04-11  NaN  NaN  1.0
-[339 rows x 5 columns]
-```
-
-(macro_china_ppi_yearly)=
-##### 中国 PPI 年率报告
-
-接口：macro_china_ppi_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_ppi_yoy
-
-描述：中国年度 PPI 数据，数据区间从 19950801-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_ppi_yearly_df = ak.macro_china_ppi_yearly()
-print(macro_china_ppi_yearly_df)
-```
-
-数据示例
-
-```
-            商品          日期    今值  预测值    前值
-0    中国PPI年率报告  1995-08-01  13.5  NaN   NaN
-1    中国PPI年率报告  1995-09-01  13.0  NaN  13.5
-2    中国PPI年率报告  1995-10-01  12.9  NaN  13.0
-3    中国PPI年率报告  1995-11-01  12.5  NaN  12.9
-4    中国PPI年率报告  1995-12-01  11.1  NaN  12.5
-..         ...         ...   ...  ...   ...
-340  中国PPI年率报告  2023-12-09  -3.0 -2.8  -2.6
-341  中国PPI年率报告  2024-01-12  -2.7 -2.6  -3.0
-342  中国PPI年率报告  2024-02-08  -2.5 -2.6  -2.7
-343  中国PPI年率报告  2024-03-09  -2.7 -2.5  -2.5
-344  中国PPI年率报告  2024-04-11   NaN  NaN  -2.7
-[345 rows x 5 columns]
-```
-
-### 贸易状况
-
-(macro_china_exports_yoy)=
-#### 以美元计算出口年率
-
-接口：macro_china_exports_yoy
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_exports_yoy
-
-描述：中国以美元计算出口年率报告，数据区间从 19820201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_exports_yoy_df = ak.macro_china_exports_yoy()
-print(macro_china_exports_yoy_df)
-```
-
-数据示例
-
-```
-                商品          日期    今值  预测值    前值
-0    中国以美元计算出口年率报告  1982-02-01   8.7  NaN   NaN
-1    中国以美元计算出口年率报告  1982-03-01  23.2  NaN   8.7
-2    中国以美元计算出口年率报告  1982-04-01  12.2  NaN  23.2
-3    中国以美元计算出口年率报告  1982-05-01  -2.5  NaN  12.2
-4    中国以美元计算出口年率报告  1982-06-01  41.5  NaN  -2.5
-..             ...         ...   ...  ...   ...
-505  中国以美元计算出口年率报告  2023-12-07   0.5 -1.1  -6.4
-506  中国以美元计算出口年率报告  2024-01-12   2.3  1.7   0.5
-507  中国以美元计算出口年率报告  2024-01-13   NaN  NaN   0.5
-508  中国以美元计算出口年率报告  2024-03-07   7.1  1.9   2.3
-509  中国以美元计算出口年率报告  2024-04-12   NaN  NaN   7.1
-[510 rows x 5 columns]
-```
-
-(macro_china_imports_yoy)=
-#### 以美元计算进口年率
-
-接口：macro_china_imports_yoy
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_imports_yoy
-
-描述：中国以美元计算进口年率报告，数据区间从 19960201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_imports_yoy_df = ak.macro_china_imports_yoy()
-print(macro_china_imports_yoy_df)
-```
-
-数据示例
-
-```
-                商品          日期    今值  预测值    前值
-0    中国以美元计算进口年率报告  1996-02-01  55.8  NaN   NaN
-1    中国以美元计算进口年率报告  1996-03-01  14.2  NaN  55.8
-2    中国以美元计算进口年率报告  1996-04-01   8.7  NaN  14.2
-3    中国以美元计算进口年率报告  1996-05-01   6.4  NaN   8.7
-4    中国以美元计算进口年率报告  1996-06-01   4.5  NaN   6.4
-..             ...         ...   ...  ...   ...
-343  中国以美元计算进口年率报告  2023-12-07  -0.6  3.3   3.0
-344  中国以美元计算进口年率报告  2024-01-12   0.2  0.3  -0.6
-345  中国以美元计算进口年率报告  2024-01-13   NaN  NaN  -0.6
-346  中国以美元计算进口年率报告  2024-03-07   3.5  1.5   0.2
-347  中国以美元计算进口年率报告  2024-04-12   NaN  NaN   3.5
-[348 rows x 5 columns]
-```
-
-(macro_china_trade_balance)=
-#### 以美元计算贸易帐（亿美元）
-
-接口：macro_china_trade_balance
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_trade_balance
-
-描述：中国以美元计算贸易帐报告，数据区间从19810201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述        |
-|-----|---------|-----------|
-| 商品  | str     | -         |
-| 日期  | object  | -         |
-| 今值  | float64 | 注意单位：亿美元 |
-| 预测值 | float64 | 注意单位：亿美元 |
-| 前值  | float64 | 注意单位：亿美元 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_trade_balance_df = ak.macro_china_trade_balance()
-print(macro_china_trade_balance_df)
-```
-
-数据示例
-
-```
-               商品          日期      今值     预测值      前值
-0    中国以美元计算贸易帐报告  1981-02-01    -2.2     NaN     NaN
-1    中国以美元计算贸易帐报告  1981-03-01    -4.9     NaN    -2.2
-2    中国以美元计算贸易帐报告  1981-04-01    -7.4     NaN    -4.9
-3    中国以美元计算贸易帐报告  1981-05-01    -4.8     NaN    -7.4
-4    中国以美元计算贸易帐报告  1981-06-01    -5.4     NaN    -4.8
-..            ...         ...     ...     ...     ...
-528  中国以美元计算贸易帐报告  2023-12-07   683.9   580.0   565.3
-529  中国以美元计算贸易帐报告  2024-01-12   753.4   747.5   683.9
-530  中国以美元计算贸易帐报告  2024-01-13     NaN     NaN   683.9
-531  中国以美元计算贸易帐报告  2024-03-07  1251.6  1103.0   753.4
-532  中国以美元计算贸易帐报告  2024-04-12     NaN     NaN  1251.6
-[533 rows x 5 columns]
-```
-
 ### 产业指标
 
-(macro_china_gyzjz)=
+(macro_china_industrial_value_added)=
 #### 工业增加值增长
 
-接口：macro_china_gyzjz
+接口：macro_china_industrial_value_added
 
 目标地址：https://data.eastmoney.com/cjsj/gyzjz.html
 
@@ -802,8 +322,8 @@ print(macro_china_trade_balance_df)
 ```python
 import akshare as ak
 
-macro_china_gyzjz_df = ak.macro_china_gyzjz()
-print(macro_china_gyzjz_df)
+macro_china_industrial_value_added_df = ak.macro_china_industrial_value_added()
+print(macro_china_industrial_value_added_df)
 ```
 
 数据示例
@@ -824,385 +344,7 @@ print(macro_china_gyzjz_df)
 [170 rows x 4 columns]
 ```
 
-(macro_china_industrial_production_yoy)=
-#### 规模以上工业增加值年率
-
-接口：macro_china_industrial_production_yoy
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_industrial_production_yoy
-
-描述：中国规模以上工业增加值年率报告，数据区间从 19900301-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_industrial_production_yoy_df = ak.macro_china_industrial_production_yoy()
-print(macro_china_industrial_production_yoy_df)
-```
-
-数据示例
-
-```
-                  商品          日期   今值  预测值   前值
-0    中国规模以上工业增加值年率报告  1990-03-01  5.0  NaN  NaN
-1    中国规模以上工业增加值年率报告  1990-04-01  0.8  NaN  5.0
-2    中国规模以上工业增加值年率报告  1990-05-01  1.7  NaN  0.8
-3    中国规模以上工业增加值年率报告  1990-06-01  3.3  NaN  1.7
-4    中国规模以上工业增加值年率报告  1990-07-01  5.0  NaN  3.3
-..               ...         ...  ...  ...  ...
-392  中国规模以上工业增加值年率报告  2023-11-15  4.6  4.4  4.5
-393  中国规模以上工业增加值年率报告  2023-12-15  6.6  5.6  4.6
-394  中国规模以上工业增加值年率报告  2024-01-17  6.8  6.6  6.6
-395  中国规模以上工业增加值年率报告  2024-03-18  7.0  5.3  6.8
-396  中国规模以上工业增加值年率报告  2024-04-16  NaN  NaN  7.0
-[397 rows x 5 columns]
-```
-
-(macro_china_pmi_yearly)=
-#### 官方制造业 PMI
-
-接口：macro_china_pmi_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_manufacturing_pmi
-
-描述：中国年度PMI数据，数据区间从 20050201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述 |
-|-----|---------|----|
-| 商品  | str     | -  |
-| 日期  | object  | -  |
-| 今值  | float64 | -  |
-| 预测值 | float64 | -  |
-| 前值  | float64 | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_pmi_yearly_df = ak.macro_china_pmi_yearly()
-print(macro_china_pmi_yearly_df)
-```
-
-数据示例
-
-```
-             商品        日期      今值   预测值 前值
-0    中国官方制造业PMI  2005-02-01  54.7   NaN   NaN
-1    中国官方制造业PMI  2005-03-01  54.5   NaN  54.7
-2    中国官方制造业PMI  2005-04-01  57.9   NaN  54.5
-3    中国官方制造业PMI  2005-05-01  56.7   NaN  57.9
-4    中国官方制造业PMI  2005-06-01  52.9   NaN  56.7
-..          ...         ...   ...   ...   ...
-228  中国官方制造业PMI  2023-11-30  49.4  49.7  49.5
-229  中国官方制造业PMI  2023-12-31  49.0  49.5  49.4
-230  中国官方制造业PMI  2024-01-31  49.2  49.2  49.0
-231  中国官方制造业PMI  2024-03-01  49.1  49.1  49.2
-232  中国官方制造业PMI  2024-03-31  50.8  50.1  49.1
-[233 rows x 5 columns]
-```
-
-(macro_china_cx_pmi_yearly)=
-#### 财新制造业PMI终值
-
-接口：macro_china_cx_pmi_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_caixin_manufacturing_pmi
-
-描述：中国年度财新 PMI 数据，数据区间从 20120120-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述 |
-|-----|---------|----|
-| 商品  | str     | -  |
-| 日期  | object  | -  |
-| 今值  | float64 | -  |
-| 预测值 | float64 | -  |
-| 前值  | float64 | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_cx_pmi_yearly_df = ak.macro_china_cx_pmi_yearly()
-print(macro_china_cx_pmi_yearly_df)
-```
-
-数据示例
-
-```
-                 商品          日期    今值   预测值    前值
-0    中国财新制造业PMI终值报告  2012-01-20  48.8   NaN  48.7
-1    中国财新制造业PMI终值报告  2012-02-22  49.7   NaN  48.8
-2    中国财新制造业PMI终值报告  2012-03-22  48.1   NaN  49.6
-3    中国财新制造业PMI终值报告  2012-04-23  49.1   NaN  48.3
-4    中国财新制造业PMI终值报告  2012-05-02  49.3   NaN  49.1
-..              ...         ...   ...   ...   ...
-196  中国财新制造业PMI终值报告  2023-12-01  50.7  49.3  49.5
-197  中国财新制造业PMI终值报告  2024-01-02  50.8  50.4  50.7
-198  中国财新制造业PMI终值报告  2024-02-01  50.8  50.8  50.8
-199  中国财新制造业PMI终值报告  2024-03-01  50.9  50.7  50.8
-200  中国财新制造业PMI终值报告  2024-04-01  51.1  51.0  50.9
-[201 rows x 5 columns]
-```
-
-(macro_china_cx_services_pmi_yearly)=
-#### 财新服务业PMI
-
-接口：macro_china_cx_services_pmi_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_caixin_services_pmi
-
-描述：中国财新服务业 PMI 报告，数据区间从 20120405-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述 |
-|-----|---------|----|
-| 商品  | str     | -  |
-| 日期  | object  | -  |
-| 今值  | float64 | -  |
-| 预测值 | float64 | -  |
-| 前值  | float64 | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_cx_services_pmi_yearly_df = ak.macro_china_cx_services_pmi_yearly()
-print(macro_china_cx_services_pmi_yearly_df)
-```
-
-数据示例
-
-```
-               商品          日期    今值   预测值    前值
-0    中国财新服务业PMI报告  2012-04-05  53.3   NaN  53.9
-1    中国财新服务业PMI报告  2012-05-04  54.1   NaN  53.3
-2    中国财新服务业PMI报告  2012-06-05  54.7   NaN  54.1
-3    中国财新服务业PMI报告  2012-07-04  52.3   NaN  54.7
-4    中国财新服务业PMI报告  2012-08-03  53.1   NaN  52.3
-..            ...         ...   ...   ...   ...
-143  中国财新服务业PMI报告  2023-12-05  51.5  50.7  50.4
-144  中国财新服务业PMI报告  2024-01-04  52.9  51.6  51.5
-145  中国财新服务业PMI报告  2024-02-05  52.7  53.0  52.9
-146  中国财新服务业PMI报告  2024-03-05  52.5  52.9  52.7
-147  中国财新服务业PMI报告  2024-04-03  52.7  52.7  52.5
-[148 rows x 5 columns]
-```
-
-(macro_china_non_man_pmi)=
-#### 中国官方非制造业PMI
-
-接口：macro_china_non_man_pmi
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_non_manufacturing_pmi
-
-描述：中国官方非制造业 PMI，数据区间从 20160101-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_non_man_pmi_df = ak.macro_china_non_man_pmi()
-print(macro_china_non_man_pmi_df)
-```
-
-数据示例
-
-```
-                商品          日期    今值   预测值    前值
-0    中国官方非制造业PMI报告  2007-02-01  60.4   NaN   NaN
-1    中国官方非制造业PMI报告  2007-03-01  60.6   NaN  60.4
-2    中国官方非制造业PMI报告  2007-04-01  58.2   NaN  60.6
-3    中国官方非制造业PMI报告  2007-05-01  60.4   NaN  58.2
-4    中国官方非制造业PMI报告  2007-06-01  62.2   NaN  60.4
-..             ...         ...   ...   ...   ...
-204  中国官方非制造业PMI报告  2023-11-30  50.2  51.1  50.6
-205  中国官方非制造业PMI报告  2023-12-31  50.4  50.5  50.2
-206  中国官方非制造业PMI报告  2024-01-31  50.7  50.6  50.4
-207  中国官方非制造业PMI报告  2024-03-01  51.4  50.9  50.7
-208  中国官方非制造业PMI报告  2024-03-31  53.0  51.3  51.4
-[209 rows x 5 columns]
-```
-
 ### 金融指标
-
-(macro_china_fx_reserves_yearly)=
-#### 外汇储备（亿美元）
-
-接口：macro_china_fx_reserves_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_fx_reserves
-
-描述：中国年度外汇储备数据，数据区间从 20140115-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述        |
-|-----|---------|-----------|
-| 商品  | str     | -         |
-| 日期  | object  | -         |
-| 今值  | float64 | 注意单位：亿美元 |
-| 预测值 | float64 | 注意单位：亿美元 |
-| 前值  | float64 | 注意单位：亿美元 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_fx_reserves_yearly_df = ak.macro_china_fx_reserves_yearly()
-print(macro_china_fx_reserves_yearly_df)
-```
-
-数据示例
-
-```
-           商品          日期       今值      预测值     前值
-0    中国外汇储备报告  2014-01-15  38200.0  38000.0  36600
-1    中国外汇储备报告  2014-07-15  39900.0  39800.0  39500
-2    中国外汇储备报告  2015-01-15  38400.0  39000.0  39900
-3    中国外汇储备报告  2016-03-07  32000.0  31900.0  32300
-4    中国外汇储备报告  2016-04-07  32100.0  32100.0  32000
-..        ...         ...      ...      ...    ...
-106  中国外汇储备报告  2023-12-07  31720.0  31200.0  31010
-107  中国外汇储备报告  2024-01-07  32380.0  32000.0  31720
-108  中国外汇储备报告  2024-02-07  32190.0  32170.0  32380
-109  中国外汇储备报告  2024-03-07  32260.0  32050.0  32190
-110  中国外汇储备报告  2024-04-07      NaN      NaN  32260
-[111 rows x 5 columns]
-```
-
-(macro_china_m2_yearly)=
-#### M2货币供应年率
-
-接口：macro_china_m2_yearly
-
-目标地址：https://datacenter.jin10.com/reportType/dc_chinese_m2_money_supply_yoy
-
-描述：中国年度 M2 数据，数据区间从 19980201-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称  | 类型      | 描述      |
-|-----|---------|---------|
-| 商品  | str     | -       |
-| 日期  | object  | -       |
-| 今值  | float64 | 注意单位：% |
-| 预测值 | float64 | 注意单位：% |
-| 前值  | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_m2_yearly_df = ak.macro_china_m2_yearly()
-print(macro_china_m2_yearly_df)
-```
-
-数据示例
-
-```
-               商品          日期    今值  预测值    前值
-0    中国M2货币供应年率报告  1998-02-01  17.4  NaN   NaN
-1    中国M2货币供应年率报告  1998-03-01  16.7  NaN  17.4
-2    中国M2货币供应年率报告  1998-04-01  15.4  NaN  16.7
-3    中国M2货币供应年率报告  1998-05-01  14.6  NaN  15.4
-4    中国M2货币供应年率报告  1998-06-01  15.5  NaN  14.6
-..            ...         ...   ...  ...   ...
-349  中国M2货币供应年率报告  2024-03-12   NaN  8.8   8.7
-350  中国M2货币供应年率报告  2024-03-13   NaN  8.8   8.7
-351  中国M2货币供应年率报告  2024-03-14   NaN  8.8   8.7
-352  中国M2货币供应年率报告  2024-03-15   8.7  8.8   8.7
-353  中国M2货币供应年率报告  2024-04-11   NaN  NaN   8.7
-[354 rows x 5 columns]
-```
 
 (macro_china_new_house_price)=
 #### 新房价指数
@@ -1815,62 +957,6 @@ print(macro_china_commodity_price_index_df)
 2977  2022-04-02  1212  0.000000  ...  20.717131  70.224719  40.440324
 2978  2022-04-03  1212  0.000000  ...  20.837488  70.464135  40.440324
 2979  2022-04-04  1212  0.000000  ...  20.837488  70.704225  40.440324
-```
-
-(macro_global_sox_index)=
-#### 费城半导体指数
-
-接口：macro_global_sox_index
-
-目标地址：https://data.eastmoney.com/cjsj/hyzs_list_EMI00055562.html
-
-描述：费城半导体指数数据，数据区间从 19940504-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称     | 类型      | 描述      |
-|--------|---------|---------|
-| 日期     | object  | -       |
-| 最新值    | int64   | -       |
-| 涨跌幅    | float64 | 注意单位：% |
-| 近3月涨跌幅 | float64 | 注意单位：% |
-| 近6月涨跌幅 | float64 | 注意单位：% |
-| 近1年涨跌幅 | float64 | 注意单位：% |
-| 近2年涨跌幅 | float64 | 注意单位：% |
-| 近3年涨跌幅 | float64 | 注意单位：% |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_global_sox_index_df = ak.macro_global_sox_index()
-print(macro_global_sox_index_df)
-```
-
-数据示例
-
-```
-         日期     最新值    涨跌幅  ...     近1年涨跌幅   近2年涨跌幅      近3年涨跌幅
-0     1994-05-04   119.0       NaN  ...        NaN         NaN         NaN
-1     1994-05-05   118.3 -0.588235  ...        NaN         NaN         NaN
-2     1994-05-06   117.7 -0.507185  ...        NaN         NaN         NaN
-3     1994-05-09   115.6 -1.784197  ...        NaN         NaN         NaN
-4     1994-05-10   117.4  1.557093  ...        NaN         NaN         NaN
-          ...     ...       ...  ...        ...         ...         ...
-6957  2022-03-25  3525.3 -0.209472  ...  19.102801  139.397788  154.948472
-6958  2022-03-28  3547.2  0.621224  ...  14.194471  138.267003  158.203523
-6959  2022-03-29  3625.6  2.210194  ...  18.691953  143.533165  159.804659
-6960  2022-03-30  3508.6 -3.227052  ...  15.241990  127.048295  151.420628
-6961  2022-03-31  3429.0 -2.268711  ...   9.730107  126.997398  145.716620
 ```
 
 (macro_china_yw_electronic_index)=
@@ -2711,10 +1797,10 @@ print(macro_china_pmi_df)
 177  2008年01月份    53.0 -3.811252     60.2  -0.331126
 ```
 
-(macro_china_gdzctz)=
+(macro_china_fixed_asset_investment)=
 #### 中国城镇固定资产投资
 
-接口：macro_china_gdzctz
+接口：macro_china_fixed_asset_investment
 
 目标地址：http://data.eastmoney.com/cjsj/gdzctz.html
 
@@ -2743,8 +1829,8 @@ print(macro_china_pmi_df)
 ```python
 import akshare as ak
 
-macro_china_gdzctz_df = ak.macro_china_gdzctz()
-print(macro_china_gdzctz_df)
+macro_china_fixed_asset_investment_df = ak.macro_china_fixed_asset_investment()
+print(macro_china_fixed_asset_investment_df)
 ```
 
 数据示例
@@ -2764,10 +1850,10 @@ print(macro_china_gdzctz_df)
 162  2008年02月份       NaN    NaN    NaN    8121.29
 ```
 
-(macro_china_hgjck)=
+(macro_china_customs_trade)=
 #### 海关进出口增减情况
 
-接口：macro_china_hgjck
+接口：macro_china_customs_trade
 
 目标地址：https://data.eastmoney.com/cjsj/hgjck.html
 
@@ -2802,8 +1888,8 @@ print(macro_china_gdzctz_df)
 ```python
 import akshare as ak
 
-macro_china_hgjck_df = ak.macro_china_hgjck()
-print(macro_china_hgjck_df)
+macro_china_customs_trade_df = ak.macro_china_customs_trade()
+print(macro_china_customs_trade_df)
 ```
 
 数据示例
@@ -2823,10 +1909,10 @@ print(macro_china_hgjck_df)
 177  2008年01月份  1.096400e+08        26.6  ...        26.6  9.017445e+07        27.6
 ```
 
-(macro_china_czsr)=
+(macro_china_fiscal_revenue)=
 #### 财政收入
 
-接口：macro_china_czsr
+接口：macro_china_fiscal_revenue
 
 目标地址：http://data.eastmoney.com/cjsj/czsr.html
 
@@ -2856,8 +1942,8 @@ print(macro_china_hgjck_df)
 ```python
 import akshare as ak
 
-macro_china_czsr_df = ak.macro_china_czsr()
-print(macro_china_czsr_df)
+macro_china_fiscal_revenue_df = ak.macro_china_fiscal_revenue()
+print(macro_china_fiscal_revenue_df)
 ```
 
 数据示例
@@ -2878,10 +1964,10 @@ print(macro_china_czsr_df)
 [206 rows x 6 columns]
 ```
 
-(macro_china_whxd)=
+(macro_china_fx_loan)=
 #### 外汇贷款数据
 
-接口：macro_china_whxd
+接口：macro_china_fx_loan
 
 目标地址：http://data.eastmoney.com/cjsj/whxd.html
 
@@ -2910,8 +1996,8 @@ print(macro_china_czsr_df)
 ```python
 import akshare as ak
 
-macro_china_whxd_df = ak.macro_china_whxd()
-print(macro_china_whxd_df)
+macro_china_fx_loan_df = ak.macro_china_fx_loan()
+print(macro_china_fx_loan_df)
 ```
 
 数据示例
@@ -2932,10 +2018,10 @@ print(macro_china_whxd_df)
 [213 rows x 5 columns]
 ```
 
-(macro_china_wbck)=
+(macro_china_deposit)=
 #### 本外币存款
 
-接口：macro_china_wbck
+接口：macro_china_deposit
 
 目标地址：http://data.eastmoney.com/cjsj/wbck.html
 
@@ -2964,8 +2050,8 @@ print(macro_china_whxd_df)
 ```python
 import akshare as ak
 
-macro_china_wbck_df = ak.macro_china_wbck()
-print(macro_china_wbck_df)
+macro_china_deposit_df = ak.macro_china_deposit()
+print(macro_china_deposit_df)
 ```
 
 数据示例
@@ -2985,67 +2071,10 @@ print(macro_china_wbck_df)
 177  2008年01月份   1437.69  -72.142704  -59.893939   402489.07
 ```
 
-(macro_china_bond_public)=
-#### 新债发行
-
-接口：macro_china_bond_public
-
-目标地址：https://www.chinamoney.com.cn/chinese/xzjfx/
-
-描述：中国外汇交易中心暨全国银行间同业拆借中心-债券信息披露-新债发行；近期债券发行数据
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称    | 类型      | 描述       |
-|-------|---------|----------|
-| 债券全称  | str     | -        |
-| 债券类型  | str     | -        |
-| 发行日期  | str     | -        |
-| 计息方式  | str     | -        |
-| 价格    | float64 | 注意单位：元  |
-| 债券期限  | str     | -        |
-| 计划发行量 | float64 | 注意单位：亿元 |
-| 债券评级  | str     | -        |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_bond_public_df = ak.macro_china_bond_public()
-print(macro_china_bond_public_df)
-```
-
-数据示例
-
-```
-                                   债券全称    债券类型   发行日期  ...  债券期限  计划发行量  债券评级
-0          江苏金融租赁股份有限公司2024年绿色金融债券(第一期)   普通金融债  01-16  ...    3年   15.0   AAA
-1            杭银消费金融股份有限公司2024年金融债券(第一期)   普通金融债  01-12  ...    3年   10.0   AAA
-2                      2024年记账式附息(一期)国债      国债  01-12  ...    5年  990.0  None
-3              湖南银行股份有限公司2024年第006期同业存单    同业存单  01-12  ...    6月   11.0  None
-4          北京农村商业银行股份有限公司2024年第012期同业存单    同业存单  01-12  ...    6月   19.0  None
-..                                  ...     ...    ...  ...   ...    ...   ...
-376    江西省国有资本运营控股集团有限公司2024年度第一期超短期融资券  超短期融资券  01-10  ...  180日   30.0  None
-377  中国建筑第八工程局有限公司2024年度第二期超短期融资券(科创票据)  超短期融资券  01-10  ...   44日   30.0  None
-378         厦门国贸集团股份有限公司2024年度第二期超短期融资券  超短期融资券  01-10  ...  120日   20.0  None
-379          广东省环保集团有限公司2024年度第一期超短期融资券  超短期融资券  01-10  ...  260日    5.0  None
-380  台州市路桥公共资产投资管理集团有限公司2024年度第一期超短期融资券  超短期融资券  01-10  ...  252日    6.3  None
-[381 rows x 8 columns]
-```
-
-(macro_china_xfzxx)=
+(macro_china_consumer_confidence)=
 #### 消费者信心指数
 
-接口：macro_china_xfzxx
+接口：macro_china_consumer_confidence
 
 目标地址：https://data.eastmoney.com/cjsj/xfzxx.html
 
@@ -3079,8 +2108,8 @@ print(macro_china_bond_public_df)
 ```python
 import akshare as ak
 
-macro_china_xfzxx_df = ak.macro_china_xfzxx()
-print(macro_china_xfzxx_df)
+macro_china_consumer_confidence_df = ak.macro_china_consumer_confidence()
+print(macro_china_consumer_confidence_df)
 ```
 
 数据示例
@@ -3340,24 +2369,24 @@ print(macro_china_society_electricity_df)
 
 输出参数
 
-| 名称              | 类型      | 描述       |
-|-----------------|---------|----------|
-| 统计时间            | str     | 年月       |
-| 统计对象            | str     | -        |
-| 货运量             | float64 | 注意单位：亿吨 |
-| 货运量同比增长         | float64 | 注意单位：%  |
-| 货物周转量           | float64 | 注意单位：亿  |
-| 公里货物周转量同比增长     | float64 | 注意单位：%  |
-| 客运量             | float64 | 注意单位：亿人 |
-| 客运量同比增长         | float64 | 注意单位：%  |
-| 旅客周转量           | float64 | 注意单位：亿  |
-| 公里旅客周转量同比增长     | float64 | 注意单位：%  |
-| 沿海主要港口货物吞吐量     | float64 | 注意单位：亿吨 |
-| 沿海主要港口货物吞吐量同比增长 | float64 | 注意单位：%  |
-| 其中：外贸货物吞吐量      | float64 | 注意单位：亿吨 |
-| 其中：外贸货物吞吐量同比增长  | float64 | 注意单位：%  |
-| 民航总周转量          | float64 | 注意单位：亿  |
-| 公里民航总周转         | float64 | 注意单位：%  |
+| 名称                           | 类型    | 描述           |
+|--------------------------------|---------|----------------|
+| 统计时间                       | str     | 年月           |
+| 统计对象                       | str     | -              |
+| 货运量                         | float64 | 注意单位：亿吨 |
+| 货运量同比增长                 | float64 | 注意单位：%    |
+| 货物周转量                     | float64 | 注意单位：亿   |
+| 公里货物周转量同比增长         | float64 | 注意单位：%    |
+| 客运量                         | float64 | 注意单位：亿人 |
+| 客运量同比增长                 | float64 | 注意单位：%    |
+| 旅客周转量                     | float64 | 注意单位：亿   |
+| 公里旅客周转量同比增长         | float64 | 注意单位：%    |
+| 沿海主要港口货物吞吐量         | float64 | 注意单位：亿吨 |
+| 沿海主要港口货物吞吐量同比增长 | float64 | 注意单位：%    |
+| `其中:外贸货物吞吐量`          | float64 | 注意单位：亿吨 |
+| `其中:外贸货物吞吐量同比增长`  | float64 | 注意单位：%    |
+| 民航总周转量                   | float64 | 注意单位：亿   |
+| 公里民航总周转                 | float64 | 注意单位：%    |
 
 接口示例
 
@@ -3548,11 +2577,11 @@ print(macro_china_international_tourism_fx_df)
 
 输出参数
 
-| 名称   | 类型      | 描述      |
-|------|---------|---------|
-| 统计年度 | str     | 年月      |
-| 客座率  | float64 | 注意单位：% |
-| 载运率  | float64 | 注意单位：% |
+| 名称     | 类型    | 描述        |
+|----------|---------|-------------|
+| 统计时间 | str     | 年月        |
+| 客座率   | float64 | 注意单位：% |
+| 载运率   | float64 | 注意单位：% |
 
 接口示例
 
@@ -3656,36 +2685,36 @@ print(macro_china_freight_index_df)
 
 输出参数
 
-| 名称         | 类型      | 描述       |
-|------------|---------|----------|
-| 统计时间       | str     | 年月       |
-| 国外资产       | float64 | 注意单位：亿元 |
-| 外汇         | float64 | 注意单位：亿元 |
-| 货币黄金       | float64 | 注意单位：亿元 |
-| 其他国外资产     | float64 | 注意单位：亿元 |
-| 对政府债权      | float64 | 注意单位：亿元 |
-| 其中：中央政府    | float64 | 注意单位：亿元 |
+| 名称                 | 类型    | 描述           |
+|----------------------|---------|----------------|
+| 统计时间             | str     | 年月           |
+| 国外资产             | float64 | 注意单位：亿元 |
+| 外汇                 | float64 | 注意单位：亿元 |
+| 货币黄金             | float64 | 注意单位：亿元 |
+| 其他国外资产         | float64 | 注意单位：亿元 |
+| 对政府债权           | float64 | 注意单位：亿元 |
+| `其中:中央政府`      | float64 | 注意单位：亿元 |
 | 对其他存款性公司债权 | float64 | 注意单位：亿元 |
 | 对其他金融性公司债权 | float64 | 注意单位：亿元 |
 | 对非货币金融机构债权 | float64 | 注意单位：亿元 |
-| 对非金融性公司债权  | float64 | 注意单位：亿元 |
-| 其他资产       | float64 | 注意单位：亿元 |
-| 总资产        | float64 | 注意单位：亿元 |
-| 储备货币       | float64 | 注意单位：亿元 |
-| 发行货币       | float64 | 注意单位：亿元 |
-| 金融性公司存款    | float64 | 注意单位：亿元 |
-| 其他存款性公司    | float64 | 注意单位：亿元 |
-| 其他金融性公司    | float64 | 注意单位：亿元 |
-| 对金融机构负债    | float64 | 注意单位：亿元 |
-| 准备金存款      | float64 | 注意单位：亿元 |
-| 非金融性公司存款   | float64 | 注意单位：亿元 |
-| 活期存款       | float64 | 注意单位：亿元 |
-| 债券         | float64 | 注意单位：亿元 |
-| 国外负债       | float64 | 注意单位：亿元 |
-| 政府存款       | float64 | 注意单位：亿元 |
-| 自有资金       | float64 | 注意单位：亿元 |
-| 其他负债       | float64 | 注意单位：亿元 |
-| 总负债        | float64 | 注意单位：亿元 |
+| 对非金融性公司债权   | float64 | 注意单位：亿元 |
+| 其他资产             | float64 | 注意单位：亿元 |
+| 总资产               | float64 | 注意单位：亿元 |
+| 储备货币             | float64 | 注意单位：亿元 |
+| 发行货币             | float64 | 注意单位：亿元 |
+| 金融性公司存款       | float64 | 注意单位：亿元 |
+| 其他存款性公司       | float64 | 注意单位：亿元 |
+| 其他金融性公司       | float64 | 注意单位：亿元 |
+| 对金融机构负债       | float64 | 注意单位：亿元 |
+| 准备金存款           | float64 | 注意单位：亿元 |
+| 非金融性公司存款     | float64 | 注意单位：亿元 |
+| 活期存款             | float64 | 注意单位：亿元 |
+| 债券                 | float64 | 注意单位：亿元 |
+| 国外负债             | float64 | 注意单位：亿元 |
+| 政府存款             | float64 | 注意单位：亿元 |
+| 自有资金             | float64 | 注意单位：亿元 |
+| 其他负债             | float64 | 注意单位：亿元 |
+| 总负债               | float64 | 注意单位：亿元 |
 
 接口示例
 
@@ -3784,10 +2813,10 @@ print(macro_china_insurance_df)
 [310 rows x 21 columns]
 ```
 
-(macro_china_supply_of_money)=
+(macro_china_money_supply_sina)=
 #### 货币供应量
 
-接口：macro_china_supply_of_money
+接口：macro_china_money_supply_sina
 
 目标地址：http://finance.sina.com.cn/mac/#fininfo-1-0-31-1
 
@@ -3803,33 +2832,33 @@ print(macro_china_insurance_df)
 
 输出参数
 
-| 名称                 | 类型      | 描述       |
-|--------------------|---------|----------|
-| 统计时间               | str     | 年月       |
-| 货币和准货币（广义货币M2）     | float64 | 注意单位：亿元 |
-| 货币和准货币（广义货币M2）同比增长 | float64 | 注意单位：%  |
-| 货币（狭义货币M1）         | float64 | 注意单位：亿元 |
-| 货币（狭义货币M1）同比增长     | float64 | 注意单位：%  |
-| 流通中现金(M0)          | float64 | 注意单位：亿元 |
-| 流通中现金(M0)同比增长      | float64 | 注意单位：%  |
-| 活期存款               | float64 | 注意单位：亿元 |
-| 活期存款同比增长           | float64 | 注意单位：%  |
-| 准货币                | float64 | 注意单位：亿元 |
-| 准货币同比增长            | float64 | 注意单位：%  |
-| 定期存款               | float64 | 注意单位：亿元 |
-| 定期存款同比增长           | float64 | 注意单位：%  |
-| 储蓄存款出              | float64 | 注意单位：亿元 |
-| 储蓄存款同比增长           | float64 | 注意单位：%  |
-| 其他存款               | float64 | 注意单位：亿元 |
-| 其他存款同比增长           | float64 | 注意单位：%  |
+| 名称                               | 类型    | 描述           |
+|------------------------------------|---------|----------------|
+| 统计时间                           | str     | 年月           |
+| 货币和准货币（广义货币M2）         | float64 | 注意单位：亿元 |
+| 货币和准货币（广义货币M2）同比增长 | float64 | 注意单位：%    |
+| `货币(狭义货币M1)`                 | float64 | 注意单位：亿元 |
+| `货币(狭义货币M1)同比增长`         | float64 | 注意单位：%    |
+| `流通中现金(M0)`                   | float64 | 注意单位：亿元 |
+| `流通中现金(M0)同比增长`           | float64 | 注意单位：%    |
+| 活期存款                           | float64 | 注意单位：亿元 |
+| 活期存款同比增长                   | float64 | 注意单位：%    |
+| 准货币                             | float64 | 注意单位：亿元 |
+| 准货币同比增长                     | float64 | 注意单位：%    |
+| 定期存款                           | float64 | 注意单位：亿元 |
+| 定期存款同比增长                   | float64 | 注意单位：%    |
+| 储蓄存款                           | float64 | 注意单位：亿元 |
+| 储蓄存款同比增长                   | float64 | 注意单位：%    |
+| 其他存款                           | float64 | 注意单位：亿元 |
+| 其他存款同比增长                   | float64 | 注意单位：%    |
 
 接口示例
 
 ```python
 import akshare as ak
 
-macro_china_supply_of_money_df = ak.macro_china_supply_of_money()
-print(macro_china_supply_of_money_df)
+macro_china_money_supply_sina_df = ak.macro_china_money_supply_sina()
+print(macro_china_money_supply_sina_df)
 ```
 
 数据示例
@@ -3849,75 +2878,10 @@ print(macro_china_supply_of_money_df)
 511  1978.1           None               None  ...     None       None     None
 ```
 
-(macro_china_swap_rate)=
-#### FR007利率互换曲线历史数据
-
-接口：macro_china_swap_rate
-
-目标地址：https://www.chinamoney.com.cn/chinese/bkcurvfxhis/?cfgItemType=72&curveType=FR007
-
-描述：国家统计局-FR007利率互换曲线历史数据
-
-限量：单次返回所有历史数据，该接口只能获取近一年的数据的数据，其中每次只能获取一个月的数据
-
-输入参数
-
-| 名称         | 类型  | 描述                           |
-|------------|-----|------------------------------|
-| start_date | str | start_date="20231128"；注意时间间隔 |
-| end_date   | str | end_date="20231130"          |
-
-输出参数
-
-| 名称   | 类型      | 描述  |
-|------|---------|-----|
-| 日期   | object  | -   |
-| 曲线名称 | str     | -   |
-| 时刻   | str     | -   |
-| 价格类型 | str     | -   |
-| 1M   | float64 | -   |
-| 3M   | float64 | -   |
-| 6M   | float64 | -   |
-| 9M   | float64 | -   |
-| 1Y   | float64 | -   |
-| 2Y   | float64 | -   |
-| 3Y   | float64 | -   |
-| 4Y   | float64 | -   |
-| 5Y   | float64 | -   |
-| 7Y   | float64 | -   |
-| 10Y  | float64 | -   |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_swap_rate_df = ak.macro_china_swap_rate(start_date="20240501", end_date="20240531")
-print(macro_china_swap_rate_df)
-```
-
-数据示例
-
-```
-             日期           曲线名称    时刻 价格类型  ...      4Y      5Y      7Y     10Y
-0    2024-05-06  FR007利率互换行情曲线   9:30   报卖  ...  2.1375  2.1652  2.5000  2.5000
-1    2024-05-06  FR007利率互换行情曲线  13:30   报买  ...  2.0750  2.1350  2.1650  2.2650
-2    2024-05-06  FR007利率互换行情曲线  14:00   报卖  ...  2.0944  2.1543  2.2512  2.3263
-3    2024-05-06  FR007利率互换行情曲线  14:00   均值  ...  2.0864  2.1530  2.2369  2.3106
-4    2024-05-06  FR007利率互换行情曲线  14:00   报买  ...  2.0784  2.1518  2.2225  2.2950
-..          ...            ...    ...  ...  ...     ...     ...     ...     ...
-940  2024-05-31  FR007利率互换行情曲线  12:30   报卖  ...  2.0000  2.0650  2.2450  2.3350
-941  2024-05-31  FR007利率互换行情曲线  12:30   均值  ...  1.9800  2.0450  2.1450  2.2350
-942  2024-05-31  FR007利率互换行情曲线  12:30   报买  ...  1.9600  2.0250  2.0450  2.1350
-943  2024-05-31  FR007利率互换行情曲线  11:00   均值  ...  1.9775  2.0476  2.1721  2.2687
-944  2024-05-31  FR007利率互换收盘曲线  16:30   报买  ...  1.9853  2.0569  2.1525  2.2425
-[945 rows x 15 columns]
-```
-
-(macro_china_foreign_exchange_gold)=
+(macro_china_fx_gold_sina)=
 #### 央行黄金和外汇储备
 
-接口：macro_china_foreign_exchange_gold
+接口：macro_china_fx_gold_sina
 
 目标地址：http://finance.sina.com.cn/mac/#fininfo-5-0-31-2
 
@@ -3944,8 +2908,8 @@ print(macro_china_swap_rate_df)
 ```python
 import akshare as ak
 
-macro_china_foreign_exchange_gold_df = ak.macro_china_foreign_exchange_gold()
-print(macro_china_foreign_exchange_gold_df)
+macro_china_fx_gold_sina_df = ak.macro_china_fx_gold_sina()
+print(macro_china_fx_gold_sina_df)
 ```
 
 数据示例
@@ -4073,10 +3037,10 @@ print(macro_china_real_estate_df)
 284  2022-07-01   95.26 -0.146751  ... -5.683168 -4.825657 -5.757816
 ```
 
-(macro_china_fx_gold)=
+(macro_china_fx_gold_em)=
 #### 外汇和黄金储备
 
-接口：macro_china_fx_gold
+接口：macro_china_fx_gold_em
 
 目标地址：http://data.eastmoney.com/cjsj/hjwh.html
 
@@ -4107,8 +3071,8 @@ print(macro_china_real_estate_df)
 ```python
 import akshare as ak
 
-macro_china_fx_gold_df = ak.macro_china_fx_gold()
-print(macro_china_fx_gold_df)
+macro_china_fx_gold_em_df = ak.macro_china_fx_gold_em()
+print(macro_china_fx_gold_em_df)
 ```
 
 数据示例
@@ -4128,10 +3092,10 @@ print(macro_china_fx_gold_df)
 174  2022年07月份  1098.39  -3.963383 -3.500171  31040.7100  -4.073655   1.067929
 ```
 
-(macro_china_money_supply)=
+(macro_china_money_supply_em)=
 #### 中国货币供应量
 
-接口：macro_china_money_supply
+接口：macro_china_money_supply_em
 
 目标地址：http://data.eastmoney.com/cjsj/hbgyl.html
 
@@ -4147,26 +3111,26 @@ print(macro_china_fx_gold_df)
 
 输出参数
 
-| 名称                | 类型      | 描述    |
-|-------------------|---------|-------|
-| 月份                | str     | 年度和月份 |
-| 货币和准货币(M2)-数量（亿元） | float64 | -     |
-| 货币和准货币(M2)-同比增长   | float64 | -     |
-| 货币和准货币(M2)-环比增长   | float64 | -     |
-| 货币(M1)-数量（亿元）     | float64 | -     |
-| 货币(M1)-同比增长       | float64 | -     |
-| 货币(M1)-环比增长       | float64 | -     |
-| 流通中的现金(M0)-数量（亿元） | float64 | -     |
-| 流通中的现金(M0)-同比增长   | float64 | -     |
-| 流通中的现金(M0)-环比增长   | float64 | -     |
+| 名称                          | 类型    | 描述       |
+|-------------------------------|---------|------------|
+| 月份                          | str     | 年度和月份 |
+| `货币和准货币(M2)-数量(亿元)` | float64 | -          |
+| `货币和准货币(M2)-同比增长`   | float64 | -          |
+| `货币和准货币(M2)-环比增长`   | float64 | -          |
+| `货币(M1)-数量(亿元)`         | float64 | -          |
+| `货币(M1)-同比增长`           | float64 | -          |
+| `货币(M1)-环比增长`           | float64 | -          |
+| `流通中的现金(M0)-数量(亿元)` | float64 | -          |
+| `流通中的现金(M0)-同比增长`   | float64 | -          |
+| `流通中的现金(M0)-环比增长`   | float64 | -          |
 
 接口示例
 
 ```python
 import akshare as ak
 
-macro_china_money_supply_df = ak.macro_china_money_supply()
-print(macro_china_money_supply_df)
+macro_china_money_supply_em_df = ak.macro_china_money_supply_em()
+print(macro_china_money_supply_em_df)
 ```
 
 数据示例
@@ -4245,474 +3209,6 @@ print(macro_china_stock_market_cap_df)
 176  2008年03月份  14476.47  ...      3357.2290      1186.6000
 177  2008年02月份  14300.84  ...      4123.3050      1385.0400
 178  2008年01月份  14198.16  ...      4330.6970      1424.3500
-```
-
-(macro_china_shibor_all)=
-#### 上海银行业同业拆借报告
-
-接口：macro_china_shibor_all
-
-目标地址：https://datacenter.jin10.com/reportType/dc_shibor
-
-描述：上海银行业同业拆借报告，数据区间从 20170317-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称      | 类型      | 默 描述  |
-|---------|---------|-------|
-| 日期      | str     | -     |
-| O/N-定价  | float64 | -     |
-| O/N-涨跌幅 | float64 | 单位：点 |
-| 1W-定价   | float64 | -     |
-| 1W-涨跌幅  | float64 | 单位：点 |
-| 2W-定价   | float64 | -     |
-| 2W-涨跌幅  | float64 | 单位：点 |
-| 1M-定价   | float64 | -     |
-| 1M-涨跌幅  | float64 | 单位：点 |
-| 3M-定价   | float64 | -     |
-| 3M-涨跌幅  | float64 | 单位：点 |
-| 6M-定价   | float64 | -     |
-| 6M-涨跌幅  | float64 | 单位：点 |
-| 9M-定价   | float64 | -     |
-| 9M-涨跌幅  | float64 | 单位：点 |
-| 1Y-定价   | float64 | -     |
-| 1Y-涨跌幅  | float64 | 单位：点 |
-| ON-定价   | float64 | -     |
-| ON-涨跌幅  | float64 | 单位：点 |
-| 2M-定价   | float64 | -     |
-| 2M-涨跌幅  | float64 | 单位：点 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_shibor_all_df = ak.macro_china_shibor_all()
-print(macro_china_shibor_all_df)
-```
-
-数据示例
-
-```
-              日期  O/N-定价  O/N-涨跌幅   1W-定价  ...   9M-定价  9M-涨跌幅   1Y-定价  1Y-涨跌幅
-0     2015-05-08  1.4430      NaN  2.3340  ...  4.3960     NaN  4.5000     NaN
-1     2017-03-17  2.6330   119.00  2.7250  ...  4.1340  -26.20  4.1246  -37.54
-2     2017-03-20  2.6325    -0.05  2.7471  ...  4.1504    1.64  4.1435    1.89
-3     2017-03-21  2.6477     1.52  2.7680  ...  4.1621    1.17  4.1559    1.24
-4     2017-03-22  2.6507     0.30  2.7910  ...  4.1713    0.92  4.1649    0.90
-          ...     ...      ...     ...  ...     ...     ...     ...     ...
-1753  2024-03-28  1.7340    -3.60  1.9480  ...  2.2380    0.00  2.2670    0.10
-1754  2024-03-29  1.7180    -1.60  1.9670  ...  2.2380    0.00  2.2680    0.10
-1755  2024-04-01  1.7280     1.00  1.8570  ...  2.2350   -0.30  2.2650   -0.30
-1756  2024-04-02  1.7040    -2.40  1.8330  ...  2.2330   -0.20  2.2620   -0.30
-1757  2024-04-03  1.6850    -1.90  1.8210  ...  2.2270   -0.60  2.2560   -0.60
-[1758 rows x 17 columns]
-```
-
-(macro_china_hk_market_info)=
-#### 人民币香港银行同业拆息
-
-接口：macro_china_hk_market_info
-
-目标地址：https://datacenter.jin10.com/reportType/dc_hk_market_info
-
-描述：香港同业拆借报告，数据区间从 20170320-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称      | 类型      | 描述    |
-|---------|---------|-------|
-| 日期      | str     | 日期    |
-| O/N-定价  | float64 | -     |
-| O/N-涨跌幅 | float64 | 单位：点 |
-| 1W-定价   | float64 | -     |
-| 1W-涨跌幅  | float64 | 单位：点 |
-| 2W-定价   | float64 | -     |
-| 2W-涨跌幅  | float64 | 单位：点 |
-| 1M-定价   | float64 | -     |
-| 1M-涨跌幅  | float64 | 单位：点 |
-| 3M-定价   | float64 | -     |
-| 3M-涨跌幅  | float64 | 单位：点 |
-| 6M-定价   | float64 | -     |
-| 6M-涨跌幅  | float64 | 单位：点 |
-| 9M-定价   | float64 | -     |
-| 9M-涨跌幅  | float64 | 单位：点 |
-| 1Y-定价   | float64 | -     |
-| 1Y-涨跌幅  | float64 | 单位：点 |
-| ON-定价   | float64 | -     |
-| ON-涨跌幅  | float64 | 单位：点 |
-| 2M-定价   | float64 | -     |
-| 2M-涨跌幅  | float64 | 单位：点 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_hk_market_info_df = ak.macro_china_hk_market_info()
-print(macro_china_hk_market_info_df)
-```
-
-数据示例
-
-```
-         日期   1W-定价  1W-涨跌幅   2W-定价  ...   ON-定价  ON-涨跌幅   2M-定价  2M-涨跌幅
-0     2017-03-20  3.9428     NaN  4.2417  ...  2.0283     NaN  4.5915     NaN
-1     2017-03-21  3.9094   -3.34  4.1647  ...  2.3883   36.00  4.6113    1.98
-2     2017-03-22  4.3795   47.01  4.5853  ...  2.3100   -7.83  4.8365   22.52
-3     2017-03-23  4.3538   -2.57  4.3930  ...  2.2263   -8.37  4.5410  -29.55
-4     2017-03-24  4.3542    0.03  4.4410  ...  2.2438    1.75  4.6405    9.95
-          ...     ...     ...     ...  ...     ...     ...     ...     ...
-1729  2024-03-27  3.9303   26.59  3.9194  ...  5.9838  170.12  3.7000    7.86
-1730  2024-03-28  4.6167   68.64  4.4297  ...  5.4012  -58.26  3.7000    0.00
-1731  2024-04-02  4.7386   12.20  4.5751  ...  5.1127  -28.85  3.9600   26.00
-1732  2024-04-03  4.7218   -1.68  4.5127  ...  5.0232   -8.96  4.0177    5.77
-1733  2024-04-05  4.4933  -22.85  4.3118  ...  3.1500 -187.32  3.9300   -8.77
-[1734 rows x 17 columns]
-```
-
-### 其他指标
-
-(macro_china_daily_energy)=
-#### 中国日度沿海六大电库存
-
-接口：macro_china_daily_energy
-
-目标地址：https://datacenter.jin10.com/reportType/dc_qihuo_energy_report
-
-描述：中国日度沿海六大电库存数据，数据区间从20160101-至今，不再更新，只能获得历史数据
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称      | 类型      | 描述 |
-|---------|---------|----|
-| 日期      | object  | -  |
-| 沿海六大电库存 | float64 | -  |
-| 日耗      | float64 | -  |
-| 存煤可用天数  | float64 | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_daily_energy_df = ak.macro_china_daily_energy()
-print(macro_china_daily_energy_df)
-```
-
-数据示例
-
-```
-              日期  沿海六大电库存     日耗  存煤可用天数
-0     2016-01-01  1167.60  64.20   18.19
-1     2016-01-02  1162.90  63.40   18.34
-2     2016-01-03  1160.80  62.60   18.54
-3     2016-01-04  1185.30  57.60   20.58
-4     2016-01-05  1150.20  57.20   20.11
-          ...      ...    ...     ...
-1202  2019-05-17  1639.47  61.71   26.56
-1203  2019-05-21  1591.92  62.67   25.40
-1204  2019-05-22  1578.63  59.54   26.51
-1205  2019-05-24  1671.83  60.65   27.56
-1206  2019-06-21  1786.64  66.57   26.84
-[1207 rows x 4 columns]
-```
-
-(macro_china_rmb)=
-#### 人民币汇率中间价报告
-
-接口：macro_china_rmb
-
-目标地址：https://datacenter.jin10.com/reportType/dc_rmb_data
-
-描述：中国人民币汇率中间价报告，数据区间从 20170103-20210513
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称              | 类型      | 描述     |
-|-----------------|---------|--------|
-| 日期              | str     | 日期     |
-| 美元/人民币_中间价      | float64 | -      |
-| 美元/人民币_涨跌幅      | float64 | 单位：点  |
-| 欧元/人民币_中间价      | float64 | -      |
-| 欧元/人民币_涨跌幅      | float64 | 单位：点  |
-| 100日元/人民币_中间价   | float64 | -      |
-| 100日元/人民币_涨跌幅   | float64 | 单位：点对 |
-| 港元/人民币_中间价      | float64 | -      |
-| 港元/人民币_涨跌幅      | float64 | 单位：点  |
-| 英镑/人民币_中间价      | float64 | -      |
-| 英镑/人民币_涨跌幅      | float64 | 单位：点  |
-| 澳元/人民币_中间价      | float64 | -      |
-| 澳元/人民币_涨跌幅      | float64 | 单位：点  |
-| 新西兰元/人民币_中间价    | float64 | -      |
-| 新西兰元/人民币_涨跌幅    | float64 | 单位：点  |
-| 新加坡元/人民币_中间价    | float64 | -      |
-| 新加坡元/人民币_涨跌幅    | float64 | 单位：点  |
-| 瑞郎/人民币_中间价      | float64 | -      |
-| 瑞郎/人民币_涨跌幅      | float64 | 单位：点  |
-| 加元/人民币_中间价      | float64 | -      |
-| 加元/人民币_涨跌幅      | float64 | 单位：点  |
-| 人民币/马来西亚林吉特_中间价 | float64 | -      |
-| 人民币/马来西亚林吉特_涨跌幅 | float64 | 单位：点  |
-| 人民币/俄罗斯卢布_中间价   | float64 | -      |
-| 人民币/俄罗斯卢布_涨跌幅   | float64 | 单位：点  |
-| 人民币/南非兰特_中间价    | float64 | -      |
-| 人民币/南非兰特_涨跌幅    | float64 | 单位：点  |
-| 人民币/韩元_中间价      | float64 | -      |
-| 人民币/韩元_涨跌幅      | float64 | 单位：点  |
-| 人民币/阿联酋迪拉姆_中间价  | float64 | -      |
-| 人民币/阿联酋迪拉姆_涨跌幅  | float64 | 单位：点  |
-| 人民币/沙特里亚尔_中间价   | float64 | -      |
-| 人民币/沙特里亚尔_涨跌幅   | float64 | 单位：点  |
-| 人民币/匈牙利福林_中间价   | float64 | -      |
-| 人民币/匈牙利福林_涨跌幅   | float64 | 单位：点  |
-| 人民币/波兰兹罗提_中间价   | float64 | -      |
-| 人民币/波兰兹罗提_涨跌幅   | float64 | 单位：点  |
-| 人民币/丹麦克朗_中间价    | float64 | -      |
-| 人民币/丹麦克朗_涨跌幅    | float64 | 单位：点  |
-| 人民币/瑞典克朗_中间价    | float64 | -      |
-| 人民币/瑞典克朗_涨跌幅    | float64 | 单位：点  |
-| 人民币/丹麦克朗_中间价    | float64 | -      |
-| 人民币/丹麦克朗_涨跌幅    | float64 | 单位：点  |
-| 人民币/挪威克朗_中间价    | float64 | -      |
-| 人民币/挪威克朗_涨跌幅    | float64 | 单位：点  |
-| 人民币/土耳其里拉_中间价   | float64 | -      |
-| 人民币/土耳其里拉_涨跌幅   | float64 | 单位：点  |
-| 人民币/墨西哥比索_中间价   | float64 | -      |
-| 人民币/墨西哥比索_涨跌幅   | float64 | 单位：点  |
-| 人民币/泰铢_中间价      | float64 | -      |
-| 人民币/泰铢_涨跌幅      | float64 | 单位：点  |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_rmb_df = ak.macro_china_rmb()
-print(macro_china_rmb_df)
-```
-
-数据示例
-
-```
-     日期  美元/人民币_中间价  美元/人民币_涨跌幅  ...  人民币/墨西哥比索_涨跌幅  人民币/泰铢_定价  人民币/泰铢_涨跌幅
-0    2018-02-06      6.3072         0.0  ...            0.0     5.0191         0.0
-1    2018-02-07      6.2882      -190.0  ...         -184.0     5.0178       -13.0
-2    2018-02-08      6.2822       -60.0  ...          286.0     5.0429       251.0
-3    2018-02-09      6.3194       372.0  ...          -64.0     5.0406       -23.0
-4    2018-02-12      6.3001      -193.0  ...         -146.0     5.0310       -96.0
-..          ...         ...         ...  ...            ...        ...         ...
-786  2021-05-07      6.4678      -217.0  ...         -118.0     4.8283       310.0
-787  2021-05-10      6.4425      -253.0  ...         -171.0     4.8333        50.0
-788  2021-05-11      6.4254      -171.0  ...           85.0     4.8434       101.0
-789  2021-05-12      6.4258         4.0  ...           65.0     4.8503        69.0
-790  2021-05-13      6.4612       354.0  ...          107.0     4.8427       -76.0
-```
-
-(macro_china_market_margin_sz)=
-#### 深圳融资融券报告
-
-接口：macro_china_market_margin_sz
-
-目标地址：https://datacenter.jin10.com/reportType/dc_market_margin_sz
-
-描述：深圳融资融券报告，数据区间从 20100331-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称 | 类型 | 描述 |
-|----|----|----|
-| -  | -  | -  |
-
-输出参数
-
-| 名称     | 类型      | 描述      |
-|--------|---------|---------|
-| 日期     | object  | -       |
-| 融资买入额  | float64 | 注意单位：元 |
-| 融资余额   | float64 | 注意单位：元 |
-| 融券卖出量  | float64 | 注意单位：股 |
-| 融券余量   | float64 | 注意单位：股 |
-| 融券余额   | float64 | 注意单位：元 |
-| 融资融券余额 | float64 | 注意单位：元 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_market_margin_sz_df = ak.macro_china_market_margin_sz()
-print(macro_china_market_margin_sz_df)
-```
-
-数据示例
-
-```
-         日期       融资买入额  ...          融券余额        融资融券余额
-0     2010-03-31  6.845690e+05  ...  7.089500e+04  7.416910e+05
-1     2010-04-08  6.713260e+06  ...  5.602300e+04  1.452378e+07
-2     2010-04-09  9.357095e+06  ...  1.083620e+05  1.984136e+07
-3     2010-04-12  1.040656e+07  ...  8.100000e+03  2.482113e+07
-4     2010-04-15  1.660717e+07  ...  9.767600e+04  4.807796e+07
-          ...           ...  ...           ...           ...
-3374  2024-03-27  3.589356e+10  ...  1.500044e+10  7.222717e+11
-3375  2024-03-28  4.240178e+10  ...  1.527372e+10  7.247246e+11
-3376  2024-03-29  3.843272e+10  ...  1.540008e+10  7.220648e+11
-3377  2024-04-01  5.034045e+10  ...  1.579884e+10  7.264701e+11
-3378  2024-04-02  4.460770e+10  ...  1.577416e+10  7.271902e+11
-[3379 rows x 7 columns]
-```
-
-(macro_china_market_margin_sh)=
-#### 上海融资融券报告
-
-接口：macro_china_market_margin_sh
-
-目标地址：https://datacenter.jin10.com/reportType/dc_market_margin_sse
-
-描述：上海融资融券报告，数据区间从 20100331-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称     | 类型     | 描述     |
-|--------|--------|--------|
-| 日期     | object | 日期     |
-| 融资余额   | int64  | 注意单位：元 |
-| 融资买入额  | int64  | 注意单位：元 |
-| 融券余量   | int64  | 注意单位：股 |
-| 融券余额   | int64  | 注意单位：元 |
-| 融券卖出量  | int64  | 注意单位：股 |
-| 融资融券余额 | int64  | 注意单位：元 |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_market_margin_sh_df = ak.macro_china_market_margin_sh()
-print(macro_china_market_margin_sh_df)
-```
-
-数据示例
-
-```
-       日期        融资买入额  ...         融券余额        融资融券余额
-0     2010-03-31      5866316  ...        24142       5848955
-1     2010-04-01      1054024  ...        17325       6859439
-2     2010-04-02       207516  ...        11929       6774710
-3     2010-04-06      3329461  ...        10267      10101510
-4     2010-04-07     15141395  ...        38418      25125244
-          ...          ...  ...          ...           ...
-3352  2024-01-18  31033922602  ...  43743457679  862765876243
-3353  2024-01-19  21406253320  ...  43641546854  859359188408
-3354  2024-01-22  25940316396  ...  42027262985  851323826307
-3355  2024-01-23  24325476838  ...  42650470550  849682914607
-3356  2024-01-24  30879941897  ...  43796442043  849741276211
-[3357 rows x 7 columns]
-```
-
-(macro_china_au_report)=
-#### 上海黄金交易所报告
-
-接口：macro_china_au_report
-
-目标地址：https://datacenter.jin10.com/reportType/dc_sge_report
-
-描述：上海黄金交易所报告，数据区间从 20140905-至今
-
-限量：单次返回所有历史数据
-
-输入参数
-
-| 名称  | 类型  | 描述  |
-|-----|-----|-----|
-| -   | -   | -   |
-
-输出参数
-
-| 名称    | 类型      | 描述  |
-|-------|---------|-----|
-| 日期    | object  | -   |
-| 商品    | str     | -   |
-| 开盘价   | float64 | -   |
-| 最高价   | float64 | -   |
-| 最低价   | float64 | -   |
-| 收盘价   | float64 | -   |
-| 涨跌    | float64 | -   |
-| 涨跌幅   | float64 | -   |
-| 加权平均价 | float64 | -   |
-| 成交量   | float64 | -   |
-| 成交金额  | float64 | -   |
-| 持仓量   | float64 | -   |
-| 交收方向  | str     | -   |
-| 交收量   | float64 | -   |
-
-接口示例
-
-```python
-import akshare as ak
-
-macro_china_au_report_df = ak.macro_china_au_report()
-print(macro_china_au_report_df)
-```
-
-数据示例
-
-```
-               日期        商品      开盘价  ...        持仓量   交收方向      交收量
-0      2014-09-05    Pt9995   293.50  ...        NaN             NaN
-1      2014-09-05   Ag(T+D)  4159.00  ...  5252236.0   空支付多      NaN
-2      2014-09-05   Ag99.99  4218.00  ...      322.0             NaN
-3      2014-09-05   Au(T+D)   250.52  ...   144574.0   多支付空  11848.0
-4      2014-09-05  mAu(T+D)   250.87  ...   130808.0   多支付空  23644.0
-           ...       ...      ...  ...        ...    ...      ...
-24389  2023-03-23  NYAuTN12   437.60  ...    28328.0             NaN
-24390  2023-03-23    PGC30g   444.00  ...        NaN             NaN
-24391  2023-03-23   Pt99.95   227.20  ...        NaN             NaN
-24392  2023-03-23   Au99.99   434.00  ...        NaN             NaN
-24393  2023-03-23   Ag(T+D)  5108.00  ...  4965526.0  空支付给多  17670.0
 ```
 
 ### 国家统计局通用接口
@@ -4820,10 +3316,10 @@ region_income_df
 
 ### 金融市场
 
-(macro_stock_finance)=
+(macro_china_stock_financing_ths)=
 #### 股票筹资
 
-接口：macro_stock_finance
+接口：macro_china_stock_financing_ths
 
 目标地址：https://data.10jqka.com.cn/macro/finance/
 
@@ -4852,8 +3348,8 @@ region_income_df
 ```python
 import akshare as ak
 
-macro_stock_finance_df = ak.macro_stock_finance()
-print(macro_stock_finance_df)
+macro_china_stock_financing_ths_df = ak.macro_china_stock_financing_ths()
+print(macro_china_stock_financing_ths_df)
 ```
 
 数据示例
@@ -4892,10 +3388,10 @@ print(macro_stock_finance_df)
 29  2025-10   313.78  112.92   200.86     NaN
 ```
 
-(macro_rmb_loan)=
+(macro_china_rmb_loan_ths)=
 #### 新增人民币贷款
 
-接口：macro_rmb_loan
+接口：macro_china_rmb_loan_ths
 
 目标地址：https://data.10jqka.com.cn/macro/loan/
 
@@ -4925,8 +3421,8 @@ print(macro_stock_finance_df)
 ```python
 import akshare as ak
 
-macro_rmb_loan_df = ak.macro_rmb_loan()
-print(macro_rmb_loan_df)
+macro_china_rmb_loan_ths_df = ak.macro_china_rmb_loan_ths()
+print(macro_china_rmb_loan_ths_df)
 ```
 
 数据示例
@@ -4965,10 +3461,10 @@ print(macro_rmb_loan_df)
 29  2025-09     12900.0    -18.87%    118.64%  2703902.22      6.62%
 ```
 
-(macro_rmb_deposit)=
+(macro_china_rmb_deposit_ths)=
 #### 人民币存款余额
 
-接口：macro_rmb_deposit
+接口：macro_china_rmb_deposit_ths
 
 目标地址：https://data.10jqka.com.cn/macro/rmb/
 
@@ -5005,8 +3501,8 @@ print(macro_rmb_loan_df)
 ```python
 import akshare as ak
 
-macro_rmb_deposit_df = ak.macro_rmb_deposit()
-print(macro_rmb_deposit_df)
+macro_china_rmb_deposit_ths_df = ak.macro_china_rmb_deposit_ths()
+print(macro_china_rmb_deposit_ths_df)
 ```
 
 数据示例
@@ -5044,4 +3540,748 @@ print(macro_rmb_deposit_df)
 28  2025-08  3227265.78   8.61%  ...  78348.39     16.00%     2.48%
 29  2025-09  3249387.56   8.00%  ...  69906.51      7.24%   -10.77%
 [30 rows x 13 columns]
+```
+
+## 财新指数
+
+(macro_china_pmi_composite_cx)=
+### 综合 PMI
+
+接口：macro_china_pmi_composite_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新数据-财新指数-标普中国 PMI（原财新中国 PMI，2025 年 7 月起更名）-综合 PMI
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称    | 类型      | 描述  |
+|-------|---------|-----|
+| 日期    | object  | -   |
+| 综合PMI | float64 | -   |
+| 变化值   | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_pmi_composite_cx_df = ak.macro_china_pmi_composite_cx()
+print(macro_china_pmi_composite_cx_df)
+```
+
+数据示例
+
+```
+             日期  综合PMI  变化值
+0    2014-04-30   49.5  NaN
+1    2014-05-31   50.2  0.7
+2    2014-06-30   52.4  2.2
+3    2014-07-31   51.6 -0.8
+4    2014-08-31   52.8  1.2
+..          ...    ...  ...
+146  2026-06-30   53.6 -0.4
+147  2026-07-31   50.8 -2.8
+148  2026-08-31   52.1  1.3
+149  2026-09-30   52.4  0.3
+150  2026-10-31   52.0 -0.4
+
+[151 rows x 3 columns]
+```
+
+(macro_china_pmi_manufacturing_cx)=
+### 制造业 PMI
+
+接口：macro_china_pmi_manufacturing_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新数据-财新指数-标普中国 PMI（原财新中国 PMI，2025 年 7 月起更名）-制造业 PMI
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述  |
+|--------|---------|-----|
+| 日期     | object  | -   |
+| 制造业PMI | float64 | -   |
+| 变化值    | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_pmi_manufacturing_cx_df = ak.macro_china_pmi_manufacturing_cx()
+print(macro_china_pmi_manufacturing_cx_df)
+```
+
+数据示例
+
+```
+             日期  制造业PMI  变化值
+0    2014-04-30    48.1  NaN
+1    2014-05-31    49.4  1.3
+2    2014-06-30    50.7  1.3
+3    2014-07-31    51.7  1.0
+4    2014-08-31    50.2 -1.5
+..          ...     ...  ...
+146  2026-06-30    51.7 -0.1
+147  2026-07-31    50.9 -0.8
+148  2026-08-31    51.5  0.6
+149  2026-09-30    52.1  0.6
+150  2026-10-31    52.0 -0.1
+
+[151 rows x 3 columns]
+```
+
+(macro_china_pmi_services_cx)=
+### 服务业 PMI
+
+接口：macro_china_pmi_services_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新数据-财新指数-标普中国 PMI（原财新中国 PMI，2025 年 7 月起更名）-服务业 PMI
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述  |
+|--------|---------|-----|
+| 日期     | object  | -   |
+| 服务业PMI | float64 | -   |
+| 变化值    | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_pmi_services_cx_df = ak.macro_china_pmi_services_cx()
+print(macro_china_pmi_services_cx_df)
+```
+
+数据示例
+
+```
+             日期  服务业PMI  变化值
+0    2014-04-30    51.4  NaN
+1    2014-05-31    50.7 -0.7
+2    2014-06-30    53.1  2.4
+3    2014-07-31    50.0 -3.1
+4    2014-08-31    54.1  4.1
+..          ...     ...  ...
+146  2026-06-30    54.1 -0.3
+147  2026-07-31    50.4 -3.7
+148  2026-08-31    51.4  1.0
+149  2026-09-30    51.6  0.2
+150  2026-10-31    50.8 -0.8
+
+[151 rows x 3 columns]
+```
+
+(macro_china_nei_cx)=
+### 中国新经济指数
+
+接口：macro_china_nei_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-中国新经济指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称      | 类型      | 描述  |
+|---------|---------|-----|
+| 日期      | object  | -   |
+| 中国新经济指数 | float64 | -   |
+| 变化值     | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_nei_cx_df = ak.macro_china_nei_cx()
+print(macro_china_nei_cx_df)
+```
+
+数据示例
+
+```
+             日期    中国新经济指数       变化值
+0    2015-10-01  31.368435       NaN
+1    2015-11-01  31.914898  0.546463
+2    2015-12-01  31.431444 -0.483454
+3    2016-01-01  32.977246  1.545802
+4    2016-02-01  32.000000 -0.977246
+..          ...        ...       ...
+128  2026-06-01  34.141381  1.776318
+129  2026-07-01  33.798889 -0.342492
+130  2026-08-01  34.986653  1.187764
+131  2026-09-01  34.071831 -0.914822
+132  2026-10-01  35.437117  1.365286
+
+[133 rows x 3 columns]
+```
+
+(macro_china_li_cx)=
+### 劳动力投入指数
+
+接口：macro_china_li_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-劳动力投入指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称      | 类型      | 描述  |
+|---------|---------|-----|
+| 日期      | object  | -   |
+| 劳动力投入指数 | float64 | -   |
+| 变化值     | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_li_cx_df = ak.macro_china_li_cx()
+print(macro_china_li_cx_df)
+```
+
+数据示例
+
+```
+             日期    劳动力投入指数        变化值
+0    2015-08-01  29.741385        NaN
+1    2015-09-01  28.091280  -1.650105
+2    2015-10-01  42.663765  14.572485
+3    2015-11-01  32.824430  -9.839335
+4    2015-12-01  38.791985   5.967555
+..          ...        ...        ...
+130  2026-06-01  21.172904   0.926370
+131  2026-07-01  22.893857   1.720953
+132  2026-08-01  24.530783   1.636926
+133  2026-09-01  23.819099  -0.711684
+134  2026-10-01  24.714362   0.895263
+
+[135 rows x 3 columns]
+```
+
+(macro_china_ci_cx)=
+### 资本投入指数
+
+接口：macro_china_ci_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-资本投入指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述  |
+|--------|---------|-----|
+| 日期     | object  | -   |
+| 资本投入指数 | float64 | -   |
+| 变化值    | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_ci_cx_df = ak.macro_china_ci_cx()
+print(macro_china_ci_cx_df)
+```
+
+数据示例
+
+```
+             日期     资本投入指数        变化值
+0    2015-08-01  31.994724        NaN
+1    2015-09-01  34.098210   2.103486
+2    2015-10-01  22.844344 -11.253866
+3    2015-11-01  35.136466  12.292122
+4    2015-12-01  28.143112  -6.993354
+..          ...        ...        ...
+130  2026-06-01  49.475890   2.436093
+131  2026-07-01  46.835143  -2.640747
+132  2026-08-01  48.162851   1.327708
+133  2026-09-01  47.369081  -0.793770
+134  2026-10-01  47.901239   0.532158
+
+[135 rows x 3 columns]
+```
+
+(macro_china_ti_cx)=
+### 科技投入指数
+
+接口：macro_china_ti_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-科技投入指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述  |
+|--------|---------|-----|
+| 日期     | object  | -   |
+| 科技投入指数 | float64 | -   |
+| 变化值    | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_ti_cx_df = ak.macro_china_ti_cx()
+print(macro_china_ti_cx_df)
+```
+
+数据示例
+
+```
+             日期     科技投入指数       变化值
+0    2015-08-01  27.562400       NaN
+1    2015-09-01  23.012985 -4.549415
+2    2015-10-01  25.229635  2.216650
+3    2015-11-01  25.949450  0.719815
+4    2015-12-01  24.258245 -1.691205
+..          ...        ...       ...
+130  2026-06-01  33.422632  2.212550
+131  2026-07-01  32.996183 -0.426449
+132  2026-08-01  33.269366  0.273183
+133  2026-09-01  31.860050 -1.409316
+134  2026-10-01  35.143753  3.283703
+
+[135 rows x 3 columns]
+```
+
+(macro_china_neaw_cx)=
+### 新经济行业入职平均工资水平
+
+接口：macro_china_neaw_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-新经济行业入职平均工资水平
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称            | 类型      | 描述  |
+|---------------|---------|-----|
+| 日期            | object  | -   |
+| 新经济行业入职平均工资水平 | float64 | -   |
+| 变化值           | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_neaw_cx_df = ak.macro_china_neaw_cx()
+print(macro_china_neaw_cx_df)
+```
+
+数据示例
+
+```
+             日期  新经济行业入职平均工资水平       变化值
+0    2015-08-01      7409.0000       NaN
+1    2015-09-01      7307.0000 -102.0000
+2    2015-10-01      7367.0000   60.0000
+3    2015-11-01      7298.0000  -69.0000
+4    2015-12-01      7494.0000  196.0000
+..          ...            ...       ...
+130  2026-06-01     13114.2543 -238.5242
+131  2026-07-01     13579.7627  465.5084
+132  2026-08-01     13386.0926 -193.6701
+133  2026-09-01     13324.8454  -61.2472
+134  2026-10-01     13948.8296  623.9842
+
+[135 rows x 3 columns]
+```
+
+(macro_china_awpr_cx)=
+### 新经济入职工资溢价水平
+
+接口：macro_china_awpr_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-新经济入职工资溢价水平
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称          | 类型      | 描述  |
+|-------------|---------|-----|
+| 日期          | object  | -   |
+| 新经济入职工资溢价水平 | float64 | -   |
+| 变化值         | float64 | 与上期的差值，首期为空 |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_awpr_cx_df = ak.macro_china_awpr_cx()
+print(macro_china_awpr_cx_df)
+```
+
+数据示例
+
+```
+             日期  新经济入职工资溢价水平       变化值
+0    2015-08-01   106.858500       NaN
+1    2015-09-01   109.196100  2.337600
+2    2015-10-01   108.008300 -1.187800
+3    2015-11-01   106.994600 -1.013700
+4    2015-12-01   104.243100 -2.751500
+..          ...          ...       ...
+130  2026-06-01   103.294077 -3.091314
+131  2026-07-01   102.555662 -0.738415
+132  2026-08-01   103.043028  0.487366
+133  2026-09-01   102.476854 -0.566174
+134  2026-10-01   103.875737  1.398883
+
+[135 rows x 3 columns]
+```
+
+(macro_china_cci_cx)=
+### 大宗商品指数
+
+接口：macro_china_cci_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-大宗商品指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述  |
+|--------|---------|-----|
+| 日期     | object  | -   |
+| 大宗商品指数 | float64 | -   |
+| 变化值    | float64 | 相对上一交易日的涨跌幅，首日为空；注意单位：% |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_cci_cx_df = ak.macro_china_cci_cx()
+print(macro_china_cci_cx_df)
+```
+
+数据示例
+
+```
+              日期      大宗商品指数       变化值
+0     2009-01-09  100.000000       NaN
+1     2009-01-12  101.643734  1.643734
+2     2009-01-13   98.992944 -2.607923
+3     2009-01-14  100.396208  1.417539
+4     2009-01-15  100.151055 -0.244186
+...          ...         ...       ...
+4321  2026-10-29  377.294829 -0.385468
+4322  2026-10-30  377.974843  0.180234
+4323  2026-11-02  375.652388 -0.614447
+4324  2026-11-03  370.319728 -1.419573
+4325  2026-11-04  367.488074 -0.764651
+
+[4326 rows x 3 columns]
+```
+
+(macro_china_qli_cx)=
+### 高质量因子
+
+接口：macro_china_qli_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-高质量因子
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称      | 类型      | 描述      |
+|---------|---------|---------|
+| 日期      | object  | -       |
+| 高质量因子指数 | float64 | -       |
+| 变化幅度    | float64 | 相对上一交易日的涨跌幅，首日为空；注意单位：% |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_qli_cx_df = ak.macro_china_qli_cx()
+print(macro_china_qli_cx_df)
+```
+
+数据示例
+
+```
+              日期     高质量因子指数      变化幅度
+0     2018-05-02  100.015000       NaN
+1     2018-05-03  100.336541  0.321493
+2     2018-05-04  101.048384  0.709455
+3     2018-05-07  101.663083  0.608321
+4     2018-05-08  103.734574  2.037604
+...          ...         ...       ...
+2061  2026-10-29  156.468447 -0.776145
+2062  2026-10-30  155.335579 -0.724023
+2063  2026-11-02  156.504289  0.752378
+2064  2026-11-03  157.223999  0.459866
+2065  2026-11-04  160.119987  1.841950
+
+[2066 rows x 3 columns]
+```
+
+(macro_china_ai_cx)=
+### AI策略指数
+
+接口：macro_china_ai_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-AI策略指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述      |
+|--------|---------|---------|
+| 日期     | object  | -       |
+| AI策略指数 | float64 | -       |
+| 变化幅度   | float64 | 相对上一交易日的涨跌幅，首日为空；注意单位：% |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_ai_cx_df = ak.macro_china_ai_cx()
+print(macro_china_ai_cx_df)
+```
+
+数据示例
+
+```
+              日期      AI策略指数      变化幅度
+0     2020-12-31  100.002000       NaN
+1     2021-01-04  102.925670  2.923612
+2     2021-01-05  105.666833  2.663245
+3     2021-01-06  106.429747  0.721999
+4     2021-01-07  108.591207  2.030880
+...          ...         ...       ...
+1409  2026-10-29  179.667473 -0.145267
+1410  2026-10-30  179.112771 -0.308738
+1411  2026-11-02  180.523584  0.787667
+1412  2026-11-03  182.294248  0.980849
+1413  2026-11-04  184.111883  0.997089
+
+[1414 rows x 3 columns]
+```
+
+(macro_china_bei_cx)=
+### 基石经济指数
+
+接口：macro_china_bei_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-基石经济指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型      | 描述      |
+|--------|---------|---------|
+| 日期     | object  | -       |
+| 基石经济指数 | float64 | -       |
+| 变化幅度   | float64 | 相对上一交易日的涨跌幅，首日为空；注意单位：% |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_bei_cx_df = ak.macro_china_bei_cx()
+print(macro_china_bei_cx_df)
+```
+
+数据示例
+
+```
+              日期      基石经济指数      变化幅度
+0     2016-12-23   8305.0994       NaN
+1     2016-12-26   8337.3924  0.388833
+2     2016-12-27   8337.7003  0.003693
+3     2016-12-28   8298.5135 -0.469995
+4     2016-12-29   8287.3093 -0.135015
+...          ...         ...       ...
+2388  2026-10-29  11447.4772  0.858754
+2389  2026-10-30  11479.4655  0.279435
+2390  2026-11-02  11563.3171  0.730449
+2391  2026-11-03  11653.8815  0.783204
+2392  2026-11-04  11610.3106 -0.373875
+
+[2393 rows x 3 columns]
+```
+
+(macro_china_neei_cx)=
+### 新动能指数
+
+接口：macro_china_neei_cx
+
+目标地址：https://yun.ccxe.com.cn/dataindices/indices
+
+描述：财新指数-新动能指数
+
+限量：该接口返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称    | 类型      | 描述      |
+|-------|---------|---------|
+| 日期    | object  | -       |
+| 新动能指数 | float64 | -       |
+| 变化幅度  | float64 | 相对上一交易日的涨跌幅，首日为空；注意单位：% |
+
+接口示例
+
+```python
+import akshare as ak
+
+macro_china_neei_cx_df = ak.macro_china_neei_cx()
+print(macro_china_neei_cx_df)
+```
+
+数据示例
+
+```
+              日期      新动能指数      变化幅度
+0     2016-12-23  1765.1891       NaN
+1     2016-12-26  1774.9991  0.555748
+2     2016-12-27  1772.3542 -0.149009
+3     2016-12-28  1763.1154 -0.521273
+4     2016-12-29  1759.0288 -0.231783
+...          ...        ...       ...
+2388  2026-10-29  1965.0139 -2.047521
+2389  2026-10-30  1915.0589 -2.542221
+2390  2026-11-02  1964.1842  2.565211
+2391  2026-11-03  1953.7153 -0.532990
+2392  2026-11-04  2034.1467  4.116843
+
+[2393 rows x 3 columns]
 ```

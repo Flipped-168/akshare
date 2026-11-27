@@ -11,17 +11,18 @@ https://datacenter.jin10.com/market
 """
 
 import time
-from typing import Dict
 
 import pandas as pd
-import requests
+
+from akshare.utils import http
 
 
-def stock_js_weibo_nlp_time() -> Dict:
+def alternative_weibo_stock_time_js() -> pd.DataFrame:
     """
+    金十数据-微博舆情报告-可选的时间段
     https://datacenter.jin10.com/market
-    :return: 特定时间表示的字典
-    :rtype: dict
+    :return: 时间段的代码与名称
+    :rtype: pandas.DataFrame
     """
     url = "https://datacenter-api.jin10.com/weibo/config"
     payload = {"_": int(time.time() * 1000)}
@@ -42,11 +43,14 @@ def stock_js_weibo_nlp_time() -> Dict:
         "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
     }
 
-    r = requests.get(url, headers=headers, data=payload)
-    return r.json()["data"]["timescale"]
+    r = http.get(url, headers=headers, data=payload)
+    data_dict = r.json()["data"]["timescale"]
+    return pd.DataFrame(
+        {"代码": list(data_dict.keys()), "名称": list(data_dict.values())}
+    )
 
 
-def stock_js_weibo_report(time_period: str = "CNHOUR12") -> pd.DataFrame:
+def alternative_weibo_stock_report_js(time_period: str = "CNHOUR12") -> pd.DataFrame:
     """
     金十数据中心-实时监控-微博舆情报告
     https://datacenter.jin10.com/market
@@ -74,15 +78,15 @@ def stock_js_weibo_report(time_period: str = "CNHOUR12") -> pd.DataFrame:
         "accept-language": "zh-CN,zh;q=0.9,en;q=0.8",
     }
 
-    r = requests.get(url, params=payload, headers=headers)
+    r = http.get(url, params=payload, headers=headers)
     temp_df = pd.DataFrame(r.json()["data"])
     temp_df["rate"] = pd.to_numeric(temp_df["rate"])
     return temp_df
 
 
 if __name__ == "__main__":
-    stock_js_weibo_nlp_time_map = stock_js_weibo_nlp_time()
+    stock_js_weibo_nlp_time_map = alternative_weibo_stock_time_js()
     print(stock_js_weibo_nlp_time_map)
 
-    get_news_df = stock_js_weibo_report(time_period="CNHOUR6")
+    get_news_df = alternative_weibo_stock_report_js(time_period="CNHOUR6")
     print(get_news_df)

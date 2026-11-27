@@ -16,9 +16,9 @@ https://data.10jqka.com.cn/funds/ddzz/#refCountId=data_55f13c2c_254
 from io import StringIO
 
 import pandas as pd
-import requests
 from bs4 import BeautifulSoup
 import py_mini_racer
+from akshare.utils import http
 from akshare.utils.tqdm import get_tqdm
 
 from akshare.datasets import get_ths_js
@@ -56,7 +56,7 @@ def _check_ths_fund_flow_symbol(symbol: str) -> None:
         )
 
 
-def stock_fund_flow_individual(symbol: str = "即时") -> pd.DataFrame:
+def stock_fund_flow_individual_ths(symbol: str = "即时") -> pd.DataFrame:
     """
     同花顺-数据中心-资金流向-个股资金流
     https://data.10jqka.com.cn/funds/ggzjl/#refCountId=data_55f13c2c_254
@@ -86,7 +86,7 @@ def stock_fund_flow_individual(symbol: str = "即时") -> pd.DataFrame:
         "X-Requested-With": "XMLHttpRequest",
     }
     url = "http://data.10jqka.com.cn/funds/ggzjl/field/code/order/desc/ajax/1/free/1/"
-    r = requests.get(url, headers=headers)
+    r = http.get(url, headers=headers)
     soup = BeautifulSoup(r.text, features="lxml")
     raw_page = soup.find(name="span", attrs={"class": "page_info"}).text
     page_num = raw_page.split("/")[1]
@@ -121,40 +121,59 @@ def stock_fund_flow_individual(symbol: str = "即时") -> pd.DataFrame:
             "Chrome/90.0.4430.85 Safari/537.36",
             "X-Requested-With": "XMLHttpRequest",
         }
-        r = requests.get(url.format(page), headers=headers)
+        r = http.get(url.format(page), headers=headers)
         temp_df = pd.read_html(StringIO(r.text))[0]
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
     del big_df["序号"]
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = range(1, len(big_df) + 1)
     if symbol == "即时":
-        big_df.columns = [
-            "序号",
-            "股票代码",
-            "股票简称",
-            "最新价",
-            "涨跌幅",
-            "换手率",
-            "流入资金",
-            "流出资金",
-            "净额",
-            "成交额",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "流入资金(元)": "流入资金",
+                "流出资金(元)": "流出资金",
+                "净额(元)": "净额",
+                "成交额(元)": "成交额",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "股票代码",
+                "股票简称",
+                "最新价",
+                "涨跌幅",
+                "换手率",
+                "流入资金",
+                "流出资金",
+                "净额",
+                "成交额",
+            ]
         ]
     else:
-        big_df.columns = [
-            "序号",
-            "股票代码",
-            "股票简称",
-            "最新价",
-            "阶段涨跌幅",
-            "连续换手率",
-            "资金流入净额",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "资金流入净额(元)": "资金流入净额",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "股票代码",
+                "股票简称",
+                "最新价",
+                "阶段涨跌幅",
+                "连续换手率",
+                "资金流入净额",
+            ]
         ]
     return big_df
 
 
-def stock_fund_flow_concept(symbol: str = "即时") -> pd.DataFrame:
+def stock_fund_flow_concept_ths(symbol: str = "即时") -> pd.DataFrame:
     """
     同花顺-数据中心-资金流向-概念资金流
     https://data.10jqka.com.cn/funds/gnzjl/#refCountId=data_55f13c2c_254
@@ -186,7 +205,7 @@ def stock_fund_flow_concept(symbol: str = "即时") -> pd.DataFrame:
     url = (
         "http://data.10jqka.com.cn/funds/gnzjl/field/tradezdf/order/desc/ajax/1/free/1/"
     )
-    r = requests.get(url, headers=headers)
+    r = http.get(url, headers=headers)
     soup = BeautifulSoup(r.text, features="lxml")
     raw_page = soup.find(name="span", attrs={"class": "page_info"}).text
     page_num = raw_page.split("/")[1]
@@ -221,26 +240,39 @@ def stock_fund_flow_concept(symbol: str = "即时") -> pd.DataFrame:
             "Chrome/90.0.4430.85 Safari/537.36",
             "X-Requested-With": "XMLHttpRequest",
         }
-        r = requests.get(url.format(page), headers=headers)
+        r = http.get(url.format(page), headers=headers)
         temp_df = pd.read_html(StringIO(r.text))[0]
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
     del big_df["序号"]
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = range(1, len(big_df) + 1)
     if symbol == "即时":
-        big_df.columns = [
-            "序号",
-            "行业",
-            "行业指数",
-            "行业-涨跌幅",
-            "流入资金",
-            "流出资金",
-            "净额",
-            "公司家数",
-            "领涨股",
-            "领涨股-涨跌幅",
-            "当前价",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "涨跌幅": "行业-涨跌幅",
+                "流入资金(亿)": "流入资金",
+                "流出资金(亿)": "流出资金",
+                "净额(亿)": "净额",
+                "涨跌幅.1": "领涨股-涨跌幅",
+                "当前价(元)": "当前价",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "行业",
+                "行业指数",
+                "行业-涨跌幅",
+                "流入资金",
+                "流出资金",
+                "净额",
+                "公司家数",
+                "领涨股",
+                "领涨股-涨跌幅",
+                "当前价",
+            ]
         ]
         big_df["行业-涨跌幅"] = big_df["行业-涨跌幅"].str.strip("%")
         big_df["领涨股-涨跌幅"] = big_df["领涨股-涨跌幅"].str.strip("%")
@@ -249,20 +281,30 @@ def stock_fund_flow_concept(symbol: str = "即时") -> pd.DataFrame:
             big_df["领涨股-涨跌幅"], errors="coerce"
         )
     else:
-        big_df.columns = [
-            "序号",
-            "行业",
-            "公司家数",
-            "行业指数",
-            "阶段涨跌幅",
-            "流入资金",
-            "流出资金",
-            "净额",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "流入资金(亿)": "流入资金",
+                "流出资金(亿)": "流出资金",
+                "净额(亿)": "净额",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "行业",
+                "公司家数",
+                "行业指数",
+                "阶段涨跌幅",
+                "流入资金",
+                "流出资金",
+                "净额",
+            ]
         ]
     return big_df
 
 
-def stock_fund_flow_industry(symbol: str = "即时") -> pd.DataFrame:
+def stock_fund_flow_industry_ths(symbol: str = "即时") -> pd.DataFrame:
     """
     同花顺-数据中心-资金流向-行业资金流
     https://data.10jqka.com.cn/funds/hyzjl/#refCountId=data_55f13c2c_254
@@ -294,7 +336,7 @@ def stock_fund_flow_industry(symbol: str = "即时") -> pd.DataFrame:
     url = (
         "http://data.10jqka.com.cn/funds/hyzjl/field/tradezdf/order/desc/ajax/1/free/1/"
     )
-    r = requests.get(url, headers=headers)
+    r = http.get(url, headers=headers)
     soup = BeautifulSoup(r.text, features="lxml")
     raw_page = soup.find(name="span", attrs={"class": "page_info"}).text
     page_num = raw_page.split("/")[1]
@@ -329,26 +371,39 @@ def stock_fund_flow_industry(symbol: str = "即时") -> pd.DataFrame:
             "Chrome/90.0.4430.85 Safari/537.36",
             "X-Requested-With": "XMLHttpRequest",
         }
-        r = requests.get(url.format(page), headers=headers)
+        r = http.get(url.format(page), headers=headers)
         temp_df = pd.read_html(StringIO(r.text))[0]
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
     del big_df["序号"]
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = range(1, len(big_df) + 1)
     if symbol == "即时":
-        big_df.columns = [
-            "序号",
-            "行业",
-            "行业指数",
-            "行业-涨跌幅",
-            "流入资金",
-            "流出资金",
-            "净额",
-            "公司家数",
-            "领涨股",
-            "领涨股-涨跌幅",
-            "当前价",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "涨跌幅": "行业-涨跌幅",
+                "流入资金(亿)": "流入资金",
+                "流出资金(亿)": "流出资金",
+                "净额(亿)": "净额",
+                "涨跌幅.1": "领涨股-涨跌幅",
+                "当前价(元)": "当前价",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "行业",
+                "行业指数",
+                "行业-涨跌幅",
+                "流入资金",
+                "流出资金",
+                "净额",
+                "公司家数",
+                "领涨股",
+                "领涨股-涨跌幅",
+                "当前价",
+            ]
         ]
         big_df["行业-涨跌幅"] = big_df["行业-涨跌幅"].str.strip("%")
         big_df["领涨股-涨跌幅"] = big_df["领涨股-涨跌幅"].str.strip("%")
@@ -357,20 +412,30 @@ def stock_fund_flow_industry(symbol: str = "即时") -> pd.DataFrame:
             big_df["领涨股-涨跌幅"], errors="coerce"
         )
     else:
-        big_df.columns = [
-            "序号",
-            "行业",
-            "公司家数",
-            "行业指数",
-            "阶段涨跌幅",
-            "流入资金",
-            "流出资金",
-            "净额",
+        big_df = big_df.rename(
+            columns={
+                "index": "序号",
+                "流入资金(亿)": "流入资金",
+                "流出资金(亿)": "流出资金",
+                "净额(亿)": "净额",
+            }
+        )
+        big_df = big_df[
+            [
+                "序号",
+                "行业",
+                "公司家数",
+                "行业指数",
+                "阶段涨跌幅",
+                "流入资金",
+                "流出资金",
+                "净额",
+            ]
         ]
     return big_df
 
 
-def stock_fund_flow_big_deal() -> pd.DataFrame:
+def stock_fund_flow_big_deal_ths() -> pd.DataFrame:
     """
     同花顺-数据中心-资金流向-大单追踪
     https://data.10jqka.com.cn/funds/ddzz
@@ -396,7 +461,7 @@ def stock_fund_flow_big_deal() -> pd.DataFrame:
         "X-Requested-With": "XMLHttpRequest",
     }
     url = "http://data.10jqka.com.cn/funds/ddzz/order/desc/ajax/1/free/1/"
-    r = requests.get(url, headers=headers)
+    r = http.get(url, headers=headers)
     soup = BeautifulSoup(r.text, features="lxml")
     raw_page = soup.find(name="span", attrs={"class": "page_info"}).text
     page_num = raw_page.split("/")[1]
@@ -422,7 +487,7 @@ def stock_fund_flow_big_deal() -> pd.DataFrame:
             "Chrome/90.0.4430.85 Safari/537.36",
             "X-Requested-With": "XMLHttpRequest",
         }
-        r = requests.get(url.format(page), headers=headers)
+        r = http.get(url.format(page), headers=headers)
         temp_df = pd.read_html(StringIO(r.text))[0]
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
@@ -444,53 +509,57 @@ def stock_fund_flow_big_deal() -> pd.DataFrame:
 
 if __name__ == "__main__":
     # 同花顺-数据中心-资金流向-个股资金流
-    stock_fund_flow_individual_df = stock_fund_flow_individual(symbol="即时")
-    print(stock_fund_flow_individual_df)
+    stock_fund_flow_individual_ths_df = stock_fund_flow_individual_ths(symbol="即时")
+    print(stock_fund_flow_individual_ths_df)
 
-    stock_fund_flow_individual_df = stock_fund_flow_individual(symbol="3日排行")
-    print(stock_fund_flow_individual_df)
+    stock_fund_flow_individual_ths_df = stock_fund_flow_individual_ths(symbol="3日排行")
+    print(stock_fund_flow_individual_ths_df)
 
-    stock_fund_flow_individual_df = stock_fund_flow_individual(symbol="5日排行")
-    print(stock_fund_flow_individual_df)
+    stock_fund_flow_individual_ths_df = stock_fund_flow_individual_ths(symbol="5日排行")
+    print(stock_fund_flow_individual_ths_df)
 
-    stock_fund_flow_individual_df = stock_fund_flow_individual(symbol="10日排行")
-    print(stock_fund_flow_individual_df)
+    stock_fund_flow_individual_ths_df = stock_fund_flow_individual_ths(
+        symbol="10日排行"
+    )
+    print(stock_fund_flow_individual_ths_df)
 
-    stock_fund_flow_individual_df = stock_fund_flow_individual(symbol="20日排行")
-    print(stock_fund_flow_individual_df)
+    stock_fund_flow_individual_ths_df = stock_fund_flow_individual_ths(
+        symbol="20日排行"
+    )
+    print(stock_fund_flow_individual_ths_df)
 
     # 同花顺-数据中心-资金流向-概念资金流
-    stock_fund_flow_concept_df = stock_fund_flow_concept(symbol="即时")
-    print(stock_fund_flow_concept_df)
+    stock_fund_flow_concept_ths_df = stock_fund_flow_concept_ths(symbol="即时")
+    print(stock_fund_flow_concept_ths_df)
 
-    stock_fund_flow_concept_df = stock_fund_flow_concept(symbol="3日排行")
-    print(stock_fund_flow_concept_df)
+    stock_fund_flow_concept_ths_df = stock_fund_flow_concept_ths(symbol="3日排行")
+    print(stock_fund_flow_concept_ths_df)
 
-    stock_fund_flow_concept_df = stock_fund_flow_concept(symbol="5日排行")
-    print(stock_fund_flow_concept_df)
+    stock_fund_flow_concept_ths_df = stock_fund_flow_concept_ths(symbol="5日排行")
+    print(stock_fund_flow_concept_ths_df)
 
-    stock_fund_flow_concept_df = stock_fund_flow_concept(symbol="10日排行")
-    print(stock_fund_flow_concept_df)
+    stock_fund_flow_concept_ths_df = stock_fund_flow_concept_ths(symbol="10日排行")
+    print(stock_fund_flow_concept_ths_df)
 
-    stock_fund_flow_concept_df = stock_fund_flow_concept(symbol="20日排行")
-    print(stock_fund_flow_concept_df)
+    stock_fund_flow_concept_ths_df = stock_fund_flow_concept_ths(symbol="20日排行")
+    print(stock_fund_flow_concept_ths_df)
 
     # 同花顺-数据中心-资金流向-行业资金流
-    stock_fund_flow_industry_df = stock_fund_flow_industry(symbol="即时")
-    print(stock_fund_flow_industry_df)
+    stock_fund_flow_industry_ths_df = stock_fund_flow_industry_ths(symbol="即时")
+    print(stock_fund_flow_industry_ths_df)
 
-    stock_fund_flow_industry_df = stock_fund_flow_industry(symbol="3日排行")
-    print(stock_fund_flow_industry_df)
+    stock_fund_flow_industry_ths_df = stock_fund_flow_industry_ths(symbol="3日排行")
+    print(stock_fund_flow_industry_ths_df)
 
-    stock_fund_flow_industry_df = stock_fund_flow_industry(symbol="5日排行")
-    print(stock_fund_flow_industry_df)
+    stock_fund_flow_industry_ths_df = stock_fund_flow_industry_ths(symbol="5日排行")
+    print(stock_fund_flow_industry_ths_df)
 
-    stock_fund_flow_industry_df = stock_fund_flow_industry(symbol="10日排行")
-    print(stock_fund_flow_industry_df)
+    stock_fund_flow_industry_ths_df = stock_fund_flow_industry_ths(symbol="10日排行")
+    print(stock_fund_flow_industry_ths_df)
 
-    stock_fund_flow_industry_df = stock_fund_flow_industry(symbol="20日排行")
-    print(stock_fund_flow_industry_df)
+    stock_fund_flow_industry_ths_df = stock_fund_flow_industry_ths(symbol="20日排行")
+    print(stock_fund_flow_industry_ths_df)
 
     # 同花顺-数据中心-资金流向-大单追踪
-    stock_fund_flow_big_deal_df = stock_fund_flow_big_deal()
-    print(stock_fund_flow_big_deal_df)
+    stock_fund_flow_big_deal_ths_df = stock_fund_flow_big_deal_ths()
+    print(stock_fund_flow_big_deal_ths_df)

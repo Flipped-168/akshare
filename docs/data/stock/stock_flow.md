@@ -480,139 +480,6 @@ print(stock_hsgt_fund_min_em_df)
 [371 rows x 5 columns]
 ```
 
-(stock_hsgt_board_rank_em)=
-### 板块排行
-
-接口：stock_hsgt_board_rank_em
-
-目标地址：https://data.eastmoney.com/hsgtcg/bk.html
-
-描述：东方财富网-数据中心-沪深港通持股-板块排行
-
-限量：单次获取指定 symbol 和 indicator 的所有数据
-
-输入参数
-
-| 名称        | 类型  | 描述                                                                                |
-|-----------|-----|-----------------------------------------------------------------------------------|
-| symbol    | str | symbol="北向资金增持行业板块排行"; choice of {"北向资金增持行业板块排行", "北向资金增持概念板块排行", "北向资金增持地域板块排行"} |
-| indicator | str | indicator="今日"; choice of {"今日", "3日", "5日", "10日", "1月", "1季", "1年"}             |
-
-输出参数
-
-| 名称                | 类型      | 描述      |
-|-------------------|---------|---------|
-| 序号                | int64   | -       |
-| 名称                | object  | -       |
-| 最新涨跌幅             | float64 | 注意单位：% |
-| 北向资金今日持股-股票只数     | float64 | -       |
-| 北向资金今日持股-市值       | float64 | 注意单位：元 |
-| 北向资金今日持股-占板块比     | float64 | -       |
-| 北向资金今日持股-占北向资金比   | float64 | -       |
-| 北向资金今日增持估计-股票只数   | float64 | -       |
-| 北向资金今日增持估计-市值     | float64 | 注意单位：元 |
-| 北向资金今日增持估计-市值增幅   | float64 | -       |
-| 北向资金今日增持估计-占板块比   | float64 | -       |
-| 北向资金今日增持估计-占北向资金比 | float64 | -       |
-| 今日增持最大股-市值        | float64 | -       |
-| 今日增持最大股-占股本比      | float64 | -       |
-| 今日减持最大股-占股本比      | float64 | -       |
-| 今日减持最大股-市值        | float64 | -       |
-| 报告时间              | object  | -       |
-
-接口示例
-
-```python
-import akshare as ak
-
-stock_hsgt_board_rank_em_df = ak.stock_hsgt_board_rank_em(symbol="北向资金增持行业板块排行", indicator="今日")
-print(stock_hsgt_board_rank_em_df)
-```
-
-数据示例
-
-```
-    序号   名称  最新涨跌幅  ...  今日减持最大股-市值  今日减持最大股-占总市值比 报告时间
-0    1   软件开发  -3.17  ...        用友网络            指南针  2024-01-11
-1    2  互联网服务  -2.18  ...        东方财富           中科创达  2024-01-11
-2    3   煤炭行业  -0.04  ...        潞安环能           山西焦化  2024-01-11
-3    4   能源金属  -0.98  ...        华友钴业           腾远钴业  2024-01-11
-4    5   汽车整车  -0.98  ...        长安汽车           江淮汽车  2024-01-11
-..  ..    ...    ...  ...         ...            ...         ...
-81  82   美容护理  -1.17  ...         爱美客            爱美客  2024-01-11
-82  83   钢铁行业  -0.54  ...        宝钢股份           常宝股份  2024-01-11
-83  84   酿酒行业  -0.47  ...        贵州茅台           舍得酒业  2024-01-11
-84  85     银行   0.99  ...        农业银行           常熟银行  2024-01-11
-85  86   光伏设备   0.43  ...        隆基绿能           隆基绿能  2024-01-11
-[86 rows x 17 columns]
-```
-
-(stock_hsgt_hold_stock_em)=
-### 个股排行
-
-接口：stock_hsgt_hold_stock_em
-
-目标地址：https://data.eastmoney.com/hsgtcg/list.html
-
-描述：东方财富网-数据中心-沪深港通持股-个股排行
-
-限量：单次获取指定 market 和 indicator 的所有数据
-
-输入参数
-
-| 名称        | 类型  | 描述                                                                                |
-|-----------|-----|-----------------------------------------------------------------------------------|
-| market    | str | market="沪股通"; choice of {"北向", "沪股通", "深股通"}                                      |
-| indicator | str | indicator="沪股通"; choice of {"今日排行", "3日排行", "5日排行", "10日排行", "月排行", "季排行", "年排行"} |
-
-输出参数
-
-| 名称         | 类型      | 描述                            |
-|------------|---------|-------------------------------|
-| 序号         | int32   | -                             |
-| 代码         | str     | -                             |
-| 名称         | object  | -                             |
-| 今日收盘价      | float64 | -                             |
-| 今日涨跌幅      | float64 | 注意单位：%                       |
-| 今日持股-股数    | float64 | 注意单位：万                       |
-| 今日持股-市值    | float64 | 注意单位：万                       |
-| 今日持股-占流通股比 | float64 | 注意单位：%                       |
-| 今日持股-占总股本比 | float64 | 注意单位：%                       |
-| 增持估计-股数    | float64 | 注意单位：万；主要字段名根据 indicator 变化 |
-| 增持估计-市值    | float64 | 注意单位：万；主要字段名根据 indicator 变化 |
-| 增持估计-市值增幅  | str     | 注意单位：%；主要字段名根据 indicator 变化 |
-| 增持估计-占流通股比 | float64 | 注意单位：‰；主要字段名根据 indicator 变化 |
-| 增持估计-占总股本比 | float64 | 注意单位：‰；主要字段名根据 indicator 变化 |
-| 所属板块       | str     | -                             |
-| 日期         | object  | -                             |
-
-接口示例
-
-```python
-import akshare as ak
-
-stock_em_hsgt_hold_stock_df = ak.stock_hsgt_hold_stock_em(market="北向", indicator="今日排行")
-print(stock_em_hsgt_hold_stock_df)
-```
-
-数据示例
-
-```
-        序号   代码   名称    今日收盘价  ...  5日增持估计-占流通股比  5日增持估计-占总股本比  所属板块   日期
-0        1  601127   赛力斯    68.50  ...          5.54          5.54  汽车整车  2024-01-10
-1        2  603259  药明康德    67.62  ...          3.06          2.65  医疗服务  2024-01-10
-2        3  600660  福耀玻璃    38.88  ...          5.03          3.86  玻璃玻纤  2024-01-10
-3        4  600309  万华化学    73.00  ...          1.47          1.47  化学制品  2024-01-10
-4        5  600188  兖矿能源    21.67  ...          3.37          2.04  煤炭行业  2024-01-10
-    ...     ...   ...      ...  ...           ...           ...   ...         ...
-1335  1336  601088  中国神华    33.85  ...         -0.58         -0.48  煤炭行业  2024-01-10
-1336  1337  601012  隆基绿能    22.23  ...         -2.44         -2.44  光伏设备  2024-01-10
-1337  1338  601899  紫金矿业    12.28  ...         -1.61         -1.26   贵金属  2024-01-10
-1338  1339  601318  中国平安    37.82  ...         -1.15         -0.68    保险  2024-01-10
-1339  1340  600519  贵州茅台  1641.50  ...         -0.43         -0.43  酿酒行业  2024-01-10
-[1340 rows x 16 columns]
-```
-
 (stock_hsgt_stock_statistics_em)=
 ### 每日个股统计
 
@@ -622,15 +489,15 @@ print(stock_em_hsgt_hold_stock_df)
 
 描述：东方财富网-数据中心-沪深港通-沪深港通持股-每日个股统计
 
-限量：单次获取指定 market 的 start_date 和 end_date 之间的所有数据，该接口只能获取近期的数据
+限量：单次获取指定 market 的 start_date 和 end_date 之间的所有数据，该接口只能获取近期的数据；北向资金自 2024-08-19 起不再披露每日持股，北向、沪股通、深股通的报表已停止服务，调用时抛出 APIError，目前只有南向持股可用
 
 输入参数
 
 | 名称         | 类型  | 描述                                                          |
 |------------|-----|-------------------------------------------------------------|
-| symbol     | str | symbol="北向持股"; choice of {"北向持股", "沪股通持股", "深股通持股", "南向持股"} |
-| start_date | str | start_date="20210601"；此处指定近期交易日                            |
-| end_date   | str | end_date="20210608"；此处指定近期交易日                              |
+| symbol     | str | symbol="南向持股"; choice of {"南向持股", "北向持股", "沪股通持股", "深股通持股"} |
+| start_date | str | start_date="20261112"；此处指定近期交易日                            |
+| end_date   | str | end_date="20261112"；此处指定近期交易日                              |
 
 输出参数
 
@@ -653,25 +520,26 @@ print(stock_em_hsgt_hold_stock_df)
 ```python
 import akshare as ak
 
-stock_hsgt_stock_statistics_em_df = ak.stock_hsgt_stock_statistics_em(symbol="北向持股", start_date="20211027", end_date="20211027")
+stock_hsgt_stock_statistics_em_df = ak.stock_hsgt_stock_statistics_em(symbol="南向持股", start_date="20261112", end_date="20261112")
 print(stock_hsgt_stock_statistics_em_df)
 ```
 
 数据示例
 
 ```
-      持股日期    股票代码  股票简称  ...     持股市值变化-1日     持股市值变化-5日   持股市值变化-10日
-0     2021-10-27  603327  福蓉科技  ... -1.876431e+05 -7.623525e+04 -1.999411e+06
-1     2021-10-27  605199   葫芦娃  ... -1.408119e+06 -8.786002e+05 -8.750511e+05
-2     2021-10-27  605136  丽人丽妆  ... -4.739965e+05 -4.834552e+05 -2.335740e+06
-3     2021-10-27  300396  迪瑞医疗  ... -2.088927e+05 -7.029425e+05 -8.044508e+05
-4     2021-10-27  603598  引力传媒  ...  1.090273e+05 -4.007397e+06 -6.420819e+06
-          ...     ...   ...  ...           ...           ...           ...
-1436  2021-10-27  601012  隆基股份  ...  1.753065e+09  4.817712e+08  7.829894e+09
-1437  2021-10-27  600036  招商银行  ... -8.938440e+08  4.831173e+09  4.401946e+09
-1438  2021-10-27  000333  美的集团  ... -5.719656e+09 -3.952053e+09 -7.030619e+09
-1439  2021-10-27  300750  宁德时代  ...  3.142970e+09  7.133537e+09  2.157141e+10
-1440  2021-10-27  600519  贵州茅台  ... -3.964678e+09 -2.334647e+09 -5.475161e+09
+           持股日期   股票代码      股票简称  ...     持股市值变化-1日     持股市值变化-5日    持股市值变化-10日
+0    2026-11-12  01030      新城发展  ... -5.019746e+07 -1.955068e+08 -6.253363e+06
+1    2026-11-12  01398      工商银行  ... -2.227777e+09 -4.649319e+09  7.921436e+08
+2    2026-11-12  01428    耀才证券金融  ... -2.983468e+07 -7.655955e+07 -2.220972e+07
+3    2026-11-12  01618      中国中冶  ... -1.994714e+07 -6.084882e+07  5.340174e+07
+4    2026-11-12  01766      中国中车  ... -1.248387e+08 -2.025970e+08  3.445748e+08
+..          ...    ...       ...  ...           ...           ...           ...
+662  2026-11-12  03774      亮晴控股  ...  3.083680e+06  2.621006e+07  7.214300e+06
+663  2026-11-12  03308      中际旭创  ... -3.354734e+08  2.354097e+08 -2.021205e+07
+664  2026-11-12  02947   深演智能(旧)  ...  9.968000e+05  8.268000e+05 -3.452044e+08
+665  2026-11-12  03993  洛阳钼业(五百)  ... -5.137939e+08 -6.345875e+08 -3.564257e+08
+666  2026-11-12  02899  紫金矿业(五百)  ... -1.409548e+09 -2.179878e+09  4.819754e+08
+[667 rows x 11 columns]
 ```
 
 (stock_hsgt_institution_statistics_em)=
@@ -683,15 +551,15 @@ print(stock_hsgt_stock_statistics_em_df)
 
 描述：东方财富网-数据中心-沪深港通-沪深港通持股-机构排行
 
-限量：单次获取指定 market 的所有数据，该接口只能获取近期的数据
+限量：单次获取指定 market 在 start_date 和 end_date 之间的所有数据；上游只保留一段时间内的数据，北向持股（含沪股通、深股通）自 2024-08-19 起不再每日披露，数据止于 2024-09-30，超出范围时报错
 
 输入参数
 
 | 名称         | 类型  | 描述                                                          |
 |------------|-----|-------------------------------------------------------------|
 | market     | str | market="北向持股"; choice of {"北向持股", "沪股通持股", "深股通持股", "南向持股"} |
-| start_date | str | start_date="20201218"；此处指定近期交易日                            |
-| end_date   | str | end_date="20201218"；此处指定近期交易日                              |
+| start_date | str | start_date="20240812"；需在上游保留的日期范围内                       |
+| end_date   | str | end_date="20240816"；需在上游保留的日期范围内                         |
 
 输出参数
 
@@ -710,25 +578,27 @@ print(stock_hsgt_stock_statistics_em_df)
 ```python
 import akshare as ak
 
-stock_hsgt_institution_statistics_em_df = ak.stock_hsgt_institution_statistics_em(market="北向持股", start_date="20201218", end_date="20201218")
+stock_hsgt_institution_statistics_em_df = ak.stock_hsgt_institution_statistics_em(market="北向持股", start_date="20240812", end_date="20240816")
 print(stock_hsgt_institution_statistics_em_df)
 ```
 
 数据示例
 
 ```
-     持股日期  ...           持股市值变化-10日
-0    2020-12-18  ...  -1853745798.3000183
-1    2020-12-18  ...         -6.01983e+09
-2    2020-12-18  ...   3296301138.0900955
-3    2020-12-18  ...   299245525.25022888
-4    2020-12-18  ...   18389735021.519775
-..          ...  ...                  ...
-153  2020-12-18  ...   1455359.9999999981
-154  2020-12-18  ...                  -10
-155  2020-12-18  ...  -2035718.2199999988
-156  2020-12-18  ...                -5425
-157  2020-12-18  ...                  -94
+           持股日期            机构名称  ...    持股市值变化-5日   持股市值变化-10日
+0    2024-08-16  华侨证券经纪(香港)有限公司  ...    -81010.72     14915.50
+1    2024-08-16      华福国际证券有限公司  ...     -1772.00     -4148.00
+2    2024-08-16        弘量研究有限公司  ...         3.00        18.00
+3    2024-08-16    中信银行(国际)有限公司  ...  13458861.93  -1552601.99
+4    2024-08-16      招商永隆银行有限公司  ...  -8457693.35 -23368637.96
+..          ...             ...  ...          ...          ...
+738  2024-08-12        宝新证券有限公司  ...    941271.00    443136.00
+739  2024-08-12  耀才证券国际(香港)有限公司  ... -24578026.74  19998765.95
+740  2024-08-12        富昌证券有限公司  ...   -403813.02    531916.31
+741  2024-08-12        钜亨证券有限公司  ...      2849.00      1378.00
+742  2024-08-12        长雄证券有限公司  ...      -325.00      -150.00
+
+[743 rows x 7 columns]
 ```
 
 (stock_hsgt_sh_hk_spot_em)=
@@ -980,15 +850,15 @@ print(stock_hsgt_individual_em_df)
 
 描述：东方财富网-数据中心-沪深港通-沪深港通持股-具体股票-个股详情
 
-限量：单次获取指定 symbol 的在 start_date 和 end_date 之间的所有数据；注意只能返回 90 个交易日内的数据
+限量：单次获取指定 symbol 在 start_date 和 end_date 之间的所有数据；上游只保留一段时间内的数据，A 股标的的北向持股明细止于 2024-09-30，超出范围时报错
 
 输入参数
 
 | 名称         | 类型  | 描述                                              |
 |------------|-----|-------------------------------------------------|
 | symbol     | str | symbol="002008"                                 |
-| start_date | str | start_date="20210830"；注意只能返回离最近交易日 90 个交易日内的数据 |
-| end_date   | str | end_date="20211026"；注意只能返回离最近交易日 90 个交易日内的数据   |
+| start_date | str | start_date="20240801"；需在上游保留的日期范围内           |
+| end_date   | str | end_date="20240816"；需在上游保留的日期范围内             |
 
 输出参数
 
@@ -1012,8 +882,8 @@ import akshare as ak
 
 stock_hsgt_individual_detail_em_df = ak.stock_hsgt_individual_detail_em(
 	symbol="002008",
-	start_date="20210830",
-	end_date="20211026"
+	start_date="20240801",
+	end_date="20240816"
 )
 print(stock_hsgt_individual_detail_em_df)
 ```
@@ -1021,28 +891,30 @@ print(stock_hsgt_individual_detail_em_df)
 数据示例
 
 ```
-      持股日期  当日收盘价   当日涨跌幅  ...  持股市值变化-1日  持股市值变化-5日  持股市值变化-10日
-0     2021-10-25  40.05  0.5271  ...   112008.0 -9329832.0    211866.0
-1     2021-10-25  40.05  0.5271  ...     1155.0     3795.0     12210.0
-2     2021-10-25  40.05  0.5271  ...     8442.0    27738.0    437280.0
-3     2021-10-25  40.05  0.5271  ...    26922.0    88458.0    224076.0
-4     2021-10-25  40.05  0.5271  ...     1071.0     3519.0     11322.0
-          ...    ...     ...  ...        ...        ...         ...
-1791  2021-08-30  46.53  5.3668  ...    10428.0    29732.0    142362.0
-1792  2021-08-30  46.53  5.3668  ...   120633.0  2329002.0   2330955.0
-1793  2021-08-30  46.53  5.3668  ...  5289183.0  4723917.0   7891389.0
-1794  2021-08-30  46.53  5.3668  ...   -15768.0  -225276.0         0.0
-1795  2021-08-30  46.53  5.3668  ...      474.0      556.0     -3168.0
+           持股日期  当日收盘价   当日涨跌幅  ...   持股市值变化-1日   持股市值变化-5日   持股市值变化-10日
+0    2024-08-16  20.12 -0.3467  ...    -2394.00    -7866.00    -42066.00
+1    2024-08-16  20.12 -0.3467  ...   -10101.00   -33189.00   -177489.00
+2    2024-08-16  20.12 -0.3467  ...  -537743.99 -3294310.21 -14590163.01
+3    2024-08-16  20.12 -0.3467  ...     -245.00     -805.00     -4305.00
+4    2024-08-16  20.12 -0.3467  ...     -539.00    -1771.00     -9471.00
+..          ...    ...     ...  ...         ...         ...          ...
+635  2024-08-01  21.95 -0.2726  ...     -114.00     1444.00      -152.00
+636  2024-08-01  21.95 -0.2726  ...     -210.00     2660.00    -11295.00
+637  2024-08-01  21.95 -0.2726  ...    -6618.00   136803.00     46251.00
+638  2024-08-01  21.95 -0.2726  ...  1099305.47  9643001.83   5519696.51
+639  2024-08-01  21.95 -0.2726  ...    -8658.00   109668.00    -11544.00
+
+[640 rows x 10 columns]
 ```
 
 ## 资金流向
 
 ### 同花顺
 
-(stock_fund_flow_individual)=
+(stock_fund_flow_individual_ths)=
 #### 个股资金流
 
-接口：stock_fund_flow_individual
+接口：stock_fund_flow_individual_ths
 
 目标地址：https://data.10jqka.com.cn/funds/ggzjl/#refCountId=data_55f13c2c_254
 
@@ -1076,8 +948,8 @@ print(stock_hsgt_individual_detail_em_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_individual_df = ak.stock_fund_flow_individual(symbol="即时")
-print(stock_fund_flow_individual_df)
+stock_fund_flow_individual_ths_df = ak.stock_fund_flow_individual_ths(symbol="即时")
+print(stock_fund_flow_individual_ths_df)
 ```
 
 数据示例-即时
@@ -1115,8 +987,8 @@ print(stock_fund_flow_individual_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_individual_df = ak.stock_fund_flow_individual(symbol="3日排行")
-print(stock_fund_flow_individual_df)
+stock_fund_flow_individual_ths_df = ak.stock_fund_flow_individual_ths(symbol="3日排行")
+print(stock_fund_flow_individual_ths_df)
 ```
 
 数据示例-3日、5日、10日和20日
@@ -1137,10 +1009,10 @@ print(stock_fund_flow_individual_df)
 [5089 rows x 7 columns]
 ```
 
-(stock_fund_flow_concept)=
+(stock_fund_flow_concept_ths)=
 #### 概念资金流
 
-接口：stock_fund_flow_concept
+接口：stock_fund_flow_concept_ths
 
 目标地址：https://data.10jqka.com.cn/funds/gnzjl/#refCountId=data_55f13c2c_254
 
@@ -1175,8 +1047,8 @@ print(stock_fund_flow_individual_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_concept_df = ak.stock_fund_flow_concept(symbol="即时")
-print(stock_fund_flow_concept_df)
+stock_fund_flow_concept_ths_df = ak.stock_fund_flow_concept_ths(symbol="即时")
+print(stock_fund_flow_concept_ths_df)
 ```
 
 数据示例-即时
@@ -1215,8 +1087,8 @@ print(stock_fund_flow_concept_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_concept_df = ak.stock_fund_flow_concept(symbol="3日排行")
-print(stock_fund_flow_concept_df)
+stock_fund_flow_concept_ths_df = ak.stock_fund_flow_concept_ths(symbol="3日排行")
+print(stock_fund_flow_concept_ths_df)
 ```
 
 数据示例-3日、5日、10日和20日
@@ -1237,10 +1109,10 @@ print(stock_fund_flow_concept_df)
 [399 rows x 8 columns]
 ```
 
-(stock_fund_flow_industry)=
+(stock_fund_flow_industry_ths)=
 #### 行业资金流
 
-接口：stock_fund_flow_industry
+接口：stock_fund_flow_industry_ths
 
 目标地址：http://data.10jqka.com.cn/funds/hyzjl/#refCountId=data_55f13c2c_254
 
@@ -1275,8 +1147,8 @@ print(stock_fund_flow_concept_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_industry_df = ak.stock_fund_flow_industry(symbol="即时")
-print(stock_fund_flow_industry_df)
+stock_fund_flow_industry_ths_df = ak.stock_fund_flow_industry_ths(symbol="即时")
+print(stock_fund_flow_industry_ths_df)
 ```
 
 数据示例-即时
@@ -1315,8 +1187,8 @@ print(stock_fund_flow_industry_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_industry_df = ak.stock_fund_flow_industry(symbol="3日排行")
-print(stock_fund_flow_industry_df)
+stock_fund_flow_industry_ths_df = ak.stock_fund_flow_industry_ths(symbol="3日排行")
+print(stock_fund_flow_industry_ths_df)
 ```
 
 数据示例-3日、5日、10日和20日
@@ -1337,10 +1209,10 @@ print(stock_fund_flow_industry_df)
 [90 rows x 8 columns]
 ```
 
-(stock_fund_flow_big_deal)=
+(stock_fund_flow_big_deal_ths)=
 #### 大单追踪
 
-接口：stock_fund_flow_big_deal
+接口：stock_fund_flow_big_deal_ths
 
 目标地址：https://data.10jqka.com.cn/funds/ddzz
 
@@ -1373,8 +1245,8 @@ print(stock_fund_flow_industry_df)
 ```python
 import akshare as ak
 
-stock_fund_flow_big_deal_df = ak.stock_fund_flow_big_deal()
-print(stock_fund_flow_big_deal_df)
+stock_fund_flow_big_deal_ths_df = ak.stock_fund_flow_big_deal_ths()
+print(stock_fund_flow_big_deal_ths_df)
 ```
 
 数据示例
@@ -1397,10 +1269,10 @@ print(stock_fund_flow_big_deal_df)
 
 ### 东方财富
 
-(stock_individual_fund_flow)=
+(stock_fund_flow_individual_hist_em)=
 #### 个股资金流
 
-接口：stock_individual_fund_flow
+接口：stock_fund_flow_individual_hist_em
 
 目标地址：https://data.eastmoney.com/zjlx/detail.html
 
@@ -1412,7 +1284,7 @@ print(stock_fund_flow_big_deal_df)
 
 | 名称     | 类型  | 描述                                                 |
 |--------|-----|----------------------------------------------------|
-| stock  | str | stock="000425"；股票代码                               |
+| symbol  | str | symbol="000425"；股票代码                               |
 | market | str | market="sh"；上海证券交易所：sh，深圳证券交易所：sz，北京证券交易所：bj |
 
 输出参数
@@ -1438,8 +1310,8 @@ print(stock_fund_flow_big_deal_df)
 ```python
 import akshare as ak
 
-stock_individual_fund_flow_df = ak.stock_individual_fund_flow(stock="600094", market="sh")
-print(stock_individual_fund_flow_df)
+stock_fund_flow_individual_hist_em_df = ak.stock_fund_flow_individual_hist_em(symbol="600094", market="sh")
+print(stock_fund_flow_individual_hist_em_df)
 ```
 
 数据示例
@@ -1460,10 +1332,10 @@ print(stock_individual_fund_flow_df)
 [101 rows x 13 columns]
 ```
 
-(stock_individual_fund_flow_rank)=
+(stock_fund_flow_individual_rank_em)=
 #### 个股资金流排名
 
-接口：stock_individual_fund_flow_rank
+接口：stock_fund_flow_individual_rank_em
 
 目标地址：http://data.eastmoney.com/zjlx/detail.html
 
@@ -1502,8 +1374,8 @@ print(stock_individual_fund_flow_df)
 ```python
 import akshare as ak
 
-stock_individual_fund_flow_rank_df = ak.stock_individual_fund_flow_rank(indicator="今日")
-print(stock_individual_fund_flow_rank_df)
+stock_fund_flow_individual_rank_em_df = ak.stock_fund_flow_individual_rank_em(indicator="今日")
+print(stock_fund_flow_individual_rank_em_df)
 ```
 
 数据示例-今日
@@ -1558,8 +1430,8 @@ print(stock_individual_fund_flow_rank_df)
 ```python
 import akshare as ak
 
-stock_individual_fund_flow_rank_df = ak.stock_individual_fund_flow_rank(indicator="3日")
-print(stock_individual_fund_flow_rank_df)
+stock_fund_flow_individual_rank_em_df = ak.stock_fund_flow_individual_rank_em(indicator="3日")
+print(stock_fund_flow_individual_rank_em_df)
 ```
 
 数据示例-3日
@@ -1614,8 +1486,8 @@ print(stock_individual_fund_flow_rank_df)
 ```python
 import akshare as ak
 
-stock_individual_fund_flow_rank_df = ak.stock_individual_fund_flow_rank(indicator="5日")
-print(stock_individual_fund_flow_rank_df)
+stock_fund_flow_individual_rank_em_df = ak.stock_fund_flow_individual_rank_em(indicator="5日")
+print(stock_fund_flow_individual_rank_em_df)
 ```
 
 数据示例-5日
@@ -1670,8 +1542,8 @@ print(stock_individual_fund_flow_rank_df)
 ```python
 import akshare as ak
 
-stock_individual_fund_flow_rank_df = ak.stock_individual_fund_flow_rank(indicator="10日")
-print(stock_individual_fund_flow_rank_df)
+stock_fund_flow_individual_rank_em_df = ak.stock_fund_flow_individual_rank_em(indicator="10日")
+print(stock_fund_flow_individual_rank_em_df)
 ```
 
 数据示例-10日
@@ -1701,10 +1573,10 @@ print(stock_individual_fund_flow_rank_df)
 20  21  300347   泰格医药  ...         -4.72 -1.195595e+08         -1.08
 ```
 
-(stock_market_fund_flow)=
+(stock_fund_flow_market_em)=
 #### 大盘资金流
 
-接口：stock_market_fund_flow
+接口：stock_fund_flow_market_em
 
 目标地址：https://data.eastmoney.com/zjlx/dpzjlx.html
 
@@ -1743,8 +1615,8 @@ print(stock_individual_fund_flow_rank_df)
 ```python
 import akshare as ak
 
-stock_market_fund_flow_df = ak.stock_market_fund_flow()
-print(stock_market_fund_flow_df)
+stock_fund_flow_market_em_df = ak.stock_fund_flow_market_em()
+print(stock_fund_flow_market_em_df)
 ```
 
 数据示例
@@ -1765,10 +1637,10 @@ print(stock_market_fund_flow_df)
 [121 rows x 15 columns]
 ```
 
-(stock_sector_fund_flow_rank)=
+(stock_fund_flow_sector_rank_em)=
 #### 板块资金流排名
 
-接口：stock_sector_fund_flow_rank
+接口：stock_fund_flow_sector_rank_em
 
 目标地址：https://data.eastmoney.com/bkzj/hy.html
 
@@ -1809,8 +1681,8 @@ print(stock_market_fund_flow_df)
 ```python
 import akshare as ak
 
-stock_sector_fund_flow_rank_df = ak.stock_sector_fund_flow_rank(indicator="今日", sector_type="行业资金流")
-print(stock_sector_fund_flow_rank_df)
+stock_fund_flow_sector_rank_em_df = ak.stock_fund_flow_sector_rank_em(indicator="今日", sector_type="行业资金流")
+print(stock_fund_flow_sector_rank_em_df)
 ```
 
 数据示例-行业资金流-今日
@@ -1831,10 +1703,10 @@ print(stock_sector_fund_flow_rank_df)
 [86 rows x 14 columns]
 ```
 
-(stock_main_fund_flow)=
+(stock_fund_flow_main_em)=
 #### 主力净流入排名
 
-接口：stock_main_fund_flow
+接口：stock_fund_flow_main_em
 
 目标地址：https://data.eastmoney.com/zjlx/list.html
 
@@ -1867,14 +1739,13 @@ print(stock_sector_fund_flow_rank_df)
 | 10日排行榜-10日涨跌 | float64 | 注意单位：% |
 | 所属板块         | str     | -       |
 
-
 接口示例
 
 ```python
 import akshare as ak
 
-stock_main_fund_flow_df = ak.stock_main_fund_flow(symbol="全部股票")
-print(stock_main_fund_flow_df)
+stock_fund_flow_main_em_df = ak.stock_fund_flow_main_em(symbol="全部股票")
+print(stock_fund_flow_main_em_df)
 ```
 
 数据示例
@@ -1895,10 +1766,10 @@ print(stock_main_fund_flow_df)
 [5203 rows x 14 columns]
 ```
 
-(stock_sector_fund_flow_summary)=
+(stock_fund_flow_sector_summary_em)=
 #### 行业个股资金流
 
-接口：stock_sector_fund_flow_summary
+接口：stock_fund_flow_sector_summary_em
 
 目标地址：https://data.eastmoney.com/bkzj/BK1034.html
 
@@ -1938,8 +1809,8 @@ print(stock_main_fund_flow_df)
 ```python
 import akshare as ak
 
-stock_sector_fund_flow_summary_df = ak.stock_sector_fund_flow_summary(symbol="电源设备", indicator="今日")
-print(stock_sector_fund_flow_summary_df)
+stock_fund_flow_sector_summary_em_df = ak.stock_fund_flow_sector_summary_em(symbol="电源设备", indicator="今日")
+print(stock_fund_flow_sector_summary_em_df)
 ```
 
 数据示例
@@ -1978,10 +1849,10 @@ print(stock_sector_fund_flow_summary_df)
 [29 rows x 15 columns]
 ```
 
-(stock_sector_fund_flow_hist)=
+(stock_fund_flow_sector_hist_em)=
 #### 行业历史资金流
 
-接口：stock_sector_fund_flow_hist
+接口：stock_fund_flow_sector_hist_em
 
 目标地址：https://data.eastmoney.com/bkzj/BK1034.html
 
@@ -2016,8 +1887,8 @@ print(stock_sector_fund_flow_summary_df)
 ```python
 import akshare as ak
 
-stock_sector_fund_flow_hist_df = ak.stock_sector_fund_flow_hist(symbol="汽车服务")
-print(stock_sector_fund_flow_hist_df)
+stock_fund_flow_sector_hist_em_df = ak.stock_fund_flow_sector_hist_em(symbol="汽车服务")
+print(stock_fund_flow_sector_hist_em_df)
 ```
 
 数据示例
@@ -2038,10 +1909,10 @@ print(stock_sector_fund_flow_hist_df)
 [121 rows x 11 columns]
 ```
 
-(stock_concept_fund_flow_hist)=
+(stock_fund_flow_concept_hist_em)=
 #### 概念历史资金流
 
-接口：stock_concept_fund_flow_hist
+接口：stock_fund_flow_concept_hist_em
 
 目标地址：https://data.eastmoney.com/bkzj/BK0574.html
 
@@ -2076,8 +1947,8 @@ print(stock_sector_fund_flow_hist_df)
 ```python
 import akshare as ak
 
-stock_concept_fund_flow_hist_df = ak.stock_concept_fund_flow_hist(symbol="数据要素")
-print(stock_concept_fund_flow_hist_df)
+stock_fund_flow_concept_hist_em_df = ak.stock_fund_flow_concept_hist_em(symbol="数据要素")
+print(stock_fund_flow_concept_hist_em_df)
 ```
 
 数据示例
@@ -2231,6 +2102,58 @@ print(stock_lhb_detail_em_df)
 632  633  873593  鼎智科技  2023-04-17  ... -7.805655        NaN        NaN       NaN
 633  634  900915  中路B股  2023-04-12  ...  2.981030   1.490515        NaN       NaN
 634  635  900915  中路B股  2023-04-03  ...  5.807365   3.824363  12.039660  3.399433
+```
+
+(stock_lhb_stock_detail_date_em)=
+##### 个股龙虎榜上榜日期
+
+接口：stock_lhb_stock_detail_date_em
+
+目标地址：https://data.eastmoney.com/stock/tradedetail.html
+
+描述：东方财富网-数据中心-龙虎榜单-指定股票历次登上龙虎榜的日期，可作为 stock_lhb_stock_detail_em 的 date 参数
+
+限量：单次返回指定股票的全部上榜日期
+
+输入参数
+
+| 名称     | 类型  | 描述                   |
+|--------|-----|----------------------|
+| symbol | str | symbol="600077"；股票代码 |
+
+输出参数
+
+| 名称   | 类型     | 描述 |
+|------|--------|----|
+| 序号   | int64  | -  |
+| 股票代码 | str    | -  |
+| 交易日  | object | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_lhb_stock_detail_date_em_df = ak.stock_lhb_stock_detail_date_em(symbol="600077")
+print(stock_lhb_stock_detail_date_em_df)
+```
+
+数据示例
+
+```
+    序号    股票代码         交易日
+0    1  600077  2023-06-13
+1    2  600077  2023-06-08
+2    3  600077  2023-06-05
+3    4  600077  2023-05-31
+4    5  600077  2023-05-26
+..  ..     ...         ...
+68  69  600077  2007-08-20
+69  70  600077  2007-06-01
+70  71  600077  2007-04-16
+71  72  600077  2006-12-15
+72  73  600077  2006-09-20
+[73 rows x 3 columns]
 ```
 
 (stock_lhb_stock_statistic_em)=
@@ -2453,17 +2376,18 @@ print(stock_lhb_jgstatistic_em_df)
 
 输出参数
 
-| 名称    | 类型      | 描述      |
-|-------|---------|---------|
-| 序号    | int64   | -       |
-| 营业部名称 | str     | -       |
-| 上榜日   | object  | -       |
-| 买入个股数 | float64 | -       |
-| 卖出个股数 | float64 | -       |
+| 名称       | 类型    | 描述         |
+|------------|---------|--------------|
+| 序号       | int64   | -            |
+| 营业部名称 | str     | -            |
+| 上榜日     | object  | -            |
+| 买入个股数 | float64 | -            |
+| 卖出个股数 | float64 | -            |
 | 买入总金额 | float64 | 注意单位：元 |
 | 卖出总金额 | float64 | 注意单位：元 |
 | 总买卖净额 | float64 | 注意单位：元 |
-| 买入股票  | str     | -       |
+| 买入股票   | str     | -            |
+| 营业部代码 | str     | -            |
 
 接口示例
 
@@ -2579,23 +2503,23 @@ print(stock_lhb_yyb_detail_em_df)
 
 输出参数
 
-| 名称          | 类型      | 描述      |
-|-------------|---------|---------|
-| 序号          | int64   | -       |
-| 营业部名称       | str     | -       |
-| 上榜后1天-买入次数  | int64   | -       |
+| 名称                | 类型    | 描述        |
+|---------------------|---------|-------------|
+| 序号                | int64   | -           |
+| 营业部名称          | str     | -           |
+| 上榜后1天-买入次数  | int64   | -           |
 | 上榜后1天-平均涨幅  | float64 | 注意单位：% |
 | 上榜后1天-上涨概率  | float64 | 注意单位：% |
-| 上榜后2天-买入次数  | int64   | -       |
+| 上榜后2天-买入次数  | int64   | -           |
 | 上榜后2天-平均涨幅  | float64 | 注意单位：% |
 | 上榜后2天-上涨概率  | float64 | 注意单位：% |
-| 上榜后3天-买入次数  | int64   | -       |
+| 上榜后3天-买入次数  | int64   | -           |
 | 上榜后3天-平均涨幅  | float64 | 注意单位：% |
 | 上榜后3天-上涨概率  | float64 | 注意单位：% |
-| 上榜后4天-买入次数  | int64   | -       |
-| 上榜后4天-平均涨幅  | float64 | 注意单位：% |
-| 上榜后4天-上涨概率  | float64 | 注意单位：% |
-| 上榜后10天-买入次数 | int64   | -       |
+| 上榜后5天-买入次数  | int64   | -           |
+| 上榜后5天-平均涨幅  | float64 | 注意单位：% |
+| 上榜后5天-上涨概率  | float64 | 注意单位：% |
+| 上榜后10天-买入次数 | int64   | -           |
 | 上榜后10天-平均涨幅 | float64 | 注意单位：% |
 | 上榜后10天-上涨概率 | float64 | 注意单位：% |
 
@@ -2704,15 +2628,16 @@ print(stock_lhb_traderstatistic_em_df)
 
 输出参数
 
-| 名称          | 类型      | 描述               |
-|-------------|---------|------------------|
-| 序号          | int64   | -                |
-| 交易营业部名称     | str     | -                |
-| 买入金额        | float64 | -                |
-| 买入金额-占总成交比例 | float64 | -                |
-| 卖出金额-占总成交比例 | float64 | -                |
-| 净额          | float64 | -                |
-| 类型          | str     | 该字段主要处理多种龙虎榜标准问题 |
+| 名称                  | 类型    | 描述                             |
+|-----------------------|---------|----------------------------------|
+| 序号                  | int64   | -                                |
+| 交易营业部名称        | str     | -                                |
+| 买入金额              | float64 | -                                |
+| 买入金额-占总成交比例 | float64 | -                                |
+| 卖出金额              | float64 | -                                |
+| 卖出金额-占总成交比例 | float64 | -                                |
+| 净额                  | float64 | -                                |
+| 类型                  | str     | 该字段主要处理多种龙虎榜标准问题 |
 
 接口示例
 
@@ -3479,20 +3404,20 @@ print(stock_dzjy_mrmx_df)
 
 输出参数
 
-| 名称        | 类型      | 描述       |
-|-----------|---------|----------|
-| 序号        | int64   | -        |
-| 交易日期      | object  | -        |
-| 证券代码      | str     | -        |
-| 证券简称      | str     | -        |
-| 涨跌幅       | float64 | 注意单位：%  |
-| 收盘价       | float64 | -        |
-| 成交均价      | float64 | -        |
-| 折溢率       | float64 | -        |
-| 成交笔数      | int64   |          |
-| 成交总量      | float64 | 注意单位：万股 |
-| 成交总额      | float64 | 注意单位：万元 |
-| 成交总额/流通市值 | float64 | 注意单位：%  |
+| 名称              | 类型    | 描述           |
+|-------------------|---------|----------------|
+| 序号              | int64   | -              |
+| 交易日期          | object  | -              |
+| 证券代码          | str     | -              |
+| 证券简称          | str     | -              |
+| 涨跌幅            | float64 | 注意单位：%    |
+| 收盘价            | float64 | -              |
+| 成交价            | float64 | -              |
+| 折溢率            | float64 | -              |
+| 成交笔数          | int64   |                |
+| 成交总量          | float64 | 注意单位：万股 |
+| 成交总额          | float64 | 注意单位：万元 |
+| 成交总额/流通市值 | float64 | 注意单位：%    |
 
 接口示例
 
@@ -4243,4 +4168,118 @@ print(stock_margin_underlying_info_bse_df)
 2  920002  万达轴承    Y    Y     Y     Y
 3  920003  中诚咨询    Y    Y     Y     Y
 4  920005  鼎佳精密    Y    Y     Y     Y
+```
+
+## 融资融券报告-金十数据
+
+(stock_margin_sse_js)=
+### 上海融资融券报告
+
+接口：stock_margin_sse_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_market_margin_sse
+
+描述：上海融资融券报告，数据区间从 20100331-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称  | 类型  | 描述  |
+|-----|-----|-----|
+| -   | -   | -   |
+
+输出参数
+
+| 名称     | 类型     | 描述     |
+|--------|--------|--------|
+| 日期     | object | 日期     |
+| 融资余额   | int64  | 注意单位：元 |
+| 融资买入额  | int64  | 注意单位：元 |
+| 融券余量   | int64  | 注意单位：股 |
+| 融券余额   | int64  | 注意单位：元 |
+| 融券卖出量  | int64  | 注意单位：股 |
+| 融资融券余额 | int64  | 注意单位：元 |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_margin_sse_js_df = ak.stock_margin_sse_js()
+print(stock_margin_sse_js_df)
+```
+
+数据示例
+
+```
+       日期        融资买入额  ...         融券余额        融资融券余额
+0     2010-03-31      5866316  ...        24142       5848955
+1     2010-04-01      1054024  ...        17325       6859439
+2     2010-04-02       207516  ...        11929       6774710
+3     2010-04-06      3329461  ...        10267      10101510
+4     2010-04-07     15141395  ...        38418      25125244
+          ...          ...  ...          ...           ...
+3352  2024-01-18  31033922602  ...  43743457679  862765876243
+3353  2024-01-19  21406253320  ...  43641546854  859359188408
+3354  2024-01-22  25940316396  ...  42027262985  851323826307
+3355  2024-01-23  24325476838  ...  42650470550  849682914607
+3356  2024-01-24  30879941897  ...  43796442043  849741276211
+[3357 rows x 7 columns]
+```
+
+(stock_margin_szse_js)=
+### 深圳融资融券报告
+
+接口：stock_margin_szse_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_market_margin_sz
+
+描述：深圳融资融券报告，数据区间从 20100331-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称     | 类型      | 描述      |
+|--------|---------|---------|
+| 日期     | object  | -       |
+| 融资买入额  | float64 | 注意单位：元 |
+| 融资余额   | float64 | 注意单位：元 |
+| 融券卖出量  | float64 | 注意单位：股 |
+| 融券余量   | float64 | 注意单位：股 |
+| 融券余额   | float64 | 注意单位：元 |
+| 融资融券余额 | float64 | 注意单位：元 |
+
+接口示例
+
+```python
+import akshare as ak
+
+stock_margin_szse_js_df = ak.stock_margin_szse_js()
+print(stock_margin_szse_js_df)
+```
+
+数据示例
+
+```
+         日期       融资买入额  ...          融券余额        融资融券余额
+0     2010-03-31  6.845690e+05  ...  7.089500e+04  7.416910e+05
+1     2010-04-08  6.713260e+06  ...  5.602300e+04  1.452378e+07
+2     2010-04-09  9.357095e+06  ...  1.083620e+05  1.984136e+07
+3     2010-04-12  1.040656e+07  ...  8.100000e+03  2.482113e+07
+4     2010-04-15  1.660717e+07  ...  9.767600e+04  4.807796e+07
+          ...           ...  ...           ...           ...
+3374  2024-03-27  3.589356e+10  ...  1.500044e+10  7.222717e+11
+3375  2024-03-28  4.240178e+10  ...  1.527372e+10  7.247246e+11
+3376  2024-03-29  3.843272e+10  ...  1.540008e+10  7.220648e+11
+3377  2024-04-01  5.034045e+10  ...  1.579884e+10  7.264701e+11
+3378  2024-04-02  4.460770e+10  ...  1.577416e+10  7.271902e+11
+[3379 rows x 7 columns]
 ```

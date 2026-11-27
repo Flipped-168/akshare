@@ -6,12 +6,13 @@ Desc: 新浪财经-A股-实时行情数据和历史行情数据（包含前复�
 https://finance.sina.com.cn/realstock/company/sh689009/nc.shtml
 """
 
+import ast
 import json
 import re
+import warnings
 
 import pandas as pd
 import py_mini_racer
-import requests
 
 from akshare.stock.cons import (
     zh_sina_a_stock_payload,
@@ -23,10 +24,15 @@ from akshare.stock.cons import (
     zh_sina_a_stock_qfq_url,
     zh_sina_a_stock_amount_url,
 )
-from akshare.utils import demjson
+from akshare.exceptions import InvalidParameterError
+from akshare.utils import jsonish
+from akshare.utils import http
+from akshare.utils.func import (
+    check_kline_period,
+    ffill_to_index,
+    resample_kline,
+)
 from akshare.utils.tqdm import get_tqdm
-
-_SINA_A_SPOT_TIMEOUT: int = 15
 
 
 def _get_zh_a_page_count() -> int:
@@ -36,7 +42,7 @@ def _get_zh_a_page_count() -> int:
     :return: 需要采集的股票总页数
     :rtype: int
     """
-    res = requests.get(zh_sina_a_stock_count_url, timeout=_SINA_A_SPOT_TIMEOUT)
+    res = http.get(zh_sina_a_stock_count_url)
     page_count = int(re.findall(re.compile(r"\d+"), res.text)[0]) / 80
     if isinstance(page_count, int):
         return page_count
@@ -44,7 +50,7 @@ def _get_zh_a_page_count() -> int:
         return int(page_count) + 1
 
 
-def stock_zh_a_spot() -> pd.DataFrame:
+def stock_zh_a_spot_sina() -> pd.DataFrame:
     """
     新浪财经-所有 A 股的实时行情数据；重复运行本函数会被新浪暂时封 IP
     https://vip.stock.finance.sina.com.cn/mkt/#hs_a
@@ -59,12 +65,11 @@ def stock_zh_a_spot() -> pd.DataFrame:
         range(1, page_count + 1), leave=False, desc="Please wait for a moment"
     ):
         zh_sina_stock_payload_copy.update({"page": page})
-        r = requests.get(
+        r = http.get(
             zh_sina_a_stock_url,
             params=zh_sina_stock_payload_copy,
-            timeout=_SINA_A_SPOT_TIMEOUT,
         )
-        data_json = demjson.decode(r.text)
+        data_json = jsonish.loads(r.text)
         big_df = pd.concat(objs=[big_df, pd.DataFrame(data_json)], ignore_index=True)
 
     big_df = big_df.astype(
@@ -130,7 +135,7 @@ def stock_zh_a_spot() -> pd.DataFrame:
     return big_df
 
 
-def stock_zh_a_daily(
+def _stock_zh_a_daily_sina(
     symbol: str = "sh603843",
     start_date: str = "19900101",
     end_date: str = "21000118",
@@ -153,62 +158,86 @@ def stock_zh_a_daily(
 
     def _fq_factor(method: str) -> pd.DataFrame:
         if method == "hfq":
-            r = requests.get(zh_sina_a_stock_hfq_url.format(symbol))
+            r = http.get(zh_sina_a_stock_hfq_url.format(symbol))
             hfq_factor_df = pd.DataFrame(
-                eval(r.text.split("=")[1].split("\n")[0])["data"]
+                ast.literal_eval(r.text.split("=")[1].split("\n")[0])["data"]
             )
             if hfq_factor_df.shape[0] == 0:
                 raise ValueError("sina hfq factor not available")
             hfq_factor_df.columns = ["date", "hfq_factor"]
             hfq_factor_df.index = pd.to_datetime(hfq_factor_df.date)
             del hfq_factor_df["date"]
-            hfq_factor_df.reset_index(inplace=True)
+            hfq_factor_df = hfq_factor_df.reset_index()
             return hfq_factor_df
         else:
-            r = requests.get(zh_sina_a_stock_qfq_url.format(symbol))
+            r = http.get(zh_sina_a_stock_qfq_url.format(symbol))
             qfq_factor_df = pd.DataFrame(
-                eval(r.text.split("=")[1].split("\n")[0])["data"]
+                ast.literal_eval(r.text.split("=")[1].split("\n")[0])["data"]
             )
             if qfq_factor_df.shape[0] == 0:
                 raise ValueError("sina hfq factor not available")
             qfq_factor_df.columns = ["date", "qfq_factor"]
             qfq_factor_df.index = pd.to_datetime(qfq_factor_df.date)
             del qfq_factor_df["date"]
-            qfq_factor_df.reset_index(inplace=True)
+            qfq_factor_df = qfq_factor_df.reset_index()
             return qfq_factor_df
 
     if adjust in ("hfq-factor", "qfq-factor"):
         return _fq_factor(adjust.split("-")[0])
 
-    r = requests.get(zh_sina_a_stock_hist_url.format(symbol))
+    r = http.get(zh_sina_a_stock_hist_url.format(symbol))
+    if r.status_code == 404:
+        raise InvalidParameterError(
+            f"新浪财经没有 {symbol} 的历史行情，请检查股票代码，格式如 sh600000、sz000001、bj920000"
+        )
     js_code = py_mini_racer.MiniRacer()
     js_code.eval(hk_js_decode)
     dict_list = js_code.call(
         "d", r.text.split("=")[1].split(";")[0].replace('"', "")
     )  # 执行js解密代码
     data_df = pd.DataFrame(dict_list)
-    data_df.index = pd.to_datetime(data_df["date"], errors="coerce").dt.date
+    # 与股本、复权因子表一样用不带时区的 Timestamp 作索引；混用 datetime.date 时 pandas 合并会
+    # 发出 Pandas4Warning，pandas 4 起将报错。上游日期形如 1999-11-10T00:00:00.000Z（UTC 零点），
+    # 去掉时区后日期不变。返回前 reset_index 后再转为 date，结果类型不变
+    data_df.index = pd.to_datetime(data_df["date"], errors="coerce").dt.tz_localize(
+        None
+    )
     del data_df["date"]
     try:
         del data_df["prevclose"]
-    except:  # noqa: E722
+    except Exception:
         pass
     try:
         del data_df["postVol"]
         del data_df["postAmt"]
-    except:  # noqa: E722
+    except Exception:
         pass
     data_df = data_df.astype("float")
-    r = requests.get(zh_sina_a_stock_amount_url.format(symbol, symbol))
-    amount_data_json = demjson.decode(r.text[r.text.find("[") : r.text.rfind("]") + 1])
-    amount_data_df = pd.DataFrame(amount_data_json)
-    amount_data_df.columns = ["date", "outstanding_share"]
+    # 同一日期只保留一行；不能按开高低收量去重，冷门股不同交易日的价量常常完全相同（#7477）
+    data_df = data_df[~data_df.index.duplicated(keep="first")].sort_index()
+    r = http.get(zh_sina_a_stock_amount_url.format(symbol, symbol))
+    # 已退市的股票有历史行情，但股本接口返回 (null)；此时照常返回行情，股本与换手率留空。
+    # 原先直接解析空文本，报出与原因无关的 JSONDecodeError
+    if "[" in r.text:
+        amount_data_json = jsonish.loads(
+            r.text[r.text.find("[") : r.text.rfind("]") + 1]
+        )
+        price_columns = None
+    else:
+        warnings.warn(
+            f"新浪财经没有 {symbol} 的股本数据（通常是已退市的股票），"
+            "outstanding_share 与 turnover 为空"
+        )
+        amount_data_json = []
+        price_columns = ["open", "high", "low", "close", "volume", "amount"]
+    # 上游每条记录为 {"date": ..., "amount": ...}，amount 为股本（万股）
+    amount_data_df = pd.DataFrame(amount_data_json, columns=["date", "amount"]).rename(
+        columns={"amount": "outstanding_share"}
+    )
     amount_data_df.index = pd.to_datetime(amount_data_df.date)
     del amount_data_df["date"]
-    temp_df = pd.merge(
-        data_df, amount_data_df, left_index=True, right_index=True, how="outer"
-    )
-    temp_df.ffill(inplace=True)
+    # 股本按变动日期记录，对齐到交易日；不再 outer merge，以免带进非交易日的行
+    temp_df = data_df.join(ffill_to_index(amount_data_df, data_df.index))
     temp_df = temp_df.astype(float)
     temp_df["outstanding_share"] = temp_df["outstanding_share"] * 10000
     temp_df["turnover"] = temp_df["volume"] / temp_df["outstanding_share"]
@@ -224,38 +253,26 @@ def stock_zh_a_daily(
     ]
     if adjust == "":
         temp_df = temp_df[start_date:end_date]
-        temp_df.drop_duplicates(
-            subset=["open", "high", "low", "close", "volume", "amount"], inplace=True
-        )
         temp_df["open"] = round(temp_df["open"], 2)
         temp_df["high"] = round(temp_df["high"], 2)
         temp_df["low"] = round(temp_df["low"], 2)
         temp_df["close"] = round(temp_df["close"], 2)
-        temp_df.dropna(inplace=True)
-        temp_df.drop_duplicates(inplace=True)
-        temp_df.reset_index(inplace=True)
+        temp_df = temp_df.dropna(subset=price_columns)
+        temp_df = temp_df.reset_index()
         temp_df["date"] = pd.to_datetime(temp_df["date"], errors="coerce").dt.date
         return temp_df
     if adjust == "hfq":
-        res = requests.get(zh_sina_a_stock_hfq_url.format(symbol))
+        res = http.get(zh_sina_a_stock_hfq_url.format(symbol))
         hfq_factor_df = pd.DataFrame(
-            eval(res.text.split("=")[1].split("\n")[0])["data"]
+            ast.literal_eval(res.text.split("=")[1].split("\n")[0])["data"]
         )
         hfq_factor_df.columns = ["date", "hfq_factor"]
         hfq_factor_df.index = pd.to_datetime(hfq_factor_df.date)
         del hfq_factor_df["date"]
-        temp_df = pd.merge(
-            temp_df,
-            hfq_factor_df,
-            left_index=True,
-            right_index=True,
-            how="outer",
-        )
-        temp_df.ffill(inplace=True)
+        temp_df = temp_df.join(ffill_to_index(hfq_factor_df, temp_df.index))
         temp_df = temp_df.astype(float)
-        temp_df.dropna(inplace=True)
-        temp_df.drop_duplicates(
-            subset=["open", "high", "low", "close", "volume", "amount"], inplace=True
+        temp_df = temp_df.dropna(
+            subset=None if price_columns is None else price_columns + ["hfq_factor"]
         )
         temp_df["open"] = temp_df["open"] * temp_df["hfq_factor"]
         temp_df["high"] = temp_df["high"] * temp_df["hfq_factor"]
@@ -267,31 +284,23 @@ def stock_zh_a_daily(
         temp_df["high"] = round(temp_df["high"], 2)
         temp_df["low"] = round(temp_df["low"], 2)
         temp_df["close"] = round(temp_df["close"], 2)
-        temp_df.dropna(inplace=True)
-        temp_df.reset_index(inplace=True)
+        temp_df = temp_df.dropna(subset=price_columns)
+        temp_df = temp_df.reset_index()
         temp_df["date"] = pd.to_datetime(temp_df["date"], errors="coerce").dt.date
         return temp_df
 
     if adjust == "qfq":
-        res = requests.get(zh_sina_a_stock_qfq_url.format(symbol))
+        res = http.get(zh_sina_a_stock_qfq_url.format(symbol))
         qfq_factor_df = pd.DataFrame(
-            eval(res.text.split("=")[1].split("\n")[0])["data"]
+            ast.literal_eval(res.text.split("=")[1].split("\n")[0])["data"]
         )
         qfq_factor_df.columns = ["date", "qfq_factor"]
         qfq_factor_df.index = pd.to_datetime(qfq_factor_df.date)
         del qfq_factor_df["date"]
-        temp_df = pd.merge(
-            temp_df,
-            qfq_factor_df,
-            left_index=True,
-            right_index=True,
-            how="outer",
-        )
-        temp_df.ffill(inplace=True)
+        temp_df = temp_df.join(ffill_to_index(qfq_factor_df, temp_df.index))
         temp_df = temp_df.astype(float)
-        temp_df.dropna(inplace=True)
-        temp_df.drop_duplicates(
-            subset=["open", "high", "low", "close", "volume", "amount"], inplace=True
+        temp_df = temp_df.dropna(
+            subset=None if price_columns is None else price_columns + ["qfq_factor"]
         )
         temp_df["open"] = temp_df["open"] / temp_df["qfq_factor"]
         temp_df["high"] = temp_df["high"] / temp_df["qfq_factor"]
@@ -303,14 +312,46 @@ def stock_zh_a_daily(
         temp_df["high"] = round(temp_df["high"], 2)
         temp_df["low"] = round(temp_df["low"], 2)
         temp_df["close"] = round(temp_df["close"], 2)
-        temp_df.dropna(inplace=True)
-        temp_df.reset_index(inplace=True)
+        temp_df = temp_df.dropna(subset=price_columns)
+        temp_df = temp_df.reset_index()
         temp_df["date"] = pd.to_datetime(temp_df["date"], errors="coerce").dt.date
         return temp_df
     return pd.DataFrame()
 
 
-def stock_zh_a_cdr_daily(
+def stock_zh_a_hist_sina(
+    symbol: str = "sh603843",
+    period: str = "daily",
+    start_date: str = "19900101",
+    end_date: str = "21000118",
+    adjust: str = "",
+) -> pd.DataFrame:
+    """
+    新浪财经-A 股-个股的历史行情数据，大量抓取容易封 IP
+    https://finance.sina.com.cn/realstock/company/sh603843/nc.shtml
+    :param symbol: sh600000
+    :type symbol: str
+    :param period: daily: 日线；weekly: 周线；monthly: 月线。周线、月线由日线合成，日期为周期内最后一个交易日
+    :type period: str
+    :param start_date: 20201103；开始日期
+    :type start_date: str
+    :param end_date: 20201103；结束日期
+    :type end_date: str
+    :param adjust: 默认为空：返回不复权的数据；qfq: 返回前复权后的数据；hfq: 返回后复权后的数据；hfq-factor: 返回后复权因子；qfq-factor: 返回前复权因子
+    :type adjust: str
+    :return: 行情数据
+    :rtype: pandas.DataFrame
+    """
+    check_kline_period(period, adjust)
+    if period == "daily":
+        return _stock_zh_a_daily_sina(
+            symbol=symbol, start_date=start_date, end_date=end_date, adjust=adjust
+        )
+    temp_df = _stock_zh_a_daily_sina(symbol=symbol, adjust=adjust)
+    return resample_kline(temp_df, period, start_date, end_date)
+
+
+def _stock_zh_a_cdr_daily_sina(
     symbol: str = "sh689009",
     start_date: str = "19900101",
     end_date: str = "22201116",
@@ -327,7 +368,7 @@ def stock_zh_a_cdr_daily(
     :return: specific data
     :rtype: pandas.DataFrame
     """
-    res = requests.get(zh_sina_a_stock_hist_url.format(symbol))
+    res = http.get(zh_sina_a_stock_hist_url.format(symbol))
     js_code = py_mini_racer.MiniRacer()
     js_code.eval(hk_js_decode)
     dict_list = js_code.call(
@@ -342,12 +383,41 @@ def stock_zh_a_cdr_daily(
     temp_df["high"] = pd.to_numeric(temp_df["high"])
     temp_df["low"] = pd.to_numeric(temp_df["low"])
     temp_df["close"] = pd.to_numeric(temp_df["close"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["date"] = temp_df["date"].dt.date
     return temp_df
 
 
-def stock_zh_a_minute(
+def stock_zh_a_cdr_hist_sina(
+    symbol: str = "sh689009",
+    period: str = "daily",
+    start_date: str = "19900101",
+    end_date: str = "22201116",
+) -> pd.DataFrame:
+    """
+    新浪财经-A股-CDR个股的历史行情数据，大量抓取容易封 IP
+    https://finance.sina.com.cn/realstock/company/sh689009/nc.shtml
+    :param symbol: sh689009
+    :type symbol: str
+    :param period: daily: 日线；weekly: 周线；monthly: 月线。周线、月线由日线合成，日期为周期内最后一个交易日
+    :type period: str
+    :param start_date: 20201103；开始日期
+    :type start_date: str
+    :param end_date: 20201103；结束日期
+    :type end_date: str
+    :return: 行情数据
+    :rtype: pandas.DataFrame
+    """
+    check_kline_period(period)
+    if period == "daily":
+        return _stock_zh_a_cdr_daily_sina(
+            symbol=symbol, start_date=start_date, end_date=end_date
+        )
+    temp_df = _stock_zh_a_cdr_daily_sina(symbol=symbol)
+    return resample_kline(temp_df, period, start_date, end_date)
+
+
+def stock_zh_a_hist_min_sina(
     symbol: str = "sh600519", period: str = "1", adjust: str = ""
 ) -> pd.DataFrame:
     """
@@ -371,12 +441,12 @@ def stock_zh_a_minute(
         "ma": "no",
         "datalen": "1970",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_text = r.text
     try:
         data_json = json.loads(data_text.split("=(")[1].split(");")[0])
         temp_df = pd.DataFrame(data_json).iloc[:, :7]
-    except:  # noqa: E722
+    except Exception:
         url = f"https://quotes.sina.cn/cn/api/jsonp_v2.php/var%20_{symbol}_{period}_1658852984203=/CN_MarketDataService.getKLineData"
         params = {
             "symbol": symbol,
@@ -384,77 +454,52 @@ def stock_zh_a_minute(
             "ma": "no",
             "datalen": "1970",
         }
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_text = r.text
         data_json = json.loads(data_text.split("=(")[1].split(");")[0])
         temp_df = pd.DataFrame(data_json).iloc[:, :7]
     if temp_df.empty:
-        print(f"{symbol} 股票数据不存在，请检查是否已退市")
+        warnings.warn(f"{symbol} 股票数据不存在，请检查是否已退市")
         return pd.DataFrame()
-    try:
-        stock_zh_a_daily(symbol=symbol, adjust="qfq")
-    except:  # noqa: E722
-        return temp_df
-
     if adjust == "":
         return temp_df
-
-    if adjust == "qfq":
-        temp_df[["date", "time"]] = temp_df["day"].str.split(" ", expand=True)
-        # 处理没有最后一分钟的情况
-        need_df = temp_df[
-            [
-                True if "09:31:00" <= item <= "15:00:00" else False
-                for item in temp_df["time"]
-            ]
-        ]
-        need_df.drop_duplicates(subset=["date"], keep="last", inplace=True)
-        need_df.index = pd.to_datetime(need_df["date"])
-        stock_zh_a_daily_qfq_df = stock_zh_a_daily(symbol=symbol, adjust="qfq")
-        stock_zh_a_daily_qfq_df.index = pd.to_datetime(stock_zh_a_daily_qfq_df["date"])
-        result_df = stock_zh_a_daily_qfq_df.iloc[-len(need_df) :, :]["close"].astype(
-            float
-        ) / need_df["close"].astype(float)
-        temp_df.index = pd.to_datetime(temp_df["date"])
-        merged_df = pd.merge(temp_df, result_df, left_index=True, right_index=True)
-        merged_df["open"] = merged_df["open"].astype(float) * merged_df["close_y"]
-        merged_df["high"] = merged_df["high"].astype(float) * merged_df["close_y"]
-        merged_df["low"] = merged_df["low"].astype(float) * merged_df["close_y"]
-        merged_df["close"] = merged_df["close_x"].astype(float) * merged_df["close_y"]
-        temp_df = merged_df[["day", "open", "high", "low", "close", "volume", "amount"]]
-        temp_df.reset_index(drop=True, inplace=True)
-        return temp_df
-    if adjust == "hfq":
-        temp_df[["date", "time"]] = temp_df["day"].str.split(" ", expand=True)
-        # 处理没有最后一分钟的情况
-        need_df = temp_df[
-            [
-                True if "09:31:00" <= item <= "15:00:00" else False
-                for item in temp_df["time"]
-            ]
-        ]
-        need_df.drop_duplicates(subset=["date"], keep="last", inplace=True)
-        need_df.index = pd.to_datetime(need_df["date"])
-        stock_zh_a_daily_hfq_df = stock_zh_a_daily(symbol=symbol, adjust="hfq")
-        stock_zh_a_daily_hfq_df.index = pd.to_datetime(stock_zh_a_daily_hfq_df["date"])
-        result_df = stock_zh_a_daily_hfq_df.iloc[-len(need_df) :, :]["close"].astype(
-            float
-        ) / need_df["close"].astype(float)
-        temp_df.index = pd.to_datetime(temp_df["date"])
-        merged_df = pd.merge(temp_df, result_df, left_index=True, right_index=True)
-        merged_df["open"] = merged_df["open"].astype(float) * merged_df["close_y"]
-        merged_df["high"] = merged_df["high"].astype(float) * merged_df["close_y"]
-        merged_df["low"] = merged_df["low"].astype(float) * merged_df["close_y"]
-        merged_df["close"] = merged_df["close_x"].astype(float) * merged_df["close_y"]
-        temp_df = merged_df[["day", "open", "high", "low", "close", "volume", "amount"]]
-        temp_df.reset_index(drop=True, inplace=True)
-        return temp_df
-    else:
+    if adjust not in ("qfq", "hfq"):
         return pd.DataFrame()
+    # 只在需要复权时取一次对应口径的日线；原先无论 adjust 为何都先多取一次前复权日线，
+    # 白白多发 3 个请求并新建一个解密用的 V8 实例（#7478）
+    try:
+        daily_df = stock_zh_a_hist_sina(symbol=symbol, adjust=adjust)
+    except Exception as e:
+        # 指数等没有复权数据的品种取不到复权日线，此时照旧返回不复权的分钟数据
+        warnings.warn(f"{symbol} 没有复权日线数据（{e}），返回不复权的分钟数据")
+        return temp_df
+    temp_df[["date", "time"]] = temp_df["day"].str.split(" ", expand=True)
+    # 处理没有最后一分钟的情况
+    need_df = temp_df[
+        [
+            True if "09:31:00" <= item <= "15:00:00" else False
+            for item in temp_df["time"]
+        ]
+    ]
+    need_df = need_df.drop_duplicates(subset=["date"], keep="last")
+    need_df.index = pd.to_datetime(need_df["date"])
+    daily_df.index = pd.to_datetime(daily_df["date"])
+    result_df = daily_df.iloc[-len(need_df) :, :]["close"].astype(float) / need_df[
+        "close"
+    ].astype(float)
+    temp_df.index = pd.to_datetime(temp_df["date"])
+    merged_df = pd.merge(temp_df, result_df, left_index=True, right_index=True)
+    merged_df["open"] = merged_df["open"].astype(float) * merged_df["close_y"]
+    merged_df["high"] = merged_df["high"].astype(float) * merged_df["close_y"]
+    merged_df["low"] = merged_df["low"].astype(float) * merged_df["close_y"]
+    merged_df["close"] = merged_df["close_x"].astype(float) * merged_df["close_y"]
+    temp_df = merged_df[["day", "open", "high", "low", "close", "volume", "amount"]]
+    temp_df = temp_df.reset_index(drop=True)
+    return temp_df
 
 
 if __name__ == "__main__":
-    stock_zh_a_daily_hfq_df_one = stock_zh_a_daily(
+    stock_zh_a_daily_hfq_df_one = stock_zh_a_hist_sina(
         symbol="sz000002",
         start_date="19910403",
         end_date="20260109",
@@ -462,7 +507,7 @@ if __name__ == "__main__":
     )
     print(stock_zh_a_daily_hfq_df_one)
 
-    stock_zh_a_daily_hfq_df_three = stock_zh_a_daily(
+    stock_zh_a_daily_hfq_df_three = stock_zh_a_hist_sina(
         symbol="sz000001",
         start_date="19900103",
         end_date="20210118",
@@ -470,49 +515,51 @@ if __name__ == "__main__":
     )
     print(stock_zh_a_daily_hfq_df_three)
 
-    stock_zh_a_daily_hfq_df_two = stock_zh_a_daily(
+    stock_zh_a_daily_hfq_df_two = stock_zh_a_hist_sina(
         symbol="sh000001", start_date="20101103", end_date="20210510"
     )
     print(stock_zh_a_daily_hfq_df_two)
 
-    qfq_factor_df = stock_zh_a_daily(symbol="sz000002", adjust="qfq-factor")
+    qfq_factor_df = stock_zh_a_hist_sina(symbol="sz000002", adjust="qfq-factor")
     print(qfq_factor_df)
 
-    hfq_factor_df = stock_zh_a_daily(symbol="sz000002", adjust="hfq-factor")
+    hfq_factor_df = stock_zh_a_hist_sina(symbol="sz000002", adjust="hfq-factor")
     print(hfq_factor_df)
 
-    stock_zh_a_daily_hfq_factor_df = stock_zh_a_daily(
+    stock_zh_a_daily_hfq_factor_df = stock_zh_a_hist_sina(
         symbol="sz000002", adjust="hfq-factor"
     )
     print(stock_zh_a_daily_hfq_factor_df)
 
-    stock_zh_a_daily_df = stock_zh_a_daily(
+    stock_zh_a_daily_sina_df = stock_zh_a_hist_sina(
         symbol="sz300798", start_date="20200601", end_date="20231101", adjust="hfq"
     )
-    print(stock_zh_a_daily_df)
+    print(stock_zh_a_daily_sina_df)
 
-    stock_zh_a_cdr_daily_df = stock_zh_a_cdr_daily(
+    stock_zh_a_cdr_daily_sina_df = stock_zh_a_cdr_hist_sina(
         symbol="sh689009", start_date="20201103", end_date="20201116"
     )
-    print(stock_zh_a_cdr_daily_df)
+    print(stock_zh_a_cdr_daily_sina_df)
 
-    stock_zh_a_spot_df = stock_zh_a_spot()
-    print(stock_zh_a_spot_df)
+    stock_zh_a_spot_sina_df = stock_zh_a_spot_sina()
+    print(stock_zh_a_spot_sina_df)
 
-    stock_zh_a_minute_df = stock_zh_a_minute(
+    stock_zh_a_hist_min_sina_df = stock_zh_a_hist_min_sina(
         symbol="sh600751", period="1", adjust="qfq"
     )
-    print(stock_zh_a_minute_df)
+    print(stock_zh_a_hist_min_sina_df)
 
-    stock_zh_a_minute_df = stock_zh_a_minute(
+    stock_zh_a_hist_min_sina_df = stock_zh_a_hist_min_sina(
         symbol="sh600519", period="1", adjust="hfq"
     )
-    print(stock_zh_a_minute_df)
+    print(stock_zh_a_hist_min_sina_df)
 
-    stock_zh_a_minute_df = stock_zh_a_minute(symbol="sh600751", period="1", adjust="")
-    print(stock_zh_a_minute_df)
+    stock_zh_a_hist_min_sina_df = stock_zh_a_hist_min_sina(
+        symbol="sh600751", period="1", adjust=""
+    )
+    print(stock_zh_a_hist_min_sina_df)
 
-    stock_zh_a_cdr_daily_df = stock_zh_a_cdr_daily(
+    stock_zh_a_cdr_daily_sina_df = stock_zh_a_cdr_hist_sina(
         symbol="sh689009", start_date="19900101", end_date="22201116"
     )
-    print(stock_zh_a_cdr_daily_df)
+    print(stock_zh_a_cdr_daily_sina_df)

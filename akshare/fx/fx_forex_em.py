@@ -7,13 +7,13 @@ https://quote.eastmoney.com/center/gridlist.html#forex_all
 """
 
 import pandas as pd
-import requests
 
 from akshare.fx.cons_forex import symbol_market_map
+from akshare.utils import http
 from akshare.utils.func import fetch_paginated_data
 
 
-def forex_spot_em() -> pd.DataFrame:
+def fx_realtime_em() -> pd.DataFrame:
     """
     东方财富网-行情中心-外汇市场-所有汇率-实时行情数据
     https://quote.eastmoney.com/center/gridlist.html#forex_all
@@ -35,7 +35,7 @@ def forex_spot_em() -> pd.DataFrame:
         "wbp2u": "|0|0|0|web",
     }
     temp_df = fetch_paginated_data(url, params)
-    temp_df.rename(
+    temp_df = temp_df.rename(
         columns={
             "index": "序号",
             "f12": "代码",
@@ -48,7 +48,6 @@ def forex_spot_em() -> pd.DataFrame:
             "f16": "最低",
             "f18": "昨收",
         },
-        inplace=True,
     )
     temp_df = temp_df[
         [
@@ -74,11 +73,11 @@ def forex_spot_em() -> pd.DataFrame:
     return temp_df
 
 
-def forex_hist_em(symbol: str = "USDCNH") -> pd.DataFrame:
+def fx_hist_em(symbol: str = "USDCNH") -> pd.DataFrame:
     """
     东方财富网-行情中心-外汇市场-所有汇率-历史行情数据
     https://quote.eastmoney.com/cnyrate/EURCNYC.html
-    :param symbol: 品种代码；可以通过 ak.forex_spot_em() 来获取所有可获取历史行情数据的品种代码
+    :param symbol: 品种代码；可以通过 ak.fx_realtime_em() 来获取所有可获取历史行情数据的品种代码
     :type symbol: str
     :return: 历史行情数据
     :rtype: pandas.DataFrame
@@ -97,7 +96,7 @@ def forex_hist_em(symbol: str = "USDCNH") -> pd.DataFrame:
         "ut": "f057cbcbce2a86e2866ab8877db1d059",
         "forcect": 1,
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame([item.split(",") for item in data_json["data"]["klines"]])
     temp_df["code"] = data_json["data"]["code"]
@@ -142,8 +141,8 @@ def forex_hist_em(symbol: str = "USDCNH") -> pd.DataFrame:
 
 
 if __name__ == "__main__":
-    forex_spot_em_df = forex_spot_em()
-    print(forex_spot_em_df)
+    fx_realtime_em_df = fx_realtime_em()
+    print(fx_realtime_em_df)
 
-    forex_hist_em_df = forex_hist_em(symbol="USDCNH")
-    print(forex_hist_em_df)
+    fx_hist_em_df = fx_hist_em(symbol="USDCNH")
+    print(fx_hist_em_df)

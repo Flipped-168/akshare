@@ -288,10 +288,10 @@
 
 ## 期货基础数据
 
-(futures_fees_info)=
+(futures_fee_ctp)=
 ### 期货交易费用参照表
 
-接口：futures_fees_info
+接口：futures_fee_ctp
 
 目标地址：http://openctp.cn/fees.html
 
@@ -307,52 +307,54 @@
 
 输出参数
 
-| 名称          | 类型      | 描述 |
-|-------------|---------|----|
-| 交易所         | str     | -  |
-| 合约代码        | str     | -  |
-| 合约名称        | str     | -  |
-| 品种代码        | str     | -  |
-| 品种名称        | str     | -  |
-| 合约乘数        | int64   | -  |
-| 最小跳动        | float64 | -  |
-| 开仓费率（按金额）   | float64 | -  |
-| 开仓费用（按手）    | float64 | -  |
-| 平仓费率（按金额）   | float64 | -  |
-| 平仓费用（按手）    | float64 | -  |
-| 平今费率（按金额）   | float64 | -  |
-| 平今费用（按手）    | float64 | -  |
-| 做多保证金率（按金额） | float64 | -  |
-| 做多保证金（按手）   | int64   | -  |
-| 做空保证金率（按金额） | float64 | -  |
-| 做空保证金（按手）   | int64   | -  |
-| 上日结算价       | float64 | -  |
-| 上日收盘价       | float64 | -  |
-| 最新价         | float64 | -  |
-| 成交量         | int64   | -  |
-| 持仓量         | int64   | -  |
-| 1手开仓费用      | float64 | -  |
-| 1手平仓费用      | float64 | -  |
-| 1手平今费用      | float64 | -  |
-| 做多1手保证金     | float64 | -  |
-| 做空1手保证金     | float64 | -  |
-| 1Tick平仓盈亏   | float64 | -  |
-| 2Tick平仓盈亏   | float64 | -  |
-| 1Tick平仓收益率  | str     | -  |
-| 2Tick平仓收益率  | str     | -  |
-| 1Tick平今盈亏   | float64 | -  |
-| 2Tick平今盈亏   | float64 | -  |
-| 1Tick平今收益率  | str     | -  |
-| 2Tick平今收益率  | str     | -  |
-| 更新时间        | str     | -  |
+| 名称             | 类型    | 描述 |
+|------------------|---------|------|
+| 交易所           | str     | -    |
+| 合约代码         | str     | -    |
+| 合约名称         | str     | -    |
+| 品种代码         | str     | -    |
+| 品种名称         | str     | -    |
+| 合约乘数         | int64   | -    |
+| 最小跳动         | float64 | -    |
+| 开仓费率         | float64 | -    |
+| 开仓费用/手      | float64 | -    |
+| 平仓费率         | float64 | -    |
+| 平仓费用/手      | float64 | -    |
+| 平今费率         | float64 | -    |
+| 平今费用/手      | float64 | -    |
+| 做多保证金率     | float64 | -    |
+| 做多保证金/手    | int64   | -    |
+| 做空保证金率     | float64 | -    |
+| 做空保证金/手    | int64   | -    |
+| 上日结算价       | float64 | -    |
+| 上日收盘价       | float64 | -    |
+| 最新价           | float64 | -    |
+| 成交量           | int64   | -    |
+| 持仓量           | int64   | -    |
+| 1手开仓费用      | float64 | -    |
+| 1手平仓费用      | float64 | -    |
+| 1手平今费用      | float64 | -    |
+| 做多1手保证金    | float64 | -    |
+| 做空1手保证金    | float64 | -    |
+| 1手市值          | float64 | -    |
+| 1Tick平仓盈亏    | float64 | -    |
+| 1Tick平仓净利    | float64 | -    |
+| 2Tick平仓净利    | float64 | -    |
+| 1Tick平仓收益率% | float64 | -    |
+| 2Tick平仓收益率% | float64 | -    |
+| 1Tick平今净利    | float64 | -    |
+| 2Tick平今净利    | float64 | -    |
+| 1Tick平今收益率% | float64 | -    |
+| 2Tick平今收益率% | float64 | -    |
+| 更新时间         | str     | -    |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_fees_info_df = ak.futures_fees_info()
-print(futures_fees_info_df)
+futures_fee_ctp_df = ak.futures_fee_ctp()
+print(futures_fee_ctp_df)
 ```
 
 数据示例
@@ -373,10 +375,10 @@ print(futures_fees_info_df)
 [769 rows x 36 columns]
 ```
 
-(futures_comm_info)=
+(futures_fee_9qihuo)=
 ### 期货手续费与保证金
 
-接口：futures_comm_info
+接口：futures_fee_9qihuo
 
 目标地址：https://www.9qihuo.com/qihuoshouxufei
 
@@ -421,8 +423,8 @@ print(futures_fees_info_df)
 ```python
 import akshare as ak
 
-futures_comm_info_df = ak.futures_comm_info(symbol="所有")
-print(futures_comm_info_df)
+futures_fee_9qihuo_df = ak.futures_fee_9qihuo(symbol="所有")
+print(futures_fee_9qihuo_df)
 ```
 
 数据示例
@@ -443,10 +445,10 @@ print(futures_comm_info_df)
 [700 rows x 21 columns]
 ```
 
-(futures_comm_js)=
+(futures_fee_js)=
 #### 金十数据
 
-接口：futures_comm_js
+接口：futures_fee_js
 
 目标地址：https://www.jin10.com/
 
@@ -488,8 +490,8 @@ print(futures_comm_info_df)
 ```python
 import akshare as ak
 
-futures_comm_js_df = ak.futures_comm_js(date="20260213")
-print(futures_comm_js_df)
+futures_fee_js_df = ak.futures_fee_js(date="20260213")
+print(futures_fee_js_df)
 ```
 
 数据示例
@@ -510,16 +512,16 @@ print(futures_comm_js_df)
 [90 rows x 18 columns]
 ```
 
-(futures_rule)=
-### 期货规则-交易日历表
+(futures_trading_rule_gtja)=
+### 期货规则-交易参数表
 
-接口：futures_rule
+接口：futures_trading_rule_gtja
 
 目标地址：https://www.gtjaqh.com/pc/calendar.html
 
-描述：国泰君安期货-交易日历数据表
+描述：国泰君安期货-期货交易参数表，包含各品种的交易保证金比例、涨跌停板幅度、合约乘数、最小变动价位与限价单每笔最大下单手数
 
-限量：单次返回指定交易日所有合约的交易日历数据
+限量：单次返回指定交易日所有品种的交易参数
 
 输入参数
 
@@ -547,8 +549,8 @@ print(futures_comm_js_df)
 ```python
 import akshare as ak
 
-futures_rule_df = ak.futures_rule(date="20231205")
-print(futures_rule_df)
+futures_trading_rule_gtja_df = ak.futures_trading_rule_gtja(date="20231205")
+print(futures_trading_rule_gtja_df)
 ```
 
 数据示例
@@ -636,7 +638,7 @@ print(futures_inventory_99_df)
 
 | 名称     | 类型  | 描述                                                                         |
 |--------|-----|----------------------------------------------------------------------------|
-| symbol | str | symbol="A"；支持品种代码和中文名称，中文名称参见：https://data.eastmoney.com/ifdata/kcsj.html |
+| symbol | str | symbol="A"；支持品种代码（不区分大小写）和中文名称，中文名称参见：https://data.eastmoney.com/ifdata/kcsj.html |
 
 输出参数
 
@@ -658,26 +660,26 @@ print(futures_inventory_em_df)
 数据示例
 
 ```
-        日期     库存     增减
-0   2024-11-19  15522    NaN
-1   2024-11-20  15522    0.0
-2   2024-11-21  16322  800.0
-3   2024-11-22  16902  580.0
-4   2024-11-25  17139  237.0
-..         ...    ...    ...
-61  2025-02-21  38028    0.0
-62  2025-02-24  38146  118.0
-63  2025-02-25  38146    0.0
-64  2025-02-26  37696 -450.0
-65  2025-02-27  37696    0.0
-[66 rows x 3 columns]
+            日期     库存      增减
+0   2026-08-05  43364     NaN
+1   2026-08-06  43364     0.0
+2   2026-08-07  43364     0.0
+3   2026-08-10  43364     0.0
+4   2026-08-11  43344   -20.0
+..         ...    ...     ...
+62  2026-11-09  84689   369.0
+63  2026-11-10  87377  2688.0
+64  2026-11-11  85760 -1617.0
+65  2026-11-12  85844    84.0
+66  2026-11-13  86787   943.0
+[67 rows x 3 columns]
 ```
 
 ### 展期收益率
 
 展期收益率是由不同交割月的价差除以相隔月份数计算得来，它反映了市场对该品种在近期交割和远期交割的价差预期。
 
-在 [AKShare](https://github.com/akfamily/akshare) 中可以通过 **get_roll_yield_bar** 接口下载展期收益率数据。
+在 [AKShare](https://github.com/akfamily/akshare) 中可以通过 **futures_roll_yield_bar** 接口下载展期收益率数据。
 
 这里展期收益率列表的序列类型分为三种，分别可以通过：
 
@@ -692,7 +694,7 @@ print(futures_inventory_em_df)
 ```python
 import akshare as ak
 
-ak.get_roll_yield_bar(type_method="date", var="RB", start_day="20191009", end_day="20191030")  # 需要收盘收运行
+ak.futures_roll_yield_bar(type_method="date", symbol="RB", start_date="20191009", end_date="20191030")  # 需要收盘收运行
 ```
 
 其中 "symbol" 类型，调用方法例子为：
@@ -700,7 +702,7 @@ ak.get_roll_yield_bar(type_method="date", var="RB", start_day="20191009", end_da
 ```python
 import akshare as ak
 
-ak.get_roll_yield_bar(type_method="symbol", var="RB", date="20191008")  # 需要收盘收运行
+ak.futures_roll_yield_bar(type_method="symbol", symbol="RB", date="20191008")  # 需要收盘收运行
 ```
 
 其中 "var" 类型，调用方法例子为：
@@ -708,19 +710,114 @@ ak.get_roll_yield_bar(type_method="symbol", var="RB", date="20191008")  # 需要
 ```python
 import akshare as ak
 
-ak.get_roll_yield_bar(type_method="var", date="20191008")  # 需要收盘收运行
+ak.futures_roll_yield_bar(type_method="var", date="20191008")  # 需要收盘收运行
 ```
 
-利用 **get_roll_yield** 接口，可以找到特定合约特定日期的主力合约次主力合约展期收益率，或通过 symbol1 和 symbol2 变量自定义某两个合约的展期收益率。
+利用 **futures_roll_yield** 接口，可以找到特定合约特定日期的主力合约次主力合约展期收益率，或通过 symbol1 和 symbol2 变量自定义某两个合约的展期收益率。
 
 ```python
 import akshare as ak
 
-ak.get_roll_yield(date="20180718", var="IF", symbol1="IF1812", symbol2="IF1811")  # 需要收盘收运行
+ak.futures_roll_yield(date="20180718", symbol="IF", symbol1="IF1812", symbol2="IF1811")  # 需要收盘收运行
 ```
 
 ```{note}
 主力合约和次主力合约的定义，是由该日的各交割月合约持仓量由大到小排序得到。
+```
+
+(futures_roll_yield_bar)=
+#### 展期收益率-序列
+
+接口：futures_roll_yield_bar
+
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：根据各交易所的日行情计算展期收益率；type_method 为 symbol 时返回指定交易日指定品种所有交割月合约的收盘价，为 var 时返回指定交易日所有品种主力与次主力合约的展期收益率，为 date 时返回指定品种在一段时间内每天的展期收益率
+
+限量：单次返回指定条件下的展期收益率数据；需在收盘后调用
+
+输入参数
+
+| 名称          | 类型  | 描述                                                     |
+|-------------|-----|--------------------------------------------------------|
+| type_method | str | type_method="date"；choice of {"symbol", "var", "date"} |
+| symbol         | str | symbol="RB"；品种代码                                          |
+| date        | str | date="20201030"；交易日                                    |
+| start_date   | str | start_date="20261109"；开始日期                              |
+| end_date     | str | end_date="20261113"；结束日期                                |
+
+输出参数
+
+| 名称         | 类型      | 描述                           |
+|------------|---------|------------------------------|
+| （索引）       | object  | 交易日；type_method 为 var 时为品种代码 |
+| roll_yield | float64 | 展期收益率                        |
+| near_by    | str     | 近月合约                         |
+| deferred   | str     | 远月合约                         |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_roll_yield_bar_df = ak.futures_roll_yield_bar(type_method="date", symbol="RB", start_date="20261109", end_date="20261113")
+print(futures_roll_yield_bar_df)
+```
+
+数据示例
+
+```
+            roll_yield near_by deferred
+2026-11-09    0.009886  RB2701   RB2703
+2026-11-10    0.015831  RB2701   RB2703
+2026-11-11   -0.000985  RB2701   RB2705
+2026-11-12   -0.003966  RB2701   RB2705
+2026-11-13   -0.001976  RB2701   RB2705
+```
+
+(futures_roll_yield)=
+#### 展期收益率-单日
+
+接口：futures_roll_yield
+
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：指定交易日指定品种主力与次主力合约的展期收益率；也可以用 symbol1、symbol2 指定任意两个合约
+
+限量：单次返回指定交易日的展期收益率；非交易日或该品种不足两个合约时返回只有列名的空表
+
+输入参数
+
+| 名称      | 类型               | 描述                                             |
+|---------|------------------|------------------------------------------------|
+| date    | str              | date="20261113"；交易日                            |
+| symbol     | str              | symbol="RB"；品种代码                                  |
+| symbol1 | str              | symbol1=None；合约 1，与 symbol2 同时指定时计算这两个合约的展期收益率 |
+| symbol2 | str              | symbol2=None；合约 2                              |
+| df      | pandas.DataFrame | df=None；已获取的日行情数据，默认为 None，由接口自行获取             |
+
+输出参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| roll_yield | float64 | 展期收益率 |
+| near_by | object | 近月合约 |
+| deferred | object | 远月合约 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_roll_yield_df = ak.futures_roll_yield(date="20261113", symbol="RB")
+print(futures_roll_yield_df)
+```
+
+数据示例
+
+```
+   roll_yield near_by deferred
+0   -0.001976  RB2701   RB2705
 ```
 
 ### 注册仓单
@@ -730,7 +827,7 @@ ak.get_roll_yield(date="20180718", var="IF", symbol1="IF1812", symbol2="IF1811")
 ```python
 import akshare as ak
 
-ak.get_receipt(start_date="20180712", end_date="20180719", vars_list=["CU", "NI"])
+ak.futures_receipt(start_date="20180712", end_date="20180719", symbols="CU,NI")
 ```
 
 ```{note}
@@ -739,6 +836,53 @@ ak.get_receipt(start_date="20180712", end_date="20180719", vars_list=["CU", "NI"
 2. 在研究仓单的方向变化时，需要考虑一些品种的年度周期性，如农产品的收割季、工业品的开工季等；
 
 3. 需考虑到交割日的仓单变化。
+```
+
+(futures_receipt)=
+#### 注册仓单-汇总
+
+接口：futures_receipt
+
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：各交易所公布的注册仓单日数据，按品种汇总
+
+限量：单次返回指定时间段指定品种的注册仓单数据；大连商品交易所的品种暂时无法获取
+
+输入参数
+
+| 名称         | 类型   | 描述                                    |
+|------------|------|---------------------------------------|
+| start_date | str  | start_date="20261112"；开始日期            |
+| end_date   | str  | end_date="20261113"；结束日期              |
+| symbols  | str  | symbols="CU,NI"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称          | 类型    | 描述      |
+|-------------|-------|---------|
+| var         | str   | 品种代码    |
+| receipt     | int64 | 注册仓单量   |
+| receipt_chg | int64 | 注册仓单变化量 |
+| date        | str   | 交易日     |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_receipt_df = ak.futures_receipt(start_date="20261112", end_date="20261113", symbols="CU,NI")
+print(futures_receipt_df)
+```
+
+数据示例
+
+```
+  var  receipt  receipt_chg      date
+0  CU     2444          -76  20261112
+1  NI    88422          667  20261112
+2  CU     2270         -174  20261113
+3  NI    88596          174  20261113
 ```
 
 ### 现货价格和基差
@@ -882,7 +1026,7 @@ print(futures_spot_price_previous_df)
 ```python
 import akshare as ak
 
-futures_spot_price_daily_df = ak.futures_spot_price_daily(start_day="20240415", end_day="20240418", vars_list=["CU", "RB"])
+futures_spot_price_daily_df = ak.futures_spot_price_daily(start_date="20240415", end_date="20240418", symbols="CU,RB")
 print(futures_spot_price_daily_df)
 ```
 
@@ -903,6 +1047,186 @@ print(futures_spot_price_daily_df)
 现货价格是从生意社网站采集的，仅支持从 2011 年至今每个交易日数据。
 ```
 
+(futures_spot_price)=
+#### 现货价格和基差-单日
+
+接口：futures_spot_price
+
+目标地址：https://www.100ppi.com/sf/
+
+描述：生意社-指定交易日大宗商品的现货价格及相应基差
+
+限量：单次返回指定交易日指定品种的现货价格和基差；只能获取近期的数据，更早的日期使用 futures_spot_price_previous
+
+输入参数
+
+| 名称        | 类型   | 描述                                    |
+|-----------|------|---------------------------------------|
+| date      | str  | date="20261113"；交易日                   |
+| symbols | str  | symbols="CU,RB"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                      | 类型      | 描述             |
+|-------------------------|---------|----------------|
+| date                    | str     | 交易日            |
+| symbol                  | str     | 合约代码           |
+| spot_price              | float64 | 现货价格           |
+| near_contract           | str     | 临近交割合约         |
+| near_contract_price     | float64 | 临近交割合约结算价      |
+| dominant_contract       | str     | 主力合约           |
+| dominant_contract_price | float64 | 主力合约结算价        |
+| near_month              | str     | 临近交割合约的交割月     |
+| dominant_month          | str     | 主力合约的交割月       |
+| near_basis              | float64 | 临近交割合约相对现货的基差  |
+| dom_basis               | float64 | 主力合约相对现货的基差    |
+| near_basis_rate         | float64 | 临近交割合约相对现货的基差率 |
+| dom_basis_rate          | float64 | 主力合约相对现货的基差率   |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_spot_price_df = ak.futures_spot_price(date="20261113")
+print(futures_spot_price_df)
+```
+
+数据示例
+
+```
+        date symbol  ...  near_basis_rate  dom_basis_rate
+0   20261113      C  ...        -0.020457       -0.003584
+1   20261113      A  ...         0.017878        0.020629
+2   20261113      M  ...        -0.028427       -0.006001
+3   20261113      Y  ...         0.001804       -0.008681
+4   20261113      P  ...         0.004251        0.002349
+..    ...
+49  20261113     SS  ...        -0.022183       -0.018310
+50  20261113     BR  ...         0.002430       -0.026731
+51  20261113     SI  ...        -0.127883       -0.095912
+52  20261113     LC  ...        -0.002198       -0.004615
+53  20261113     PS  ...        -0.211744       -0.213721
+[54 rows x 13 columns]
+```
+
+(futures_spot_price_previous)=
+#### 现货价格和基差-历史
+
+接口：futures_spot_price_previous
+
+目标地址：https://www.100ppi.com/sf/day-2017-09-12.html
+
+描述：生意社-历史交易日大宗商品的现货价格及相应基差
+
+限量：单次返回指定历史交易日所有品种的现货价格和基差
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20240430"；交易日 |
+
+输出参数
+
+| 名称          | 类型      | 描述 |
+|-------------|---------|----|
+| 商品          | str     | -  |
+| 现货价格        | str     | -  |
+| 主力合约代码      | str     | -  |
+| 主力合约价格      | str     | -  |
+| 主力合约基差      | float64 | -  |
+| 主力合约变动百分比   | str     | -  |
+| 180日内主力基差最高 | str     | -  |
+| 180日内主力基差最低 | str     | -  |
+| 180日内主力基差平均 | str     | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_spot_price_previous_df = ak.futures_spot_price_previous(date="20240430")
+print(futures_spot_price_previous_df)
+```
+
+数据示例
+
+```
+       商品     现货价格 主力合约代码  ... 180日内主力基差最高 180日内主力基差最低 180日内主力基差平均
+0       铜  81593.3   2406  ...     1203.33    -1901.67       49.49
+1     螺纹钢  3586.22   2410  ...      121.89     -167.78      -14.55
+2       锌    23378   2406  ...      304.00     -450.00       -0.10
+3       铝    20540   2406  ...      268.33     -301.67       10.40
+4      黄金   547.64   2408  ...        6.84       -8.35       -1.26
+..    ...
+46    苯乙烯     9530   2406  ...      506.00     -293.00       53.58
+47  液化石油气     5052   2406  ...      857.00     -102.00      315.51
+48     生猪    14.85   2409  ...     2065.00    -3415.00     -431.58
+49    工业硅    13660   2406  ...     2160.00      810.00     1622.46
+50    碳酸锂   115400   2407  ...    33650.00   -18000.00     6675.42
+[51 rows x 9 columns]
+```
+
+(futures_spot_price_daily)=
+#### 现货价格和基差-时间段
+
+接口：futures_spot_price_daily
+
+目标地址：https://www.100ppi.com/sf/
+
+描述：生意社-指定时间段内大宗商品的现货价格及相应基差
+
+限量：单次返回指定时间段指定品种的现货价格和基差；逐日请求，时间段不宜过长
+
+输入参数
+
+| 名称        | 类型   | 描述                                    |
+|-----------|------|---------------------------------------|
+| start_date | str  | start_date="20261111"；开始日期             |
+| end_date   | str  | end_date="20261113"；结束日期               |
+| symbols | str  | symbols="CU,RB"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                      | 类型      | 描述             |
+|-------------------------|---------|----------------|
+| date                    | str     | 交易日            |
+| symbol                  | str     | 合约代码           |
+| spot_price              | float64 | 现货价格           |
+| near_contract           | str     | 临近交割合约         |
+| near_contract_price     | float64 | 临近交割合约结算价      |
+| dominant_contract       | str     | 主力合约           |
+| dominant_contract_price | float64 | 主力合约结算价        |
+| near_month              | str     | 临近交割合约的交割月     |
+| dominant_month          | str     | 主力合约的交割月       |
+| near_basis              | float64 | 临近交割合约相对现货的基差  |
+| dom_basis               | float64 | 主力合约相对现货的基差    |
+| near_basis_rate         | float64 | 临近交割合约相对现货的基差率 |
+| dom_basis_rate          | float64 | 主力合约相对现货的基差率   |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_spot_price_daily_df = ak.futures_spot_price_daily(start_date="20261111", end_date="20261113", symbols="CU,RB")
+print(futures_spot_price_daily_df)
+```
+
+数据示例
+
+```
+       date symbol  spot_price  ...  dom_basis  near_basis_rate  dom_basis_rate
+0  20261111     CU   108321.67  ...   -2501.67        -0.004816       -0.023095
+1  20261111     RB     3106.50  ...     -61.50        -0.031386       -0.019797
+2  20261112     CU   108715.00  ...   -3765.00        -0.007773       -0.034632
+3  20261112     RB     3104.00  ...     -80.00        -0.033505       -0.025773
+4  20261113     CU   109340.00  ...   -4190.00        -0.010609       -0.038321
+5  20261113     RB     3104.16  ...     -69.16        -0.033555       -0.022280
+[6 rows x 13 columns]
+```
+
 ### 会员持仓排名
 
 自从**蜘蛛网策略**问世以来，会员持仓数据日益受到关注。数据的获取方式如下所示：
@@ -911,8 +1235,8 @@ print(futures_spot_price_daily_df)
 ```python
 import akshare as ak
 
-get_rank_sum_daily_df = ak.get_rank_sum_daily(start_day="20180718", end_day="20180719", vars_list=["IF", "C"])
-print(get_rank_sum_daily_df)
+futures_rank_sum_daily_df = ak.futures_rank_sum_daily(start_date="20180718", end_date="20180719", symbols="IF,C")
+print(futures_rank_sum_daily_df)
 ```
 
 获取某交易日某品种的持仓排名榜
@@ -920,10 +1244,10 @@ print(get_rank_sum_daily_df)
 ```python
 import akshare as ak
 
-ak.get_dce_rank_table()
-ak.get_cffex_rank_table()
-ak.get_rank_table_czce()
-ak.get_shfe_rank_table()
+ak.futures_rank_table_dce()
+ak.futures_rank_table_cffex()
+ak.futures_rank_table_czce()
+ak.futures_rank_table_shfe()
 ```
 
 代码示例：
@@ -931,8 +1255,8 @@ ak.get_shfe_rank_table()
 ```python
 import akshare as ak
 
-get_rank_table_czce_df = ak.get_rank_table_czce(date='20200213')
-print(get_rank_table_czce_df)
+futures_rank_table_czce_df = ak.futures_rank_table_czce(date='20200213')
+print(futures_rank_table_czce_df)
 ```
 
 ```{note}
@@ -943,210 +1267,559 @@ print(get_rank_table_czce_df)
 3. 因此这里的品种排名和是各合约加总计算得来；郑州交易所公布了各合约排名和品种排名，因此这里都是交易所原始数据。
 ```
 
-(futures_dce_position_rank)=
+(futures_position_rank_dce)=
 #### 大连商品交易所
 
 ```{warning}
 大连商品交易所网站目前启用了瑞数反爬虫验证，该接口暂时无法获取数据，详见{ref}`AKShare 常见问题 <faq-dce>`。
 ```
 
-接口：futures_dce_position_rank
+接口：futures_position_rank_dce
 
 目标地址：http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
 
 描述：大连商品交易所指定交易日的具体合约的持仓排名；大连商品交易所网站目前启用了瑞数反爬虫验证，程序请求会被拒绝（HTTP 412），该接口暂时无法使用，详见[常见问题](https://akshare.akfamily.xyz/faq.html#faq-dce)
 
-限量：单次返回所有合约的持仓排名数据，返回以合约名字为键，具体排名数据为值的字典
+限量：单次返回所有合约的持仓排名数据，每行是一个合约的一个名次
 
 输入参数
 
 | 名称        | 类型   | 描述                                                                                                                    |
 |-----------|------|-----------------------------------------------------------------------------------------------------------------------|
-| date      | str  | date="20200511"；指定交易日，该数据接口可以获取从 2000 年开始的数据，20160104 由于交易所数据问题，返回为空可以调用 **futures_dce_position_rank_other** 来返回数据 |
-| vars_list | list | vars_list=cons.contract_symbols；指定品种，比如：["C", "CS"]                                                                  |
+| date      | str  | date="20200511"；指定交易日，该数据接口可以获取从 2000 年开始的数据，20160104 由于交易所数据问题，返回为空可以调用 **futures_position_rank_other_dce** 来返回数据 |
+| symbols | str  | symbols="C,CS"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
 
-P.S. **futures_dce_position_rank_other** 函数只返回页面显示的活跃合约，返回格式同 **futures_dce_position_rank**
+P.S. **futures_position_rank_other_dce** 函数只返回页面显示的活跃合约，返回格式同 **futures_position_rank_dce**
 
-输出参数-字典
+输出参数
 
-P.S. 这里仅列出值(pandas.DataFrame)的字段信息
-
-| 名称                      | 类型      | 描述      |
-|-------------------------|---------|---------|
-| long_open_interest      | object  | 持买单量    |
-| long_open_interest_chg  | float64 | 持买单量-增减 |
-| long_party_name         | str     | 会员简称    |
-| rank                    | float64 | 名次      |
-| short_open_interest     | float64 | 持卖单量    |
-| short_open_interest_chg | float64 | 持买单量-增减 |
-| short_party_name        | str     | 会员简称    |
-| vol                     | float64 | 成交量     |
-| vol_chg                 | float64 | 成交量-增减  |
-| vol_party_name          | str     | 会员简称    |
-| symbol                  | str     | 具体合约    |
-| variety                 | str     | 品种      |
+| 名称                      | 类型    | 描述          |
+|-------------------------|-------|-------------|
+| symbol                  | str   | 合约代码        |
+| variety                 | str   | 品种代码        |
+| rank                    | int64 | 名次          |
+| vol_party_name          | str   | 成交量排名的会员简称  |
+| vol                     | int64 | 该会员成交量      |
+| vol_chg                 | int64 | 该会员成交量变化量   |
+| long_party_name         | str   | 持买单量排名的会员简称 |
+| long_open_interest      | int64 | 该会员持买单量     |
+| long_open_interest_chg  | int64 | 该会员持买单量变化量  |
+| short_party_name        | str   | 持卖单量排名的会员简称 |
+| short_open_interest     | int64 | 该会员持卖单量     |
+| short_open_interest_chg | int64 | 该会员持卖单量变化量  |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_dce_detail_dict = ak.futures_dce_position_rank(date="20200513")
-print(futures_dce_detail_dict)
+futures_position_rank_dce_df = ak.futures_position_rank_dce(date="20200513")
+print(futures_position_rank_dce_df)
 ```
 
-数据示例-字典
+数据示例
 
 ```
-{'jm2009':    long_open_interest long_open_interest_chg  ...  symbol  variety
-0               9,063                   -253  ...  jm2009       JM
-1               8,255                     65  ...  jm2009       JM
-2               5,954                   -216  ...  jm2009       JM
-3               3,691                   -127  ...  jm2009       JM
-4               3,387                    115  ...  jm2009       JM
-..                ...                    ...  ...     ...      ...
-15              1,539                   -120  ...  jm2009       JM
-16              1,457                    158  ...  jm2009       JM
-17              1,391                     92  ...  jm2009       JM
-18              1,377                    -60  ...  jm2009       JM
-19              1,343                    -40  ...  jm2009       JM
-}
+大连商品交易所网站目前启用了瑞数反爬虫验证，暂时无法获取数据
 ```
 
-(futures_gfex_position_rank)=
+(futures_position_rank_gfex)=
 #### 广州期货交易所
 
-接口：futures_gfex_position_rank
+接口：futures_position_rank_gfex
 
 目标地址：http://www.gfex.com.cn/gfex/rcjccpm/hqsj_tjsj.shtml
 
 描述：广州期货交易所-日成交持仓排名
 
-限量：单次返回所有合约的日成交持仓排名数据，返回以合约名字为键，具体排名数据为值的字典
+限量：单次返回所有合约的日成交持仓排名数据，每行是一个合约的一个名次
 
 输入参数
 
 | 名称        | 类型   | 描述                                                       |
 |-----------|------|----------------------------------------------------------|
 | date      | str  | date="20231113"；指定交易日，该数据接口可以获取从 20231110 开始的日成交持仓排名数据 |
-| vars_list | list | vars_list=None；指定品种，比如：['SI', 'LC']                     |
+| symbols | str  | symbols="SI,LC"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
 
-输出参数-字典
+输出参数
 
-P.S. 这里仅列出值(pandas.DataFrame)的字段信息
-
-| 名称                      | 类型     | 描述      |
-|-------------------------|--------|---------|
-| rank                    | int64  | 名次      |
-| vol_party_name          | str    | 会员简称    |
-| vol                     | int64  | 成交量     |
-| vol_chg                 | int64  | 成交量-增减  |
-| long_party_name         | str    | 会员简称    |
-| long_open_interest      | int64  | 持买单量    |
-| long_open_interest_chg  | int64  | 持买单量-增减 |
-| short_party_name        | str    | 会员简称    |
-| short_open_interest     | int64  | 持卖单量    |
-| short_open_interest_chg | int64  | 持卖单量-增减 |
-| symbol                  | str    | 具体合约    |
-| variety                 | str    | 品种      |
+| 名称                      | 类型    | 描述          |
+|-------------------------|-------|-------------|
+| symbol                  | str   | 合约代码        |
+| variety                 | str   | 品种代码        |
+| rank                    | int64 | 名次          |
+| vol_party_name          | str   | 成交量排名的会员简称  |
+| vol                     | int64 | 该会员成交量      |
+| vol_chg                 | int64 | 该会员成交量变化量   |
+| long_party_name         | str   | 持买单量排名的会员简称 |
+| long_open_interest      | int64 | 该会员持买单量     |
+| long_open_interest_chg  | int64 | 该会员持买单量变化量  |
+| short_party_name        | str   | 持卖单量排名的会员简称 |
+| short_open_interest     | int64 | 该会员持卖单量     |
+| short_open_interest_chg | int64 | 该会员持卖单量变化量  |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_gfex_position_rank_dict = ak.futures_gfex_position_rank(date="20231113")
-print(futures_gfex_position_rank_dict)
+futures_position_rank_gfex_df = ak.futures_position_rank_gfex(date="20261113", symbols="SI")
+print(futures_position_rank_gfex_df)
 ```
 
-数据示例-字典
+数据示例
 
 ```
-{'si2312':     rank vol_party_name   vol  ...  short_open_interest_chg  symbol  variety
-0      1           中信期货  2940  ...                       50  SI2312       SI
-1      2           国海良时  1013  ...                        1  SI2312       SI
-2      3           永安期货   956  ...                     -376  SI2312       SI
-3      4           宝城期货   901  ...                      120  SI2312       SI
-4      5           浙商期货   648  ...                      -10  SI2312       SI
-5      6         国投安信期货   640  ...                     -460  SI2312       SI
-6      7         国泰君安期货   620  ...                      -94  SI2312       SI
-7      8           东证期货   515  ...                        1  SI2312       SI
-8      9           广发期货   352  ...                       52  SI2312       SI
-9     10           南华期货   294  ...                      895  SI2312       SI
-10    11         物产中大期货   275  ...                      -90  SI2312       SI
-11    12           华金期货   263  ...                       24  SI2312       SI
-12    13           广州期货   211  ...                       -4  SI2312       SI
-13    14           华泰期货   205  ...                        0  SI2312       SI
-14    15           国贸期货   185  ...                        0  SI2312       SI
-15    16           中粮期货   178  ...                        2  SI2312       SI
-16    17           申银万国   128  ...                        0  SI2312       SI
-17    18           中原期货   118  ...                      -20  SI2312       SI
-18    19           海证期货   113  ...                      -10  SI2312       SI
-19    20           兴证期货   108  ...                      -22  SI2312       SI
-[20 rows x 12 columns], 'si2401':     rank vol_party_name    vol  ...  short_open_interest_chg  symbol  variety
-0      1           中信期货  11711  ...                     -195  SI2401       SI
-1      2           广州期货   8079  ...                       96  SI2401       SI
-2      3           中信建投   7222  ...                      535  SI2401       SI
-3      4           广发期货   4361  ...                     1045  SI2401       SI
-4      5           华泰期货   3014  ...                       97  SI2401       SI
-5      6           东证期货   2252  ...                       89  SI2401       SI
-6      7         国投安信期货   1897  ...                      -70  SI2401       SI
-7      8           永安期货   1757  ...                       25  SI2401       SI
-8      9           海通期货   1723  ...                      -27  SI2401       SI
-9     10         国泰君安期货   1514  ...                       16  SI2401       SI
-10    11           国海良时   1456  ...                      611  SI2401       SI
-11    12           长安期货   1441  ...                      418  SI2401       SI
-12    13           华闻期货   1307  ...                    -1199  SI2401       SI
-13    14           方正中期   1247  ...                       20  SI2401       SI
-14    15           宝城期货   1158  ...                      317  SI2401       SI
-15    16           华金期货   1052  ...                       35  SI2401       SI
-16    17           信达期货    924  ...                      -45  SI2401       SI
-17    18           兴证期货    866  ...                        2  SI2401       SI
-18    19           浙商期货    777  ...                       19  SI2401       SI
-19    20           徽商期货    761  ...                        5  SI2401       SI
-[20 rows x 12 columns], 'lc2401':     rank vol_party_name     vol  ...  short_open_interest_chg  symbol  variety
-0      1           中信期货  164523  ...                    -1741  LC2401       LC
-1      2           华闻期货   50941  ...                     -284  LC2401       LC
-2      3           海通期货   47107  ...                     -822  LC2401       LC
-3      4           徽商期货   23884  ...                     1523  LC2401       LC
-4      5         东方财富期货   22906  ...                      205  LC2401       LC
-5      6         国泰君安期货   21530  ...                     -277  LC2401       LC
-6      7           中信建投   21033  ...                      541  LC2401       LC
-7      8           渤海期货   20804  ...                     -146  LC2401       LC
-8      9           宝城期货   18449  ...                      568  LC2401       LC
-9     10           东证期货   16656  ...                      -76  LC2401       LC
-10    11           华泰期货   16101  ...                      325  LC2401       LC
-11    12           广发期货   15262  ...                      146  LC2401       LC
-12    13           方正中期   15198  ...                     1664  LC2401       LC
-13    14           银河期货   11187  ...                      863  LC2401       LC
-14    15           东吴期货   10747  ...                      723  LC2401       LC
-15    16           平安期货    9572  ...                      -54  LC2401       LC
-16    17           华安期货    9340  ...                      296  LC2401       LC
-17    18           国信期货    9284  ...                      -44  LC2401       LC
-18    19           民生期货    9213  ...                      -91  LC2401       LC
-19    20           国富期货    9171  ...                     -174  LC2401       LC
-[20 rows x 12 columns], 'lc2407':     rank vol_party_name    vol  ...  short_open_interest_chg  symbol  variety
-0      1           中信期货  36637  ...                      244  LC2407       LC
-1      2           海通期货   4366  ...                       30  LC2407       LC
-2      3           中信建投   3499  ...                       10  LC2407       LC
-3      4         国泰君安期货   3314  ...                      308  LC2407       LC
-4      5           广发期货   3123  ...                       43  LC2407       LC
-5      6         东方财富期货   2976  ...                       82  LC2407       LC
-6      7           东证期货   2782  ...                     -133  LC2407       LC
-7      8           徽商期货   2716  ...                      411  LC2407       LC
-8      9           永安期货   2269  ...                       -7  LC2407       LC
-9     10           华泰期货   2076  ...                       23  LC2407       LC
-10    11           平安期货   2065  ...                       -7  LC2407       LC
-11    12           方正中期   1991  ...                      301  LC2407       LC
-12    13           华闻期货   1956  ...                       -3  LC2407       LC
-13    14           华安期货   1766  ...                       76  LC2407       LC
-14    15           安粮期货   1758  ...                     -190  LC2407       LC
-15    16           申银万国   1481  ...                       19  LC2407       LC
-16    17           东吴期货   1398  ...                       18  LC2407       LC
-17    18           中泰期货   1175  ...                      -93  LC2407       LC
-18    19           先锋期货   1144  ...                      -19  LC2407       LC
-19    20           银河期货   1100  ...                     -218  LC2407       LC
-[20 rows x 12 columns]}
+    symbol variety  ...  short_open_interest  short_open_interest_chg
+0   SI2612      SI  ...                21966                     -961
+1   SI2612      SI  ...                15004                     -956
+2   SI2612      SI  ...                 8757                     -674
+3   SI2612      SI  ...                 5692                      128
+4   SI2612      SI  ...                 4739                     -464
+..     ...     ...  ...                  ...                      ...
+75  SI2703      SI  ...                   88                      -22
+76  SI2703      SI  ...                   80                       40
+77  SI2703      SI  ...                   71                       12
+78  SI2703      SI  ...                   20                        0
+79  SI2703      SI  ...                   17                       -1
+[80 rows x 12 columns]
+```
+
+(futures_rank_sum_daily)=
+#### 会员持仓排名-汇总-时间段
+
+接口：futures_rank_sum_daily
+
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：各交易所前 5、前 10、前 15、前 20 名会员的成交量、多单持仓、空单持仓及其变化量之和；上期所和中金所只公布合约排名，品种排名由各合约加总得到
+
+限量：单次返回指定时间段指定品种的会员持仓排名汇总数据；大连商品交易所的品种暂时无法获取
+
+输入参数
+
+| 名称        | 类型   | 描述                                    |
+|-----------|------|---------------------------------------|
+| start_date | str  | start_date="20261113"；开始日期             |
+| end_date   | str  | end_date="20261113"；结束日期               |
+| symbols | str  | symbols="IF,RB"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                            | 类型     | 描述                 |
+|-------------------------------|--------|--------------------|
+| symbol                        | object | 合约代码               |
+| variety                       | object | 品种代码               |
+| vol_top5                      | object | 前 5 名会员的成交量之和      |
+| vol_chg_top5                  | object | 前 5 名会员的成交量变化量之和   |
+| long_open_interest_top5       | object | 前 5 名会员的持买单量之和     |
+| long_open_interest_chg_top5   | object | 前 5 名会员的持买单量变化量之和  |
+| short_open_interest_top5      | object | 前 5 名会员的持卖单量之和     |
+| short_open_interest_chg_top5  | object | 前 5 名会员的持卖单量变化量之和  |
+| vol_top10                     | object | 前 10 名会员的成交量之和     |
+| vol_chg_top10                 | object | 前 10 名会员的成交量变化量之和  |
+| long_open_interest_top10      | object | 前 10 名会员的持买单量之和    |
+| long_open_interest_chg_top10  | object | 前 10 名会员的持买单量变化量之和 |
+| short_open_interest_top10     | object | 前 10 名会员的持卖单量之和    |
+| short_open_interest_chg_top10 | object | 前 10 名会员的持卖单量变化量之和 |
+| vol_top15                     | object | 前 15 名会员的成交量之和     |
+| vol_chg_top15                 | object | 前 15 名会员的成交量变化量之和  |
+| long_open_interest_top15      | object | 前 15 名会员的持买单量之和    |
+| long_open_interest_chg_top15  | object | 前 15 名会员的持买单量变化量之和 |
+| short_open_interest_top15     | object | 前 15 名会员的持卖单量之和    |
+| short_open_interest_chg_top15 | object | 前 15 名会员的持卖单量变化量之和 |
+| vol_top20                     | object | 前 20 名会员的成交量之和     |
+| vol_chg_top20                 | object | 前 20 名会员的成交量变化量之和  |
+| long_open_interest_top20      | object | 前 20 名会员的持买单量之和    |
+| long_open_interest_chg_top20  | object | 前 20 名会员的持买单量变化量之和 |
+| short_open_interest_top20     | object | 前 20 名会员的持卖单量之和    |
+| short_open_interest_chg_top20 | object | 前 20 名会员的持卖单量变化量之和 |
+| date                          | str    | 交易日                |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_sum_daily_df = ak.futures_rank_sum_daily(start_date="20261113", end_date="20261113", symbols="IF,RB")
+print(futures_rank_sum_daily_df)
+```
+
+数据示例
+
+```
+   symbol variety  ... short_open_interest_chg_top20      date
+0  RB2611      RB  ...                           0.0  20261113
+1  RB2701      RB  ...                      -48724.0  20261113
+2  RB2703      RB  ...                       -4428.0  20261113
+3  RB2705      RB  ...                       20575.0  20261113
+4  IF2611      IF  ...                         898.0  20261113
+5  IF2612      IF  ...                       -1454.0  20261113
+6  IF2703      IF  ...                         189.0  20261113
+7  IF2706      IF  ...                         949.0  20261113
+8      RB      RB  ...                      -32577.0  20261113
+9      IF      IF  ...                         582.0  20261113
+[10 rows x 27 columns]
+```
+
+(futures_rank_sum)=
+#### 会员持仓排名-汇总-单日
+
+接口：futures_rank_sum
+
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：指定交易日各交易所前 5、前 10、前 15、前 20 名会员的成交量、多单持仓、空单持仓及其变化量之和
+
+限量：单次返回指定交易日指定品种的会员持仓排名汇总数据；大连商品交易所的品种暂时无法获取；非交易日返回只有列名的空表，交易所取数失败时抛出 APIError
+
+输入参数
+
+| 名称        | 类型   | 描述                                    |
+|-----------|------|---------------------------------------|
+| date      | str  | date="20261113"；交易日                   |
+| symbols | str  | symbols="IF,RB"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                            | 类型     | 描述                 |
+|-------------------------------|--------|--------------------|
+| symbol                        | object | 合约代码               |
+| variety                       | object | 品种代码               |
+| vol_top5                      | object | 前 5 名会员的成交量之和      |
+| vol_chg_top5                  | object | 前 5 名会员的成交量变化量之和   |
+| long_open_interest_top5       | object | 前 5 名会员的持买单量之和     |
+| long_open_interest_chg_top5   | object | 前 5 名会员的持买单量变化量之和  |
+| short_open_interest_top5      | object | 前 5 名会员的持卖单量之和     |
+| short_open_interest_chg_top5  | object | 前 5 名会员的持卖单量变化量之和  |
+| vol_top10                     | object | 前 10 名会员的成交量之和     |
+| vol_chg_top10                 | object | 前 10 名会员的成交量变化量之和  |
+| long_open_interest_top10      | object | 前 10 名会员的持买单量之和    |
+| long_open_interest_chg_top10  | object | 前 10 名会员的持买单量变化量之和 |
+| short_open_interest_top10     | object | 前 10 名会员的持卖单量之和    |
+| short_open_interest_chg_top10 | object | 前 10 名会员的持卖单量变化量之和 |
+| vol_top15                     | object | 前 15 名会员的成交量之和     |
+| vol_chg_top15                 | object | 前 15 名会员的成交量变化量之和  |
+| long_open_interest_top15      | object | 前 15 名会员的持买单量之和    |
+| long_open_interest_chg_top15  | object | 前 15 名会员的持买单量变化量之和 |
+| short_open_interest_top15     | object | 前 15 名会员的持卖单量之和    |
+| short_open_interest_chg_top15 | object | 前 15 名会员的持卖单量变化量之和 |
+| vol_top20                     | object | 前 20 名会员的成交量之和     |
+| vol_chg_top20                 | object | 前 20 名会员的成交量变化量之和  |
+| long_open_interest_top20      | object | 前 20 名会员的持买单量之和    |
+| long_open_interest_chg_top20  | object | 前 20 名会员的持买单量变化量之和 |
+| short_open_interest_top20     | object | 前 20 名会员的持卖单量之和    |
+| short_open_interest_chg_top20 | object | 前 20 名会员的持卖单量变化量之和 |
+| date                          | str    | 交易日                |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_sum_df = ak.futures_rank_sum(date="20261113", symbols="IF,RB")
+print(futures_rank_sum_df)
+```
+
+数据示例
+
+```
+   symbol variety  ... short_open_interest_chg_top20      date
+0  RB2611      RB  ...                           0.0  20261113
+1  RB2701      RB  ...                      -48724.0  20261113
+2  RB2703      RB  ...                       -4428.0  20261113
+3  RB2705      RB  ...                       20575.0  20261113
+4  IF2611      IF  ...                         898.0  20261113
+5  IF2612      IF  ...                       -1454.0  20261113
+6  IF2703      IF  ...                         189.0  20261113
+7  IF2706      IF  ...                         949.0  20261113
+8      RB      RB  ...                      -32577.0  20261113
+9      IF      IF  ...                         582.0  20261113
+[10 rows x 27 columns]
+```
+
+(futures_rank_table_cffex)=
+#### 会员持仓排名-明细-中金所
+
+接口：futures_rank_table_cffex
+
+目标地址：http://www.cffex.com.cn/ccpm/
+
+描述：中国金融期货交易所前 20 名会员的成交量、持买单量、持卖单量排名明细
+
+限量：单次返回指定交易日指定品种的排名明细，每行是一个合约的一个名次；数据从 20100416 开始
+
+输入参数
+
+| 名称        | 类型   | 描述                              |
+|-----------|------|---------------------------------|
+| date      | str  | date="20261113"；交易日             |
+| symbols | str  | symbols="IF"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                      | 类型     | 描述          |
+|-------------------------|--------|-------------|
+| symbol                  | str    | 合约代码        |
+| variety                 | str    | 品种代码        |
+| rank                    | int64  | 名次          |
+| vol_party_name          | object | 成交量排名的会员简称  |
+| vol                     | int64  | 该会员成交量      |
+| vol_chg                 | int64  | 该会员成交量变化量   |
+| long_party_name         | object | 持买单量排名的会员简称 |
+| long_open_interest      | int64  | 该会员持买单量     |
+| long_open_interest_chg  | int64  | 该会员持买单量变化量  |
+| short_party_name        | object | 持卖单量排名的会员简称 |
+| short_open_interest     | int64  | 该会员持卖单量     |
+| short_open_interest_chg | int64  | 该会员持卖单量变化量  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_table_cffex_df = ak.futures_rank_table_cffex(date="20261113", symbols="IF")
+print(futures_rank_table_cffex_df)
+```
+
+数据示例
+
+```
+    symbol variety  ...  short_open_interest  short_open_interest_chg
+0   IF2611      IF  ...                 7589                      919
+1   IF2611      IF  ...                 6587                     -132
+2   IF2611      IF  ...                 3949                     -461
+3   IF2611      IF  ...                 3128                      244
+4   IF2611      IF  ...                 2102                     -315
+..     ...     ...  ...                  ...                      ...
+79  IF2706      IF  ...                  405                      168
+80  IF2706      IF  ...                  340                       -1
+81  IF2706      IF  ...                  292                       -1
+82  IF2706      IF  ...                  260                       11
+83  IF2706      IF  ...                26271                      949
+[84 rows x 12 columns]
+```
+
+(futures_rank_table_czce)=
+#### 会员持仓排名-明细-郑商所
+
+接口：futures_rank_table_czce
+
+目标地址：https://www.czce.com.cn/cn/jysj/ccpm/H077003004index_1.htm
+
+描述：郑州商品交易所前 20 名会员的成交量、持买仓量、持卖仓量排名明细，包含品种排名与合约排名
+
+限量：单次返回指定交易日的排名明细，每行是一个品种或合约的一个名次
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称                      | 类型      | 描述          |
+|-------------------------|---------|-------------|
+| symbol                  | str     | 品种代码或合约代码   |
+| variety                 | str     | 品种代码        |
+| rank                    | object  | 名次          |
+| vol_party_name          | str     | 成交量排名的会员简称  |
+| vol                     | int64   | 该会员成交量      |
+| vol_chg                 | int64   | 该会员成交量变化量   |
+| long_party_name         | str     | 持买单量排名的会员简称 |
+| long_open_interest      | float64 | 该会员持买单量     |
+| long_open_interest_chg  | float64 | 该会员持买单量变化量  |
+| short_party_name        | str     | 持卖单量排名的会员简称 |
+| short_open_interest     | float64 | 该会员持卖单量     |
+| short_open_interest_chg | float64 | 该会员持卖单量变化量  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_table_czce_df = ak.futures_rank_table_czce(date="20261113")
+print(futures_rank_table_czce_df)
+```
+
+数据示例
+
+```
+     symbol variety  ...  short_open_interest  short_open_interest_chg
+0        AP      AP  ...              17631.0                   1123.0
+1        AP      AP  ...              15881.0                   1405.0
+2        AP      AP  ...              14561.0                  -1612.0
+3        AP      AP  ...              10179.0                   -252.0
+4        AP      AP  ...               9015.0                  -1906.0
+...     ...     ...  ...                  ...                      ...
+2555  UR705      UR  ...                964.0                    -91.0
+2556  UR705      UR  ...                947.0                     30.0
+2557  UR705      UR  ...                910.0                     14.0
+2558  UR705      UR  ...                904.0                      0.0
+2559  UR705      UR  ...                707.0                   -193.0
+[2560 rows x 12 columns]
+```
+
+(futures_rank_table_shfe)=
+#### 会员持仓排名-明细-上期所
+
+接口：futures_rank_table_shfe
+
+目标地址：https://tsite.shfe.com.cn/statements/dataview.html?paramid=kx
+
+描述：上海期货交易所会员成交及持仓排名表；只公布合约排名
+
+限量：单次返回指定交易日指定品种的排名明细，每行是一个合约的一个名次；数据从 20020107 开始
+
+输入参数
+
+| 名称        | 类型   | 描述                              |
+|-----------|------|---------------------------------|
+| date      | str  | date="20261113"；交易日             |
+| symbols | str  | symbols="RB"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                      | 类型      | 描述          |
+|-------------------------|---------|-------------|
+| symbol                  | str     | 合约代码        |
+| variety                 | str     | 品种代码        |
+| rank                    | int64   | 名次          |
+| vol_party_name          | str     | 成交量排名的会员简称  |
+| vol                     | float64 | 该会员成交量      |
+| vol_chg                 | float64 | 该会员成交量变化量   |
+| long_party_name         | str     | 持买单量排名的会员简称 |
+| long_open_interest      | float64 | 该会员持买单量     |
+| long_open_interest_chg  | float64 | 该会员持买单量变化量  |
+| short_party_name        | str     | 持卖单量排名的会员简称 |
+| short_open_interest     | float64 | 该会员持卖单量     |
+| short_open_interest_chg | float64 | 该会员持卖单量变化量  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_table_shfe_df = ak.futures_rank_table_shfe(date="20261113", symbols="RB")
+print(futures_rank_table_shfe_df)
+```
+
+数据示例
+
+```
+    symbol variety  ...  short_open_interest  short_open_interest_chg
+0   RB2611      RB  ...                360.0                      0.0
+1   RB2611      RB  ...                240.0                      0.0
+2   RB2611      RB  ...                240.0                      0.0
+3   RB2611      RB  ...                240.0                      0.0
+4   RB2611      RB  ...                240.0                      0.0
+..     ...     ...  ...                  ...                      ...
+67  RB2705      RB  ...               9187.0                    -64.0
+68  RB2705      RB  ...               8642.0                   1532.0
+69  RB2705      RB  ...               8284.0                   1965.0
+70  RB2705      RB  ...               7852.0                     43.0
+71  RB2705      RB  ...             407616.0                  20575.0
+[72 rows x 12 columns]
+```
+
+(futures_rank_table_dce)=
+#### 会员持仓排名-明细-大商所
+
+接口：futures_rank_table_dce
+
+目标地址：http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
+
+描述：大连商品交易所前 20 名会员的成交量、持买单量、持卖单量排名明细；大连商品交易所网站目前启用了瑞数反爬虫验证，程序请求会被拒绝（HTTP 412），该接口暂时无法获取数据
+
+限量：单次返回指定交易日指定品种的排名明细，每行是一个合约的一个名次
+
+输入参数
+
+| 名称        | 类型   | 描述                             |
+|-----------|------|--------------------------------|
+| date      | str  | date="20230706"；交易日            |
+| symbols | str  | symbols="M"；品种代码，多个品种用英文逗号分隔；默认为空，即全部品种 |
+
+输出参数
+
+| 名称                      | 类型    | 描述          |
+|-------------------------|-------|-------------|
+| symbol                  | str   | 合约代码        |
+| variety                 | str   | 品种代码        |
+| rank                    | int64 | 名次          |
+| vol_party_name          | str   | 成交量排名的会员简称  |
+| vol                     | int64 | 该会员成交量      |
+| vol_chg                 | int64 | 该会员成交量变化量   |
+| long_party_name         | str   | 持买单量排名的会员简称 |
+| long_open_interest      | int64 | 该会员持买单量     |
+| long_open_interest_chg  | int64 | 该会员持买单量变化量  |
+| short_party_name        | str   | 持卖单量排名的会员简称 |
+| short_open_interest     | int64 | 该会员持卖单量     |
+| short_open_interest_chg | int64 | 该会员持卖单量变化量  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_rank_table_dce_df = ak.futures_rank_table_dce(date="20230706", symbols="M")
+print(futures_rank_table_dce_df)
+```
+
+数据示例
+
+```
+大连商品交易所网站目前启用了瑞数反爬虫验证，暂时无法获取数据
+```
+
+(futures_position_rank_other_dce)=
+#### 会员持仓排名-合约列表-大商所
+
+接口：futures_position_rank_other_dce
+
+目标地址：http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rcjccpm/index.html
+
+描述：大连商品交易所指定交易日各品种各合约的会员持仓排名，所有合约合并为一张表；大连商品交易所网站目前启用了瑞数反爬虫验证，程序请求会被拒绝（HTTP 412），该接口暂时无法获取数据
+
+限量：单次返回指定交易日的品种与合约列表；非交易日返回只有列名的空表
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20160104"；交易日 |
+
+输出参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| symbol | object | 合约代码 |
+| variety | object | 品种代码 |
+| rank | object | 名次 |
+| vol_party_name | object | 成交量排序的会员简称 |
+| vol | object | 成交量 |
+| vol_chg | object | 成交量增减 |
+| long_party_name | object | 持买单量排序的会员简称 |
+| long_open_interest | object | 持买单量 |
+| long_open_interest_chg | object | 持买单量增减 |
+| short_party_name | object | 持卖单量排序的会员简称 |
+| short_open_interest | object | 持卖单量 |
+| short_open_interest_chg | object | 持卖单量增减 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_position_rank_other_dce_df = ak.futures_position_rank_other_dce(date="20160104")
+print(futures_position_rank_other_dce_df)
+```
+
+数据示例
+
+```
+大连商品交易所网站目前启用了瑞数反爬虫验证，暂时无法获取数据
 ```
 
 ### 仓单日报
@@ -1160,7 +1833,7 @@ print(futures_gfex_position_rank_dict)
 
 描述：郑州商品交易所-交易数据-仓单日报
 
-限量：单次返回当前交易日的所有仓单日报数据
+限量：单次返回指定交易日全部品种的仓单日报；各品种公布的栏目不同，返回各品种栏目的并集，某品种没有的栏目为空值
 
 输入参数
 
@@ -1170,75 +1843,42 @@ print(futures_gfex_position_rank_dict)
 
 输出参数
 
-| 名称    | 类型   | 描述                                     |
-|-------|------|----------------------------------------|
-| 键值对字典 | dict | 键值对，键为品种代码，值为 pandas.DataFrame 格式的数据 |
+| 名称   | 类型     | 描述                                                   |
+|------|--------|------------------------------------------------------|
+| 品种   | str    | 品种代码                                                 |
+| 仓库编号 | str    | 含各品种的“小计”“总计”行                                       |
+| 仓库简称 | str    | -                                                    |
+| 仓单数量 | object | -                                                    |
+| 当日增减 | object | -                                                    |
+| 有效预报 | object | -                                                    |
+| 升贴水  | str    | -                                                    |
+| 其他栏目 | object | 年度、等级、品牌、产地、类别、提货点等约 20 个栏目，因品种而异；某品种没有的栏目为空值 |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_warehouse_receipt_czce_df = ak.futures_warehouse_receipt_czce(date="20200702")
+futures_warehouse_receipt_czce_df = ak.futures_warehouse_receipt_czce(date="20261113")
 print(futures_warehouse_receipt_czce_df)
 ```
 
 数据示例
 
 ```
-{'SR':     仓库编号       仓库简称    年度   等级   品牌   仓单数量 当日增减 有效预报   升贴水
-0   0103       藁城永安   NaN  NaN  NaN      0    0  NaN   100
-1   0112       津军粮城   NaN  NaN  NaN      0    0  NaN    80
-2   0201      南京铁心桥   NaN  NaN  NaN      0    0  NaN   200
-3   0404       荣桂钦州   NaN  NaN  NaN      0    0  NaN     0
-4   0407       柳州桂糖   NaN  NaN  NaN      0    0  NaN     0
-5   0409       云南广大  1920    1   康白    180    0  NaN  -170
-6    NaN        NaN  1920    1  黎山雪     80    0  NaN   NaN
-7    NaN        NaN  1920    1  三菁山     20    0  NaN   NaN
-8    NaN        NaN  1920    1  仙人山     50    0  NaN   NaN
-9     小计        NaN   NaN  NaN  NaN    330    0    0   NaN
-10  0411       佛山华商   NaN  NaN  NaN      0    0  NaN    80
-11  0415       营口港务   NaN  NaN  NaN      0    0  NaN    50
-12  0417       中糖湖北  1920    1   绿原    407    0  NaN   240
-13   NaN        NaN  1920    1   西沁    363    0  NaN   NaN
-14    小计        NaN   NaN  NaN  NaN    770    0  230   NaN
-15  0428      郑州南阳寨  1920    1   中糖   1431    0  NaN   140
-16    小计        NaN   NaN  NaN  NaN   1431    0   79   NaN
-17  0433       荣桂来宾   NaN  NaN  NaN      0    0  NaN     0
-18  0434       广西贵港   NaN  NaN  NaN      0    0  NaN     0
-19  0435       广西弘信   NaN  NaN  NaN      0    0  NaN     0
-20  0436       营口北方   NaN  NaN  NaN      0    0  NaN    50
-21  0437  日照凌云海(厂库)  1920    1  ALL    440  -50  NaN    50
-22    小计        NaN   NaN  NaN  NaN    440  -50    0   NaN
-23  0438      广东北部湾  1920    1   甘岭   1640    0  NaN     0
-24    小计        NaN   NaN  NaN  NaN   1640    0    0   NaN
-25  0440      中粮曹妃甸   NaN  NaN  NaN      0    0  NaN    50
-26  0441       弘信扶绥   NaN  NaN  NaN      0    0  NaN     0
-27  0444       中糖南通   NaN  NaN  NaN      0    0  NaN   180
-28  0445   中粮屯河(厂库)  1920    1  ALL   5000    0  NaN    50
-29    小计        NaN   NaN  NaN  NaN   5000    0    0   NaN
-30  0447   星光糖业(厂库)   NaN  NaN  NaN      0    0  NaN   100
-31  0449       陕西咸阳  1920    1   晶菱     50    0  NaN    80
-32   NaN        NaN  1920    1   中糖   1490    0  NaN   NaN
-33    小计        NaN   NaN  NaN  NaN   1540    0    0   NaN
-34  0450       冀盛物流   NaN  NaN  NaN      0    0  NaN    50
-35  0451       中糖北京   NaN  NaN  NaN      0    0  NaN    50
-36  0452       云南陆航  1920    1  大湾江     40   40  NaN  -100
-37    小计        NaN   NaN  NaN  NaN     40   40    0   NaN
-38  0454       云鸥物流   NaN  NaN  NaN      0    0  NaN     0
-39  0508       平湖华瑞   NaN  NaN  NaN      0    0  NaN   180
-40    总计        NaN   NaN  NaN  NaN  11191  -10  309   NaN, 'CF':      仓库编号  仓库简称    年度    等级   产地   仓单数量  当日增减  有效预报
-0    0301  河南国储  1920  1128   新疆      1     0   NaN
-1     NaN   NaN  1920  1129   新疆      1     0   NaN
-2     NaN   NaN  1920  1228   新疆      7     0   NaN
-3     NaN   NaN  1920  1229   新疆      5     0   NaN
-4     NaN   NaN  1920  2127   新疆      2     0   NaN
-..    ...   ...   ...   ...  ...    ...   ...   ...
-368   NaN   NaN  1920  3129   新疆     41     0   NaN
-369   NaN   NaN  1920  3130   新疆      8     0   NaN
-370   NaN   NaN  1920  4129   新疆      5     0   NaN
-371    小计   NaN   NaN   NaN  NaN     86     0     1
-372    总计   NaN   NaN   NaN  NaN  20641  -261  2203}
+      品种  仓库编号        仓库简称    年度   等级  ... 厂库简称 仓单数量(完税) 仓单数量(保税) 提货地点   牌号
+0     SR  0103        藁城永安  2526    1  ...  NaN      NaN      NaN  NaN  NaN
+1     SR    小计         NaN   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+2     SR  0407        柳州桂糖   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+3     SR    小计         NaN   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+4     SR  0409        云南广大  2526    1  ...  NaN      NaN      NaN  NaN  NaN
+...   ..   ...         ...   ...  ...  ...  ...      ...      ...  ...  ...
+1351  PL  2714  天津澳佳永利（厂库）   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+1352  PL    小计         NaN   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+1353  PL  2715    万华蓬莱（厂库）   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+1354  PL    小计         NaN   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+1355  PL    总计         NaN   NaN  NaN  ...  NaN      NaN      NaN  NaN  NaN
+[1356 rows x 28 columns]
 ```
 
 (futures_warehouse_receipt_dce)=
@@ -1300,16 +1940,16 @@ print(futures_warehouse_receipt_dce_df)
 190  None    总计    None         None    315072    314394   -678
 ```
 
-(futures_shfe_warehouse_receipt)=
+(futures_warehouse_receipt_shfe)=
 #### 仓单日报-上海期货交易所
 
-接口：futures_shfe_warehouse_receipt
+接口：futures_warehouse_receipt_shfe
 
 目标地址：https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
 
 描述：提供上海期货交易所指定交割仓库期货仓单日报；2025-11-18 起交易所改为网页版日报（原数据文件不再提供），接口自动切换数据源，此后日期的 DataFrame 仅包含 VARNAME、REGNAME、WHABBRNAME、WRTWGHTS、WRTCHANGE、ROWSTATUS 六列，不再有 VARID、WHTYPE 等编码列
 
-限量：单次返回当前交易日的所有仓单日报数据
+限量：单次返回指定交易日全部品种的仓单日报；20140519 之前的日期返回交易所网页表格的原始栏目
 
 输入参数
 
@@ -1319,52 +1959,52 @@ print(futures_warehouse_receipt_dce_df)
 
 输出参数
 
-| 名称    | 类型   | 描述                                                                                                                                  |
-|-------|------|-------------------------------------------------------------------------------------------------------------------------------------|
-| 键值对字典 | dict | 键值对，键为品种名称（如 "螺纹钢仓库"、"铜"），值为 pandas.DataFrame 格式的数据；ROWSTATUS 为 "0" 表示仓库，"1" 表示合计（地区合计或同一厂库跨地区的合计），"2" 表示总计 |
+| 名称   | 类型    | 描述                    |
+|------|-------|-----------------------|
+| 品种   | str   | 品种名称                  |
+| 地区   | str   | -                     |
+| 仓库   | str   | 地区合计行为“合计”，品种总计行为“总计” |
+| 期货仓单 | int64 | 注意单位：各品种的交易单位         |
+| 增减   | int64 | -                     |
+| 行类型  | str   | 明细、合计（地区）或总计（品种）      |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_shfe_warehouse_receipt_df = ak.futures_shfe_warehouse_receipt(date="20260924")
-print(futures_shfe_warehouse_receipt_df["螺纹钢仓库"])
+futures_warehouse_receipt_shfe_df = ak.futures_warehouse_receipt_shfe(date="20261113")
+print(futures_warehouse_receipt_shfe_df)
 ```
 
 数据示例
 
 ```
-   VARNAME REGNAME WHABBRNAME  WRTWGHTS  WRTCHANGE ROWSTATUS
-0    螺纹钢仓库      上海     上港物流共青         0          0         0
-1    螺纹钢仓库      广东       五矿东莞         0          0         0
-2    螺纹钢仓库      广东       广物物流         0          0         0
-3    螺纹钢仓库      广东      广州港物流         0          0         0
-4    螺纹钢仓库      广东         合计         0          0         1
-5    螺纹钢仓库      江苏       中储无锡         0          0         0
-6    螺纹钢仓库      江苏        惠龙港     62420      12396         0
-7    螺纹钢仓库      江苏     中储股份南京         0          0         0
-8    螺纹钢仓库      江苏       中储南京     23393          0         0
-9    螺纹钢仓库      江苏       玖隆物流         0          0         0
-10   螺纹钢仓库      江苏         合计     85813      12396         1
-11   螺纹钢仓库      浙江       中拓湖州         0          0         0
-12   螺纹钢仓库      天津     中储股份陆通         0          0         0
-13   螺纹钢仓库      天津       中储塘沽         0          0         0
-14   螺纹钢仓库      天津       中储陆通         0          0         0
-15   螺纹钢仓库      天津         合计         0          0         1
-16   螺纹钢仓库                 总计     85813      12396         2
+        品种  地区     仓库  期货仓单   增减 行类型
+0        铜  上海   国储天威     0    0  明细
+1        铜  上海  国储外高桥     0    0  明细
+2        铜  上海   中储吴淞   374 -174  明细
+3        铜  上海   裕强闵行    25    0  明细
+4        铜  上海   中储大场   150    0  明细
+..     ...  ..    ...   ...  ...  ..
+529  铜(BC)  广东  亨睿保广州     0    0  明细
+530  铜(BC)  广东   炬申广州   302    0  明细
+531  铜(BC)  广东  世天威广州   275    0  明细
+532  铜(BC)  广东     合计   577    0  合计
+533  铜(BC)         总计  1154    0  总计
+[534 rows x 6 columns]
 ```
 
-(futures_gfex_warehouse_receipt)=
+(futures_warehouse_receipt_gfex)=
 #### 仓单日报-广州期货交易所
 
-接口：futures_gfex_warehouse_receipt
+接口：futures_warehouse_receipt_gfex
 
 目标地址：http://www.gfex.com.cn/gfex/cdrb/hqsj_tjsj.shtml
 
 描述：广州期货交易所-行情数据-仓单日报
 
-限量：单次返回当前交易日的所有仓单日报数据
+限量：单次返回指定交易日全部品种的仓单日报
 
 输入参数
 
@@ -1374,63 +2014,39 @@ print(futures_shfe_warehouse_receipt_df["螺纹钢仓库"])
 
 输出参数
 
-| 名称    | 类型   | 描述                                     |
-|-------|------|----------------------------------------|
-| 键值对字典 | dict | 键值对，键为品种代码，值为 pandas.DataFrame 格式的数据 |
+| 名称    | 类型    | 描述   |
+|-------|-------|------|
+| 品种    | str   | 品种名称 |
+| 仓库/分库 | str   | -    |
+| 昨日仓单量 | int64 | -    |
+| 今日仓单量 | int64 | -    |
+| 增减    | int64 | -    |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_gfex_warehouse_receipt_df = ak.futures_gfex_warehouse_receipt(date="20240122")
-print(futures_gfex_warehouse_receipt_df)
+futures_warehouse_receipt_gfex_df = ak.futures_warehouse_receipt_gfex(date="20261113")
+print(futures_warehouse_receipt_gfex_df)
 ```
 
 数据示例
 
 ```
-{'LC':      品种       仓库/分库  昨日仓单量  今日仓单量   增减
-0   碳酸锂      象屿速传上海   1954   2054  100
-1   碳酸锂       外运龙泉驿    561    561    0
-2   碳酸锂        中储临港    120    120    0
-3   碳酸锂        建发上海    619    665   46
-4   碳酸锂      中远海运镇江   1161   1151  -10
-5   碳酸锂        五矿无锡   1346   1346    0
-6   碳酸锂      江苏奔牛港务     67     67    0
-7   碳酸锂        遂宁天诚     87     87    0
-8   碳酸锂  九岭锂业（宜春奉新）   1500   1500    0
-9   碳酸锂        永兴特钢    280    280    0
-10  碳酸锂    盛新锂能（遂宁）    970    970    0
-11  碳酸锂      中远海运南昌   3389   3399   10
-12  碳酸锂  九岭锂业（宜春宜丰）   1500   1500    0, 'SI':      品种         仓库/分库  昨日仓单量  今日仓单量   增减
-0   工业硅          中储吴淞    696    696    0
-1   工业硅       中储大场137    732    732    0
-2   工业硅       中储大场310   3192   3204   12
-3   工业硅        中远海运宝山    828    828    0
-4   工业硅        象屿速传上海   3144   3144    0
-5   工业硅          中储无锡    240    240    0
-6   工业硅       中物流（常州）   2870   2906   36
-7   工业硅         尖峰供应链    958   1210  252
-8   工业硅    广州港物流（已取消）    204    204    0
-9   工业硅         国储830   2483   2483    0
-10  工业硅     建发东莞（已取消）   2096   2096    0
-11  工业硅          广东炬申   1116   1116    0
-12  工业硅        中储成都天一   1330   1330    0
-13  工业硅       中物流（四川）    500    500    0
-14  工业硅          外运新都   1297   1297    0
-15  工业硅         外运龙泉驿   1284   1320   36
-16  工业硅          中储新港   1632   1668   36
-17  工业硅        外运天津滨海   1116   1164   48
-18  工业硅        中远海运滨海    952    952    0
-19  工业硅        建发天津滨海   1968   2004   36
-20  工业硅          外运昆明   3383   3323  -60
-21  工业硅         青岛港物流   2924   2924    0
-22  工业硅   国贸泰达昆明（已取消）    648    828  180
-23  工业硅          云铝物流   4741   4729  -12
-24  工业硅   厦门国贸（青岛港物流）   1200   1200    0
-25  工业硅    厦门国贸（国贸泰达）    840    840    0
-26  工业硅  厦门国贸（外运天津滨海）    660    660    0}
+     品种           仓库/分库  昨日仓单量  今日仓单量   增减
+0   碳酸锂          象屿速传上海    774    774    0
+1   碳酸锂           外运龙泉驿   2997   2354 -643
+2   碳酸锂            中储临港     90     90    0
+3   碳酸锂            建发上海    330    330    0
+4   碳酸锂          中远海运临港    170    170    0
+..  ...             ...    ...    ...  ...
+82  工业硅  国贸有色矿产（外运天津滨海）    300    300    0
+83  工业硅  国贸有色矿产（中远海运滨海）    300    300    0
+84  工业硅     浙江四邦（青岛港物流）    600    600    0
+85  工业硅      浙江四邦（外运昆明）    300    300    0
+86  工业硅      浙商中拓（外运昆明）    450    450    0
+[87 rows x 5 columns]
 ```
 
 (futures_to_spot_dce)=
@@ -1526,7 +2142,7 @@ print(futures_to_spot_czce_df)
 
 接口：futures_to_spot_shfe
 
-目标地址：https://tsite.shfe.com.cn/statements/dataview.html?paramid=kx
+目标地址：https://www.shfe.com.cn/reports/tradedata/monthlyandannualdata/
 
 描述：上海期货交易所-期转现数据
 
@@ -1536,7 +2152,7 @@ print(futures_to_spot_czce_df)
 
 | 名称   | 类型  | 描述                  |
 |------|-----|---------------------|
-| date | str | date="202312"；交易月份 |
+| date | str | date="202610"；交易月份 |
 
 输出参数
 
@@ -1558,44 +2174,41 @@ print(futures_to_spot_czce_df)
 ```python
 import akshare as ak
 
-futures_to_spot_shfe_df = ak.futures_to_spot_shfe(date="202312")
+futures_to_spot_shfe_df = ak.futures_to_spot_shfe(date="202610")
 print(futures_to_spot_shfe_df)
 ```
 
 数据示例
 
 ```
-       日期      合约       交割量    期转现量
-0   2023-12-15  cu2312    7950.0     0.0
-1   2023-12-11  bc2312    2750.0  2750.0
-2   2023-12-13  bc2312     700.0   700.0
-3   2023-12-15  bc2312    1900.0     0.0
-4   2023-12-08  bc2312    1500.0  1500.0
-5   2023-12-15  al2312    9400.0     0.0
-6   2023-12-25  al2401     400.0   400.0
-7   2023-12-26  al2401      25.0    25.0
-8   2023-12-15  zn2312    4375.0     0.0
-9   2023-12-15  pb2312   37800.0     0.0
-10  2023-12-15  ni2312    2442.0     0.0
-11  2023-12-15  sn2312     470.0     0.0
-12  2023-12-15  au2312  702000.0     0.0
-13  2023-12-15  ag2312  141990.0     0.0
-14  2023-12-15  rb2312    5100.0     0.0
-15  2023-12-15  hc2312   46200.0     0.0
-16  2023-12-19  hc2401     900.0   900.0
-17  2023-12-15  ss2312   11040.0     0.0
-18  2023-12-12  ss2312     120.0   120.0
-19  2023-12-29  sc2401  105000.0     0.0
-20  2023-12-29  lu2401   15700.0     0.0
-21  2023-12-29  fu2401  124540.0     0.0
-22  2023-12-15  bu2312    5180.0     0.0
-23  2023-12-01  nr2312    2000.0  2000.0
-24  2023-12-04  nr2312     900.0   900.0
-25  2023-12-15  nr2312    3600.0     0.0
-26  2023-12-11  nr2312     900.0   900.0
-27  2023-12-13  nr2402    1000.0  1000.0
-28  2023-12-15  ao2312   28800.0     0.0
-29  2023-12-15  sp2312   70060.0     0.0
+            日期      合约      交割量    期转现量
+0   2026-10-15  cu2610    24475       0
+1   2026-10-15  bc2610     2650       0
+2   2026-10-15  al2610    28975       0
+3   2026-10-15  zn2610    21325       0
+4   2026-10-15  pb2610    20575       0
+5   2026-10-15  ni2610    11070       0
+6   2026-10-15  sn2610     1042       0
+7   2026-10-15  ao2610    57000       0
+8   2026-10-15  ad2610     3390       0
+9   2026-10-15  au2610  1320000       0
+10  2026-10-22  au2612   198000  198000
+11  2026-10-15  ag2610    78810       0
+12  2026-10-15  rb2610    40500       0
+13  2026-10-15  hc2610    98700       0
+14  2026-10-15  ss2610    15720       0
+15  2026-10-30  sc2611  1295000       0
+16  2026-10-30  lu2611    11680       0
+17  2026-10-28  fu2611     3950    3950
+18  2026-10-30  fu2611    52300       0
+19  2026-10-15  bu2610    77500       0
+20  2026-10-15  br2610     4880       0
+21  2026-10-15  ru2610     2760       0
+22  2026-10-15  nr2610     3400       0
+23  2026-10-16  nr2611      600     600
+24  2026-10-15  sp2610     3680       0
+25  2026-10-15  op2610     1000       0
+26  2026-10-26  ec2610     2781       0
 ```
 
 (futures_delivery_dce)=
@@ -1724,7 +2337,7 @@ print(futures_delivery_monthly_czce_df)
 
 接口：futures_delivery_shfe
 
-目标地址：https://tsite.shfe.com.cn/statements/dataview.html?paramid=kx
+目标地址：https://www.shfe.com.cn/reports/tradedata/monthlyandannualdata/
 
 描述：上海期货交易所-交割统计
 
@@ -1734,7 +2347,7 @@ print(futures_delivery_monthly_czce_df)
 
 | 名称   | 类型  | 描述                  |
 |------|-----|---------------------|
-| date | str | date="202312"；交易月份 |
+| date | str | date="202610"；交易月份 |
 
 输出参数
 
@@ -1751,38 +2364,40 @@ print(futures_delivery_monthly_czce_df)
 ```python
 import akshare as ak
 
-futures_delivery_shfe_df = ak.futures_delivery_shfe(date="202312")
+futures_delivery_shfe_df = ak.futures_delivery_shfe(date="202610")
 print(futures_delivery_shfe_df)
 ```
 
 数据示例
 
 ```
-         品种  交割量-本月  交割量-比重  交割量-本年累计    交割量-累计同比
-0         铜    1590    3.399833     57280    6.527804
-1     铜(BC)    1470    3.143242     21835    4.398757
-2         铝    1880    4.019929     74710  -33.431346
-3         锌     875    1.870977     34845  -49.216644
-4         铅    7560   16.165245     77230   16.126607
-5         镍    2442    5.221631     26634   41.234489
-6         锡     470    1.004982     24122   33.432902
-7       氧化铝    1440    3.079094      5250         NaN
-8        黄金    1365    2.918725      5418    5.552309
-9        白银    9466   20.240768    124720   -6.371990
-10      螺纹钢     510    1.090513     42330   95.700416
-11       线材       0    0.000000       180         NaN
-12     热轧卷板    4620    9.878761     92520   44.044839
-13      不锈钢    2232    4.772596     73932   66.558529
-14       原油     301    0.643616     40608   68.700926
-15    低硫燃料油     372    0.795433     14172  -48.957320
-16      燃料油    1730    3.699190     41964  406.200241
-17     石油沥青     518    1.107619     24412  -41.923205
-18    丁二烯橡胶       0         NaN         0         NaN
-19     天然橡胶       0         NaN     32656  123.456959
-20     20号胶     920    1.967199     16681    5.850625
-21       纸浆    7006   14.980649    107528   73.214343
-22  SCFIS欧线       0         NaN         0         NaN
-23       总计   46767  100.000000    939027   14.213102
+         品种  交割量-本月      交割量-比重  交割量-本年累计    交割量-累计同比
+0         铜    4895    6.446473     96030   15.254441
+1     铜(BC)     530    0.697984     12735  -52.115059
+2         铝    5795    7.631728    157700  146.560350
+3         锌    4265    5.616794     47365   81.718780
+4         铅    4115    5.419251     40845   -5.811138
+5         镍   11070   14.578642    112506   98.087894
+6         锡    1042    1.372262     31956  149.656250
+7       氧化铝    2850    3.753309     32235   -8.279983
+8     铸造铝合金     339    0.446446      6708         NaN
+9        黄金    1323    1.742325     33903  -37.858792
+10       白银    5254    6.919258     42862  -34.571821
+11      螺纹钢    4050    5.333649     28740  -33.976568
+12       线材       0    0.000000         0         NaN
+13     热轧卷板    9870   12.998301     86370   27.276746
+14      不锈钢    3144    4.140492     39888  -32.821342
+15       原油    1980    2.607562     10114  -61.938810
+16    低硫燃料油    2340    3.081664     23969   17.454795
+17      燃料油     555    0.730908     54688   94.591517
+18     石油沥青    7750   10.206366     39886   78.909124
+19    丁二烯橡胶     976    1.285344     12172  138.760298
+20     天然橡胶     276    0.363478      8254  -20.358935
+21     20号胶     340    0.447763      7590  -71.551724
+22       纸浆     368    0.484638     39366  -32.155660
+23    胶版印刷纸      25    0.032924       596         NaN
+24  SCFIS欧线    2781    3.662439     17007   67.013650
+25       总计   75933  100.000000    983485   16.167832
 ```
 
 (futures_delivery_match_dce)=
@@ -1923,68 +2538,6 @@ print(futures_delivery_match_czce_df)
 24  0068      中粮期货  0038      申银万国   1  2021-01-06  CJ101
 25  0068      中粮期货  0038      申银万国   1  2021-01-06  CJ101
 26  0068      中粮期货  0188      永安期货   1  2021-01-06  CJ101
-```
-
-### 库存周报
-
-(futures_stock_shfe_js)=
-#### 上海期货交易所
-
-接口：futures_stock_shfe_js
-
-目标地址：https://datacenter.jin10.com/reportType/dc_shfe_weekly_stock
-
-描述：金十财经-上海期货交易所指定交割仓库库存周报
-
-限量：单次返回指定 date 的库存周报数据
-
-输入参数
-
-| 名称   | 类型  | 描述                                    |
-|------|-----|---------------------------------------|
-| date | str | date="20240419"；库存周报只在每周的最后一个交易日公布数据 |
-
-输出参数
-
-| 名称           | 类型      | 描述 |
-|--------------|---------|----|
-| 商品           | str     | -  |
-| 期货总量{随日期变动}  | int64   | -  |
-| 期货总量{随日期变动}} | int64   | -  |
-| 增减           | int64   | -  |
-| 增减幅度         | float64 | -  |
-
-接口示例
-
-```python
-import akshare as ak
-
-futures_stock_shfe_js_df = ak.futures_stock_shfe_js(date="20240419")
-print(futures_stock_shfe_js_df)
-```
-
-数据示例
-
-```
-           商品  期货总量2024-04-19  期货总量2024-04-12      增减   增减幅度
-0          黄金            3078            3105     -27  -0.87
-1           镍           23200           22774     426   1.87
-2           锡           14486           14098     388   2.75
-3           锌          131747          127634    4113   3.22
-4           铝          228537          231765   -3228  -1.39
-5           铜          300045          299723     322   0.11
-6           铅           51746           60215   -8469 -14.06
-7         螺纹钢          523732          521700    2032   0.39
-8          线材          162052          162502    -450  -0.28
-9          纸浆          451596          436461   15135   3.47
-10     白银(千克)         4544581         4494032   50549   1.12
-11        燃料油          183300          183300       0   0.00
-12       热轧卷板          749487          744419    5068   0.68
-13       沥青厂库          672180          672180       0   0.00
-14       沥青仓库           75553           82453   -6900  -8.37
-15       天然橡胶          216891          217721    -830  -0.38
-16  中质含硫原油(桶)         5628000         6308000 -680000 -10.78
-17       20号胶          141624          140737     887   0.63
 ```
 
 (futures_hold_pos_sina)=
@@ -2560,10 +3113,10 @@ print(futures_contract_info_cffex_df)
 
 ## 期货行情数据
 
-(futures_zh_spot)=
+(futures_zh_contract_realtime_sina)=
 ### 内盘-实时行情数据
 
-接口：futures_zh_spot
+接口：futures_zh_contract_realtime_sina
 
 目标地址：https://finance.sina.com.cn/futuremarket/
 
@@ -2575,7 +3128,7 @@ print(futures_contract_info_cffex_df)
 
 | 名称             | 类型  | 描述                                                    |
 |----------------|-----|-------------------------------------------------------|
-| symbol         | str | symbol="V2309"；合约代码，多个合约用英文逗号分隔，如 "V2205, P2205"    |
+| symbol         | str | symbol="V2701"；合约代码，多个合约用英文逗号分隔，如 "V2701, P2701"    |
 | market         | str | market="CF"; market="CF": 商品期货，market="FF": 金融期货     |
 | adjust         | str | adjust='0'; adjust='1': 返回合约、交易所和最小变动单位的实时数据，返回数据会变慢 |
 
@@ -2604,15 +3157,16 @@ print(futures_contract_info_cffex_df)
 ```python
 import akshare as ak
 
-futures_zh_spot_df = ak.futures_zh_spot(symbol='V2205', market="CF", adjust='0')
-print(futures_zh_spot_df)
+futures_zh_contract_realtime_sina_df = ak.futures_zh_contract_realtime_sina(symbol='V2701', market="CF", adjust='0')
+print(futures_zh_contract_realtime_sina_df)
 ```
 
 数据示例-单品种获取
 
 ```
     symbol    time    open  ...  avg_price  last_close  last_settle_price
-0  PVC2205  151039  8280.0  ...     8449.0      8423.0             8397.0
+0  PVC2701  230000  5069.0  ...        0.0         0.0             4986.0
+[1 rows x 15 columns]
 ```
 
 接口示例-多品种获取
@@ -2621,18 +3175,19 @@ print(futures_zh_spot_df)
 import akshare as ak
 
 # 此处的合约需要是近期的合约, 否则会报错
-futures_zh_spot_df = ak.futures_zh_spot(symbol='V2205, P2205, B2201, M2205', market="CF", adjust='0')
-print(futures_zh_spot_df)
+futures_zh_contract_realtime_sina_df = ak.futures_zh_contract_realtime_sina(symbol='V2701, P2701, B2701, M2701', market="CF", adjust='0')
+print(futures_zh_contract_realtime_sina_df)
 ```
 
 数据示例-多品种获取
 
 ```
     symbol    time    open  ...  avg_price  last_close  last_settle_price
-0  PVC2205  151039  8280.0  ...     8449.0      8423.0             8397.0
-1  棕榈油2205  151039  7690.0  ...     7844.0      7926.0             7848.0
-2   豆二2201  151039  4165.0  ...     4193.0      4203.0             4203.0
-3   豆粕2205  151039  3151.0  ...     3164.0      3153.0             3159.0
+0  PVC2701  230000  5069.0  ...        0.0         0.0             4986.0
+1  棕榈油2701  230000  9000.0  ...        0.0         0.0             8985.0
+2   豆二2701  230000  3915.0  ...        0.0         0.0             3884.0
+3   豆粕2701  230000  3160.0  ...        0.0         0.0             3129.0
+[4 rows x 15 columns]
 ```
 
 接口示例-订阅所有商品期货（大商所，上期所，郑商所主力合约）
@@ -2641,18 +3196,18 @@ print(futures_zh_spot_df)
 import time
 import akshare as ak
 
-dce_text = ak.match_main_contract(symbol="dce")
-czce_text = ak.match_main_contract(symbol="czce")
-shfe_text = ak.match_main_contract(symbol="shfe")
-gfex_text = ak.match_main_contract(symbol="gfex")
+dce_text = ",".join(ak.futures_main_contract_sina(symbol="dce")["合约"])
+czce_text = ",".join(ak.futures_main_contract_sina(symbol="czce")["合约"])
+shfe_text = ",".join(ak.futures_main_contract_sina(symbol="shfe")["合约"])
+gfex_text = ",".join(ak.futures_main_contract_sina(symbol="gfex")["合约"])
 
 while True:
     time.sleep(3)
-    futures_zh_spot_df = ak.futures_zh_spot(
+    futures_zh_contract_realtime_sina_df = ak.futures_zh_contract_realtime_sina(
         symbol=",".join([dce_text, czce_text, shfe_text, gfex_text]),
         market="CF",
         adjust='0')
-    print(futures_zh_spot_df)
+    print(futures_zh_contract_realtime_sina_df)
 ```
 
 数据示例-商品期货
@@ -2724,12 +3279,12 @@ while True:
 import time
 import akshare as ak
 
-cffex_text = ak.match_main_contract(symbol="cffex")
+cffex_text = ",".join(ak.futures_main_contract_sina(symbol="cffex")["合约"])
 
 while True:
     time.sleep(3)
-    futures_zh_spot_df = ak.futures_zh_spot(symbol=cffex_text, market="FF", adjust='0')
-    print(futures_zh_spot_df)
+    futures_zh_contract_realtime_sina_df = ak.futures_zh_contract_realtime_sina(symbol=cffex_text, market="FF", adjust='0')
+    print(futures_zh_contract_realtime_sina_df)
 ```
 
 数据示例-金融期货
@@ -2747,10 +3302,125 @@ while True:
 3  113365.000  73086  353463074.600
 ```
 
-(futures_zh_realtime)=
+(futures_main_contract_sina)=
+#### 内盘-主力合约代码
+
+接口：futures_main_contract_sina
+
+目标地址：https://vip.stock.finance.sina.com.cn/quotes_service/view/qihuohangqing.html#titlePos_1
+
+描述：新浪财经-指定交易所当前各品种的主力合约代码，每行一个合约；用 `",".join(df["合约"])` 以英文逗号连接后可作为 futures_zh_contract_realtime_sina 的 symbol 参数
+
+限量：单次返回指定交易所所有品种的主力合约代码
+
+输入参数
+
+| 名称     | 类型  | 描述                                                               |
+|--------|-----|------------------------------------------------------------------|
+| symbol | str | symbol="shfe"；choice of {"czce", "dce", "shfe", "cffex", "gfex"} |
+
+输出参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| 合约 | object | 主力合约代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_main_contract_sina_df = ak.futures_main_contract_sina(symbol="shfe")
+print(futures_main_contract_sina_df)
+```
+
+数据示例
+
+```
+        合约
+0   FU2701
+1   SC2701
+2   AL2701
+3   RU2701
+4   ZN2701
+5   CU2612
+6   AU2702
+7   RB2701
+8   WR2701
+9   PB2701
+10  AG2702
+11  BU2701
+12  HC2701
+13  SN2612
+14  NI2701
+15  SP2701
+16  NR2701
+17  SS2701
+18  LU2701
+19  BC2612
+20  AO2701
+21  BR2701
+22  EC2612
+23  AD2701
+24  OP2701
+```
+
+(futures_symbol_mark)=
+#### 内盘-品种与代码映射
+
+接口：futures_symbol_mark
+
+目标地址：https://vip.stock.finance.sina.com.cn/quotes_service/view/js/qihuohangqing.js
+
+描述：新浪财经-内盘期货品种名称、所属交易所与新浪品种标识的映射表
+
+限量：单次返回所有内盘期货品种的映射
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称       | 类型  | 描述     |
+|----------|-----|--------|
+| exchange | str | 交易所    |
+| symbol   | str | 合约代码   |
+| mark     | str | 新浪品种标识 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_symbol_mark_df = ak.futures_symbol_mark()
+print(futures_symbol_mark_df)
+```
+
+数据示例
+
+```
+   exchange symbol    mark
+0   郑州商品交易所    PTA  pta_qh
+1   郑州商品交易所     菜油  czy_qh
+2   郑州商品交易所     菜籽  ycz_qh
+3   郑州商品交易所     菜粕  czp_qh
+4   郑州商品交易所    动力煤  dlm_qh
+..      ...    ...     ...
+82  广州期货交易所    工业硅   si_qh
+83  广州期货交易所    碳酸锂   lc_qh
+84  广州期货交易所    多晶硅   ps_qh
+85  广州期货交易所      铂   pt_qh
+86  广州期货交易所      钯   pd_qh
+[87 rows x 3 columns]
+```
+
+(futures_zh_realtime_sina)=
 ### 内盘-实时行情数据（品种）
 
-接口：futures_zh_realtime
+接口：futures_zh_realtime_sina
 
 目标地址：https://vip.stock.finance.sina.com.cn/quotes_service/view/qihuohangqing.html#titlePos_1
 
@@ -2797,8 +3467,8 @@ while True:
 ```python
 import akshare as ak
 
-futures_zh_realtime_df = ak.futures_zh_realtime(symbol="白糖")
-print(futures_zh_realtime_df)
+futures_zh_realtime_sina_df = ak.futures_zh_realtime_sina(symbol="白糖")
+print(futures_zh_realtime_sina_df)
 ```
 
 数据示例
@@ -2825,8 +3495,8 @@ futures_symbol_mark_df = ak.futures_symbol_mark()
 big_df = pd.DataFrame()
 for item in futures_symbol_mark_df['symbol']:
     print(item)
-    futures_zh_realtime_df = ak.futures_zh_realtime(symbol=item)
-    big_df = pd.concat([big_df, futures_zh_realtime_df], ignore_index=True)
+    futures_zh_realtime_sina_df = ak.futures_zh_realtime_sina(symbol=item)
+    big_df = pd.concat([big_df, futures_zh_realtime_sina_df], ignore_index=True)
 
 print(big_df)
 ```
@@ -2848,10 +3518,10 @@ print(big_df)
 569  TS2212    cffex    2年期国债期货2212  ...  0.0  0.0          100.92
 ```
 
-(futures_zh_minute_sina)=
+(futures_zh_min_sina)=
 ### 内盘-分时行情数据
 
-接口：futures_zh_minute_sina
+接口：futures_zh_min_sina
 
 目标地址：http://vip.stock.finance.sina.com.cn/quotes_service/view/qihuohangqing.html#titlePos_3
 
@@ -2863,7 +3533,7 @@ print(big_df)
 
 | 名称     | 类型  | 描述                                                                                              |
 |--------|-----|-------------------------------------------------------------------------------------------------|
-| symbol | str | symbol="IF2008"；具体合约（期货品种符号需要大写），可以通过调用 ak.match_main_contract(symbol="cffex") 接口获取，或者访问网页获取 |
+| symbol | str | symbol="IF2008"；具体合约（期货品种符号需要大写），可以通过调用 ak.futures_main_contract_sina(symbol="cffex") 接口获取，或者访问网页获取 |
 | period | str | period="1"; choice of {"1": "1分钟", "5": "5分钟", "15": "15分钟", "30": "30分钟", "60": "60分钟"}        |
 
 输出参数
@@ -2883,8 +3553,8 @@ print(big_df)
 ```python
 import akshare as ak
 
-futures_zh_minute_sina_df = ak.futures_zh_minute_sina(symbol="RB0", period="1")
-print(futures_zh_minute_sina_df)
+futures_zh_min_sina_df = ak.futures_zh_min_sina(symbol="RB0", period="1")
+print(futures_zh_min_sina_df)
 ```
 
 数据示例
@@ -2967,6 +3637,58 @@ print(futures_hist_em_df)
 [2641 rows x 10 columns]
 ```
 
+(futures_hist_table_em)=
+#### 东财-交易所品种对照表
+
+接口：futures_hist_table_em
+
+目标地址：https://quote.eastmoney.com/qihuo/al2505.html
+
+描述：东方财富网-期货行情-交易所品种对照表，用于查询 futures_hist_em 可用的品种与合约代码
+
+限量：单次返回所有交易所的品种对照表
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称     | 类型  | 描述 |
+|--------|-----|----|
+| 市场简称   | str | -  |
+| 合约中文代码 | str | -  |
+| 合约代码   | str | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_hist_table_em_df = ak.futures_hist_table_em()
+print(futures_hist_table_em_df)
+```
+
+数据示例
+
+```
+     市场简称  合约中文代码    合约代码
+0     上期所  沪铜2611  cu2611
+1     上期所  沪铜2612  cu2612
+2     上期所  沪铜2701  cu2701
+3     上期所  沪铜2702  cu2702
+4     上期所  沪铜2703  cu2703
+...   ...     ...     ...
+1073  广期所   钯2706  pd2706
+1074  广期所   钯2708  pd2708
+1075  广期所   钯2710  pd2710
+1076  广期所     钯主连     pdm
+1077  广期所    钯次主连     pds
+[1078 rows x 3 columns]
+```
+
 (futures_zh_daily_sina)=
 ### 内盘-历史行情数据-新浪
 
@@ -2982,7 +3704,7 @@ print(futures_hist_em_df)
 
 | 名称     | 类型  | 描述                                                                    |
 |--------|-----|-----------------------------------------------------------------------|
-| symbol | str | symbol="RB0"；具体合约可以通过 ak.match_main_contract(symbol="shfe") 获取或者访问网页 |
+| symbol | str | symbol="RB0"；具体合约可以通过 ak.futures_main_contract_sina(symbol="shfe") 获取或者访问网页 |
 
 输出参数
 
@@ -3051,16 +3773,16 @@ print(futures_zh_daily_sina_df)
 [115 rows x 8 columns]
 ```
 
-(get_futures_daily)=
+(futures_daily)=
 ### 内盘-历史行情数据-交易所
 
 ```{warning}
 其中 `market="DCE"`（大连商品交易所）目前因瑞数反爬虫验证无法获取数据，其他交易所不受影响，详见{ref}`AKShare 常见问题 <faq-dce>`。
 ```
 
-接口：get_futures_daily
+接口：futures_daily
 
-目标地址：各交易所网站
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
 
 描述：提供各交易所各品种的网站的历史行情数据，其中 20040625, 20070604, 20081226, 20090119 原网页数据缺失；其中 market="DCE"（大连商品交易所）目前因瑞数反爬虫验证无法获取数据（HTTP 412），详见[常见问题](https://akshare.akfamily.xyz/faq.html#faq-dce)
 
@@ -3096,8 +3818,8 @@ print(futures_zh_daily_sina_df)
 ```python
 import akshare as ak
 
-get_futures_daily_df = ak.get_futures_daily(start_date="20200701", end_date="20200716", market="DCE")
-print(get_futures_daily_df)
+futures_daily_df = ak.futures_daily(start_date="20200701", end_date="20200716", market="DCE")
+print(futures_daily_df)
 ```
 
 数据示例
@@ -3117,12 +3839,428 @@ print(get_futures_daily_df)
 2753   JM99  20200716  1193.58  ...  1195.49    1197.92      JM
 ```
 
+(futures_daily_cffex)=
+#### 中金所-日行情
+
+接口：futures_daily_cffex
+
+目标地址：http://www.cffex.com.cn/rtj/
+
+描述：中国金融期货交易所指定交易日所有合约的日行情数据
+
+限量：单次返回指定交易日的所有合约行情；数据从 20100416 开始
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述   |
+|---------------|---------|------|
+| symbol        | str     | 合约代码 |
+| date          | str     | 交易日  |
+| open          | float64 | 开盘价  |
+| high          | float64 | 最高价  |
+| low           | float64 | 最低价  |
+| close         | float64 | 收盘价  |
+| volume        | int64   | 成交量  |
+| open_interest | int64   | 持仓量  |
+| turnover      | float64 | 成交额  |
+| settle        | float64 | 结算价  |
+| pre_settle    | float64 | 前结算价 |
+| variety       | str     | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_cffex_df = ak.futures_daily_cffex(date="20261113")
+print(futures_daily_cffex_df)
+```
+
+数据示例
+
+```
+    symbol      date      open  ...    settle  pre_settle variety
+0   IC2611  20261113  6620.000  ...  6444.200    6602.200      IC
+1   IC2612  20261113  6598.000  ...  6390.400    6553.800      IC
+2   IC2703  20261113  6439.800  ...  6244.600    6411.800      IC
+3   IC2706  20261113  6279.400  ...  6076.200    6247.000      IC
+4   IF2611  20261113  4044.800  ...  3998.000    4035.200      IF
+..    ...
+23  TL2703  20261113   117.710  ...   117.120     117.630      TL
+24  TL2706  20261113   117.400  ...   116.780     117.250      TL
+25  TS2612  20261113   102.658  ...   102.642     102.652      TS
+26  TS2703  20261113   102.672  ...   102.644     102.670      TS
+27  TS2706  20261113   102.620  ...   102.618     102.616      TS
+[28 rows x 12 columns]
+```
+
+(futures_hist_daily_cffex)=
+#### 中金所-日统计
+
+接口：futures_hist_daily_cffex
+
+目标地址：http://www.cffex.com.cn/cn/rtj.html
+
+描述：中国金融期货交易所指定交易日的日统计数据，字段为交易所公布的原始中文列名
+
+限量：单次返回指定交易日的所有合约数据
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述   |
+|---------------|---------|------|
+| symbol        | str     | 合约代码 |
+| date          | str     | 交易日  |
+| open          | float64 | 开盘价  |
+| high          | float64 | 最高价  |
+| low           | float64 | 最低价  |
+| close         | float64 | 收盘价  |
+| volume        | int64   | 成交量  |
+| open_interest | int64   | 持仓量  |
+| turnover      | float64 | 成交额  |
+| settle        | float64 | 结算价  |
+| pre_settle    | float64 | 前结算价 |
+| variety       | str     | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_hist_daily_cffex_df = ak.futures_hist_daily_cffex(date="20261113")
+print(futures_hist_daily_cffex_df)
+```
+
+数据示例
+
+```
+    symbol      date      open  ...    settle  pre_settle variety
+0   IC2611  20261113  6620.000  ...  6444.200    6602.200      IC
+1   IC2612  20261113  6598.000  ...  6390.400    6553.800      IC
+2   IC2703  20261113  6439.800  ...  6244.600    6411.800      IC
+3   IC2706  20261113  6279.400  ...  6076.200    6247.000      IC
+4   IF2611  20261113  4044.800  ...  3998.000    4035.200      IF
+..    ...
+23  TL2703  20261113   117.710  ...   117.120     117.630      TL
+24  TL2706  20261113   117.400  ...   116.780     117.250      TL
+25  TS2612  20261113   102.658  ...   102.642     102.652      TS
+26  TS2703  20261113   102.672  ...   102.644     102.670      TS
+27  TS2706  20261113   102.620  ...   102.618     102.616      TS
+[28 rows x 12 columns]
+```
+
+(futures_daily_czce)=
+#### 郑商所-日行情
+
+接口：futures_daily_czce
+
+目标地址：http://www.czce.com.cn/cn/jysj/mrhq/H770301index_1.htm
+
+描述：郑州商品交易所指定交易日所有合约的日行情数据
+
+限量：单次返回指定交易日的所有合约行情；日期需晚于 20100824
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述   |
+|---------------|---------|------|
+| symbol        | str     | 合约代码 |
+| date          | int64   | 交易日  |
+| open          | float64 | 开盘价  |
+| high          | float64 | 最高价  |
+| low           | float64 | 最低价  |
+| close         | float64 | 收盘价  |
+| volume        | int64   | 成交量  |
+| open_interest | int64   | 持仓量  |
+| turnover      | float64 | 成交额  |
+| settle        | float64 | 结算价  |
+| pre_settle    | float64 | 前结算价 |
+| variety       | str     | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_czce_df = ak.futures_daily_czce(date="20261113")
+print(futures_daily_czce_df)
+```
+
+数据示例
+
+```
+    symbol      date    open  ...  settle  pre_settle variety
+0    AP611  20261113  7300.0  ...  7300.0      7300.0      AP
+1    AP612  20261113  6850.0  ...  6834.0      6770.0      AP
+2    AP701  20261113  6226.0  ...  6240.0      6111.0      AP
+3    AP703  20261113  5927.0  ...  5927.0      5790.0      AP
+4    AP704  20261113  5763.0  ...  5797.0      5643.0      AP
+..     ...       ...     ...  ...     ...         ...     ...
+242  ZC707  20261113     0.0  ...   801.4       801.4      ZC
+243  ZC708  20261113     0.0  ...   801.4       801.4      ZC
+244  ZC709  20261113     0.0  ...   801.4       801.4      ZC
+245  ZC710  20261113     0.0  ...   801.4       801.4      ZC
+246  ZC711  20261113     0.0  ...   801.4       801.4      ZC
+[247 rows x 12 columns]
+```
+
+(futures_daily_shfe)=
+#### 上期所-日行情
+
+接口：futures_daily_shfe
+
+目标地址：https://tsite.shfe.com.cn/statements/dataview.html?paramid=kx
+
+描述：上海期货交易所指定交易日所有合约的日行情数据
+
+限量：单次返回指定交易日的所有合约行情
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述      |
+|---------------|---------|---------|
+| symbol        | str     | 合约代码    |
+| date          | str     | 交易日     |
+| open          | object  | 开盘价     |
+| high          | object  | 最高价     |
+| low           | object  | 最低价     |
+| close         | float64 | 收盘价     |
+| volume        | int64   | 成交量     |
+| open_interest | object  | 持仓量     |
+| turnover      | float64 | 成交额     |
+| settle        | object  | 结算价     |
+| pre_settle    | object  | 前结算价    |
+| variety       | str     | 品种代码    |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_shfe_df = ak.futures_daily_shfe(date="20261113")
+print(futures_daily_shfe_df)
+```
+
+数据示例
+
+```
+         symbol      date    open  ...  settle pre_settle variety
+0        CU2611  20261113  107820  ...  108320     107740      CU
+1        CU2612  20261113  104700  ...  105040     105140      CU
+2        CU2701  20261113  103000  ...  102910     103690      CU
+3        CU2702  20261113  102190  ...  102050     102930      CU
+4        CU2703  20261113  102020  ...  101820     102760      CU
+..          ...       ...     ...  ...     ...        ...     ...
+300      EC2709  20261113    1713  ...  1702.5     1659.5      EC
+301  SC_TAS2612  20261113          ...                     SC_TAS
+302  SC_TAS2701  20261113          ...                     SC_TAS
+303  SC_TAS2702  20261113          ...                     SC_TAS
+304  SC_TAS2703  20261113          ...                     SC_TAS
+
+[305 rows x 12 columns]
+```
+
+(futures_daily_ine)=
+#### 上期能源-日行情
+
+接口：futures_daily_ine
+
+目标地址：https://www.ine.cn/statements/daily/?paramid=kx
+
+描述：上海国际能源交易中心指定交易日所有合约的日行情数据
+
+限量：单次返回指定交易日的所有合约行情；原油期货自 20180326 上市
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型     | 描述   |
+|---------------|--------|------|
+| symbol        | str    | 合约代码 |
+| date          | str    | 交易日  |
+| open          | object | 开盘价  |
+| high          | object | 最高价  |
+| low           | object | 最低价  |
+| close         | object | 收盘价  |
+| volume        | object | 成交量  |
+| open_interest | object | 持仓量  |
+| turnover      | object | 成交额  |
+| settle        | object | 结算价  |
+| pre_settle    | object | 前结算价 |
+| variety       | str    | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_ine_df = ak.futures_daily_ine(date="20261113")
+print(futures_daily_ine_df)
+```
+
+数据示例
+
+```
+        symbol      date   open  ...  settle pre_settle variety
+0       SC2612  20261113  606.8  ...   615.2      607.9      SC
+1       SC2701  20261113  594.9  ...   607.1      595.9      SC
+2       SC2702  20261113  585.9  ...   598.9      585.3      SC
+3       SC2703  20261113    570  ...   586.3        571      SC
+4       SC2704  20261113  558.4  ...   576.8      558.4      SC
+..         ...       ...    ...  ...     ...        ...     ...
+66      EC2709  20261113   1713  ...  1702.5     1659.5      EC
+69  SC_TAS2612  20261113         ...                     SC_TAS
+70  SC_TAS2701  20261113         ...                     SC_TAS
+71  SC_TAS2702  20261113         ...                     SC_TAS
+72  SC_TAS2703  20261113         ...                     SC_TAS
+[67 rows x 12 columns]
+```
+
+(futures_daily_gfex)=
+#### 广期所-日行情
+
+接口：futures_daily_gfex
+
+目标地址：http://www.gfex.com.cn/gfex/rihq/hqsj_tjsj.shtml
+
+描述：广州期货交易所指定交易日所有合约的日行情数据
+
+限量：单次返回指定交易日的所有合约行情；工业硅期货自 20221222 上市
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述   |
+|---------------|---------|------|
+| symbol        | str     | 合约代码 |
+| date          | str     | 交易日  |
+| open          | float64 | 开盘价  |
+| high          | float64 | 最高价  |
+| low           | float64 | 最低价  |
+| close         | float64 | 收盘价  |
+| volume        | int64   | 成交量  |
+| open_interest | int64   | 持仓量  |
+| turnover      | float64 | 成交额  |
+| settle        | float64 | 结算价  |
+| pre_settle    | float64 | 前结算价 |
+| variety       | str     | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_gfex_df = ak.futures_daily_gfex(date="20261113")
+print(futures_daily_gfex_df)
+```
+
+数据示例
+
+```
+    symbol      date      open  ...    settle  pre_settle variety
+0   PS2611  20261113  33895.00  ...  32300.00    32895.00      PS
+1   PS2612  20261113  34400.00  ...  34410.00    34575.00      PS
+2   PS2701  20261113  33760.00  ...  33880.00    33935.00      PS
+3   PS2702  20261113  33780.00  ...  33740.00    33865.00      PS
+4   PS2703  20261113  33690.00  ...  33700.00    33720.00      PS
+..    ...
+48  PT2702  20261113    370.05  ...    372.75      375.45      PT
+49  PT2704  20261113    373.50  ...    373.70      375.95      PT
+50  PT2706  20261113    373.70  ...    374.60      377.40      PT
+51  PT2708  20261113    373.95  ...    376.50      378.30      PT
+52  PT2710  20261113    377.95  ...    377.30      381.05      PT
+[48 rows x 12 columns]
+```
+
+(futures_daily_dce)=
+#### 大商所-日行情
+
+接口：futures_daily_dce
+
+目标地址：http://www.dce.com.cn/dalianshangpin/xqsj/tjsj26/rtj/rxq/index.html
+
+描述：大连商品交易所指定交易日所有合约的日行情数据；大连商品交易所网站目前启用了瑞数反爬虫验证，程序请求会被拒绝（HTTP 412），该接口暂时无法获取数据
+
+限量：单次返回指定交易日的所有合约行情
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20251027"；交易日 |
+
+输出参数
+
+| 名称            | 类型      | 描述   |
+|---------------|---------|------|
+| symbol        | str     | 合约代码 |
+| date          | int64   | 交易日  |
+| open          | float64 | 开盘价  |
+| high          | float64 | 最高价  |
+| low           | float64 | 最低价  |
+| close         | float64 | 收盘价  |
+| volume        | int64   | 成交量  |
+| open_interest | int64   | 持仓量  |
+| turnover      | float64 | 成交额  |
+| settle        | float64 | 结算价  |
+| pre_settle    | float64 | 前结算价 |
+| variety       | str     | 品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_daily_dce_df = ak.futures_daily_dce(date="20251027")
+print(futures_daily_dce_df)
+```
+
+数据示例
+
+```
+大连商品交易所网站目前启用了瑞数反爬虫验证，暂时无法获取数据
+```
+
 (futures_settle)=
 ### 内盘-结算参数数据
 
 接口：futures_settle
 
-目标地址：各交易所网站
+目标地址：http://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
 
 描述：提供各交易所的结算参数数据，包括保证金、手续费、涨跌停板等参数
 
@@ -3185,6 +4323,308 @@ print(futures_settle_df)
 60  20260119  ec2610      ec  ...         None            None            None
 61  20260119  ec2612      ec  ...         None            None            None
 [62 rows x 20 columns]
+```
+
+(futures_settle_cffex)=
+#### 中金所-结算参数
+
+接口：futures_settle_cffex
+
+目标地址：http://www.cffex.com.cn/jscs/
+
+描述：中国金融期货交易所指定交易日的结算参数
+
+限量：单次返回指定交易日所有合约的结算参数；中金所只在结算参数调整的当日发布，其他日期返回空表，可发布的日期见目标地址
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261019"；交易日 |
+
+输出参数
+
+| 名称                    | 类型  | 描述       |
+|-----------------------|-----|----------|
+| date                  | str | 交易日      |
+| symbol                | str | 合约代码     |
+| variety               | str | 品种代码     |
+| long_margin_ratio     | str | 多头保证金标准  |
+| short_margin_ratio    | str | 空头保证金标准  |
+| trade_fee_ratio       | str | 交易手续费标准  |
+| delivery_fee_ratio    | str | 交割手续费标准  |
+| close_today_fee_ratio | str | 平今仓手续费标准 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_settle_cffex_df = ak.futures_settle_cffex(date="20261019")
+print(futures_settle_cffex_df)
+```
+
+数据示例
+
+```
+        date  symbol  ... delivery_fee_ratio close_today_fee_ratio
+0   20261019  IC2611  ...             万分之0.5                 1000%
+1   20261019  IC2612  ...             万分之0.5                 1000%
+2   20261019  IC2703  ...             万分之1.0                 1000%
+3   20261019  IC2706  ...             万分之1.0                 1000%
+4   20261019  IF2611  ...             万分之0.5                 1000%
+..    ...
+43  20261019  MO2612  ...               1元/手                  100%
+44  20261019  MO2701  ...               2元/手                  100%
+45  20261019  MO2703  ...               2元/手                  100%
+46  20261019  MO2706  ...               2元/手                  100%
+47  20261019  MO2709  ...               2元/手                  100%
+[46 rows x 8 columns]
+```
+
+(futures_settle_czce)=
+#### 郑商所-结算参数
+
+接口：futures_settle_czce
+
+目标地址：http://www.czce.com.cn/cn/jysj/jscs/H077003003index_1.htm
+
+描述：郑州商品交易所指定交易日的结算参数
+
+限量：单次返回指定交易日所有合约的结算参数
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称                 | 类型  | 描述         |
+|--------------------|-----|------------|
+| date               | str | 交易日        |
+| symbol             | str | 合约代码       |
+| variety            | str | 品种代码       |
+| settle_price       | str | 结算价        |
+| is_single_market   | str | 是否单边市      |
+| single_market_days | str | 连续单边市天数    |
+| margin_ratio       | str | 交易保证金率     |
+| limit_ratio        | str | 涨跌停板幅度     |
+| trade_fee          | str | 交易手续费      |
+| fee_type           | str | 手续费收取方式    |
+| delivery_fee       | str | 交割手续费      |
+| close_today_fee    | str | 日内平今仓交易手续费 |
+| position_limit     | str | 限仓         |
+| trade_limit        | str | 日持仓限额      |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_settle_czce_df = ak.futures_settle_czce(date="20261113")
+print(futures_settle_czce_df)
+```
+
+数据示例
+
+```
+         date symbol variety  ... close_today_fee position_limit trade_limit
+0    20261113  AP611      AP  ...           10.00              0
+1    20261113  AP612      AP  ...           10.00             40
+2    20261113  AP701      AP  ...           10.00           1000
+3    20261113  AP703      AP  ...           10.00           1000
+4    20261113  AP704      AP  ...           10.00           1000
+..        ...    ...     ...  ...             ...            ...         ...
+242  20261113  ZC707      ZC  ...          150.00           2000          20
+243  20261113  ZC708      ZC  ...          150.00           2000          20
+244  20261113  ZC709      ZC  ...          150.00           2000          20
+245  20261113  ZC710      ZC  ...          150.00           2000          20
+246  20261113  ZC711      ZC  ...          150.00           2000          20
+[247 rows x 14 columns]
+```
+
+(futures_settle_shfe)=
+#### 上期所-结算参数
+
+接口：futures_settle_shfe
+
+目标地址：https://www.shfe.com.cn/reports/tradedata/dailyandweeklydata/
+
+描述：上海期货交易所指定交易日的结算参数
+
+限量：单次返回指定交易日所有合约的结算参数
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称                       | 类型      | 描述         |
+|--------------------------|---------|------------|
+| date                     | str     | 交易日        |
+| symbol                   | str     | 合约代码       |
+| variety                  | str     | 品种代码       |
+| settle_price             | float64 | 结算价        |
+| spec_long_margin_ratio   | float64 | 投机买保证金率    |
+| hedge_long_margin_ratio  | float64 | 套保买保证金率    |
+| spec_short_margin_ratio  | float64 | 投机卖保证金率    |
+| hedge_short_margin_ratio | float64 | 套保卖保证金率    |
+| trade_fee_ratio          | float64 | 交易手续费标准    |
+| close_today_fee_ratio    | float64 | 平今仓手续费标准   |
+| is_close_today           | int64   | 是否收取平今仓手续费 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_settle_shfe_df = ak.futures_settle_shfe(date="20261113")
+print(futures_settle_shfe_df)
+```
+
+数据示例
+
+```
+         date  symbol  ...  close_today_fee_ratio  is_close_today
+0    20261113  cu2611  ...                  0.025               0
+1    20261113  cu2612  ...                  0.025               0
+2    20261113  cu2701  ...                  0.025               0
+3    20261113  cu2702  ...                  0.025               0
+4    20261113  cu2703  ...                  0.025               0
+..        ...     ...  ...                    ...             ...
+296  20261113  ec2701  ...                  0.300               0
+297  20261113  ec2703  ...                  0.300               0
+298  20261113  ec2704  ...                  0.300               0
+299  20261113  ec2706  ...                  0.300               0
+300  20261113  ec2709  ...                  0.300               0
+[301 rows x 11 columns]
+```
+
+(futures_settle_ine)=
+#### 上期能源-结算参数
+
+接口：futures_settle_ine
+
+目标地址：https://www.ine.cn/reports/businessdata/prmsummary/
+
+描述：上海国际能源交易中心指定交易日的结算参数
+
+限量：单次返回指定交易日所有合约的结算参数
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称                       | 类型      | 描述         |
+|--------------------------|---------|------------|
+| date                     | str     | 交易日        |
+| symbol                   | str     | 合约代码       |
+| variety                  | str     | 品种代码       |
+| settle_price             | float64 | 结算价        |
+| spec_long_margin_ratio   | float64 | 投机买保证金率    |
+| hedge_long_margin_ratio  | float64 | 套保买保证金率    |
+| spec_short_margin_ratio  | float64 | 投机卖保证金率    |
+| hedge_short_margin_ratio | float64 | 套保卖保证金率    |
+| trade_fee_ratio          | float64 | 交易手续费标准    |
+| close_today_fee_ratio    | float64 | 平今仓手续费标准   |
+| is_close_today           | int64   | 是否收取平今仓手续费 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_settle_ine_df = ak.futures_settle_ine(date="20261113")
+print(futures_settle_ine_df)
+```
+
+数据示例
+
+```
+        date  symbol  ...  close_today_fee_ratio  is_close_today
+0   20261113  sc2612  ...                    0.0               0
+1   20261113  sc2701  ...                    0.0               0
+2   20261113  sc2702  ...                    0.0               0
+3   20261113  sc2703  ...                    0.0               0
+4   20261113  sc2704  ...                    0.0               0
+..       ...     ...  ...                    ...             ...
+58  20261113  ec2701  ...                    0.3               0
+59  20261113  ec2703  ...                    0.3               0
+60  20261113  ec2704  ...                    0.3               0
+61  20261113  ec2706  ...                    0.3               0
+62  20261113  ec2709  ...                    0.3               0
+[63 rows x 11 columns]
+```
+
+(futures_settle_gfex)=
+#### 广期所-结算参数
+
+接口：futures_settle_gfex
+
+目标地址：http://www.gfex.com.cn/gfex/rjycs/ywcs.shtml
+
+描述：广州期货交易所指定交易日的结算参数
+
+限量：单次返回指定交易日所有合约的结算参数
+
+输入参数
+
+| 名称   | 类型  | 描述                  |
+|------|-----|---------------------|
+| date | str | date="20261113"；交易日 |
+
+输出参数
+
+| 名称                       | 类型      | 描述          |
+|--------------------------|---------|-------------|
+| date                     | str     | 交易日         |
+| symbol                   | str     | 合约代码        |
+| variety                  | str     | 品种代码        |
+| spec_buy_rate            | float64 | 投机买保证金率     |
+| spec_buy                 | float64 | 投机买保证金      |
+| hedge_buy_rate           | float64 | 套保买保证金率     |
+| hedge_buy                | float64 | 套保买保证金      |
+| rise_limit_rate          | float64 | 涨跌停板幅度      |
+| rise_limit               | float64 | 涨停板价位       |
+| fall_limit               | float64 | 跌停板价位       |
+| agent_tot_buy_posi_quota | float64 | 期货公司会员持仓限额  |
+| self_tot_buy_posi_quota  | float64 | 非期货公司会员持仓限额 |
+| client_buy_posi_quota    | float64 | 客户持仓限额      |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_settle_gfex_df = ak.futures_settle_gfex(date="20261113")
+print(futures_settle_gfex_df)
+```
+
+数据示例
+
+```
+        date  symbol  ...  self_tot_buy_posi_quota  client_buy_posi_quota
+0   20261113  lc2611  ...                      NaN                    NaN
+1   20261113  lc2612  ...                      NaN                    NaN
+2   20261113  lc2701  ...                      NaN                    NaN
+3   20261113  lc2702  ...                      NaN                    NaN
+4   20261113  lc2703  ...                      NaN                    NaN
+..    ...
+43  20261113  si2706  ...                      NaN                    NaN
+44  20261113  si2707  ...                      NaN                    NaN
+45  20261113  si2708  ...                      NaN                    NaN
+46  20261113  si2709  ...                      NaN                    NaN
+47  20261113  si2710  ...                      NaN                    NaN
+[48 rows x 13 columns]
 ```
 
 (futures_hq_subscribe_exchange_symbol)=
@@ -3252,10 +4692,10 @@ print(futures_hq_subscribe_exchange_symbol_df)
 25     欧洲碳排放   EUA
 ```
 
-(futures_foreign_commodity_realtime)=
+(futures_foreign_realtime_sina)=
 ### 外盘-实时行情数据
 
-接口：futures_foreign_commodity_realtime
+接口：futures_foreign_realtime_sina
 
 目标地址：https://finance.sina.com.cn/money/future/hf.html
 
@@ -3293,8 +4733,8 @@ print(futures_hq_subscribe_exchange_symbol_df)
 ```python
 import akshare as ak
 
-futures_foreign_commodity_realtime_df = ak.futures_foreign_commodity_realtime(symbol='CT,NID')
-print(futures_foreign_commodity_realtime_df)
+futures_foreign_realtime_sina_df = ak.futures_foreign_realtime_sina(symbol='CT,NID')
+print(futures_foreign_realtime_sina_df)
 ```
 
 数据示例-传入字符串
@@ -3313,11 +4753,11 @@ import time
 import akshare as ak
 
 print("开始接收实时行情, 每 3 秒刷新一次")
-subscribe_list = ak.futures_foreign_commodity_subscribe_exchange_symbol()  # 其中 subscribe_list 为列表
+subscribe_list = ak.futures_foreign_commodity_subscribe_exchange_symbol()["代码"].tolist()  # 其中 subscribe_list 为列表
 while True:
     time.sleep(3)
-    futures_foreign_commodity_realtime_df = ak.futures_foreign_commodity_realtime(symbol=subscribe_list)
-    print(futures_foreign_commodity_realtime_df)
+    futures_foreign_realtime_sina_df = ak.futures_foreign_realtime_sina(symbol=subscribe_list)
+    print(futures_foreign_realtime_sina_df)
 ```
 
 数据示例-传入列表
@@ -3356,10 +4796,78 @@ while True:
 [29 rows x 14 columns]
 ```
 
-(futures_global_spot_em)=
+(futures_foreign_commodity_subscribe_exchange_symbol)=
+#### 外盘-可订阅的品种代码
+
+接口：futures_foreign_commodity_subscribe_exchange_symbol
+
+目标地址：https://finance.sina.com.cn/money/future/hf.html
+
+描述：新浪财经-外盘期货可以订阅实时行情的品种代码列表，可作为 futures_foreign_realtime_sina 的 symbol 参数
+
+限量：单次返回所有可订阅的外盘品种代码
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| 代码 | object | 外盘期货品种代码 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_foreign_commodity_subscribe_exchange_symbol_df = ak.futures_foreign_commodity_subscribe_exchange_symbol()
+print(futures_foreign_commodity_subscribe_exchange_symbol_df)
+```
+
+数据示例
+
+```
+      代码
+0    FEF
+1   FCPO
+2   RSS3
+3     RS
+4    BTC
+5     CT
+6    NID
+7    PBD
+8    SND
+9    ZSD
+10   AHD
+11   CAD
+12     S
+13     W
+14     C
+15    BO
+16    SM
+17   TRB
+18    HG
+19    NG
+20    CL
+21    SI
+22    GC
+23   LHC
+24   OIL
+25   XAU
+26   XAG
+27   XPT
+28   XPD
+29   EUA
+```
+
+(futures_global_realtime_em)=
 ### 外盘-实时行情数据-东财
 
-接口：futures_global_spot_em
+接口：futures_global_realtime_em
 
 目标地址：https://quote.eastmoney.com/center/gridlist.html#futures_global
 
@@ -3397,8 +4905,8 @@ while True:
 ```python
 import akshare as ak
 
-futures_global_spot_em_df = ak.futures_global_spot_em()
-print(futures_global_spot_em_df)
+futures_global_realtime_em_df = ak.futures_global_realtime_em()
+print(futures_global_realtime_em_df)
 ```
 
 数据示例
@@ -3434,7 +4942,7 @@ print(futures_global_spot_em_df)
 
 | 名称     | 类型  | 描述                                                                        |
 |--------|-----|---------------------------------------------------------------------------|
-| symbol | str | symbol="HG00Y"；品种代码；可以通过 ak.futures_global_spot_em() 来获取所有可获取历史行情数据的品种代码 |
+| symbol | str | symbol="HG00Y"；品种代码；可以通过 ak.futures_global_realtime_em() 来获取所有可获取历史行情数据的品种代码 |
 
 输出参数
 
@@ -3479,10 +4987,10 @@ print(futures_global_hist_em_df)
 [3485 rows x 11 columns]
 ```
 
-(futures_foreign_hist)=
+(futures_foreign_hist_sina)=
 ### 外盘-历史行情数据-新浪
 
-接口：futures_foreign_hist
+接口：futures_foreign_hist_sina
 
 目标地址：https://finance.sina.com.cn/futuremarket/
 
@@ -3498,22 +5006,24 @@ print(futures_global_hist_em_df)
 
 输出参数
 
-| 名称     | 类型      | 描述  |
-|--------|---------|-----|
-| date   | datetime64[us] | 交易日 |
-| open   | float64 | 开盘价 |
-| high   | float64 | 最高价 |
-| low    | float64 | 最低价 |
-| close  | float64 | 收盘价 |
-| volume | int64   | 成交量 |
+| 名称     | 类型           | 描述   |
+|----------|----------------|--------|
+| date     | datetime64[us] | 交易日 |
+| open     | float64        | 开盘价 |
+| high     | float64        | 最高价 |
+| low      | float64        | 最低价 |
+| close    | float64        | 收盘价 |
+| volume   | int64          | 成交量 |
+| position | int64          | -      |
+| s        | float64        | -      |
 
 接口示例
 
 ```python
 import akshare as ak
 
-futures_foreign_hist_df = ak.futures_foreign_hist(symbol="ZSD")
-print(futures_foreign_hist_df)
+futures_foreign_hist_sina_df = ak.futures_foreign_hist_sina(symbol="ZSD")
+print(futures_foreign_hist_sina_df)
 ```
 
 数据示例
@@ -3534,14 +5044,14 @@ print(futures_foreign_hist_df)
 [2546 rows x 8 columns]
 ```
 
-(futures_foreign_detail)=
+(futures_foreign_detail_sina)=
 ### 外盘-合约详情
 
-接口：futures_foreign_detail
+接口：futures_foreign_detail_sina
 
 目标地址：https://finance.sina.com.cn/futuremarket/
 
-描述：新浪财经-期货外盘期货合约详情
+描述：新浪财经-期货外盘期货合约详情，每个项目一行
 
 限量：单次返回指定品种的合约详情数据
 
@@ -3553,37 +5063,35 @@ print(futures_foreign_hist_df)
 
 输出参数
 
-| 名称      | 类型  | 描述  |
-|---------|-----|-----|
-| 交易品种    | str | -   |
-| 最小变动价位	 | str | -   |
-| 交易时间	   | str | -   |
-| 交易代码	   | str | -   |
-| 交易单位	   | str | -   |
-| 涨跌停板幅度	 | str | -   |
-| 交割品级		  | str | -   |
-| 上市交易所		 | str | -   |
-| 报价单位		  | str | -   |
-| 合约交割月份  | str | -   |
-| 交割地点    | str | -   |
-| 附加信息    | str | -   |
+| 名称    | 类型  | 描述                                   |
+|-------|-----|--------------------------------------|
+| item  | str | 项目，如交易品种、交易单位、报价单位、最小变动价位、交易时间等 |
+| value | str | 内容；页面上该项为空时为 NaN                    |
 
 接口示例
 
 ```python
 import akshare as ak
-futures_foreign_detail_df = ak.futures_foreign_detail(symbol="ZSD")
-print(futures_foreign_detail_df)
+futures_foreign_detail_sina_df = ak.futures_foreign_detail_sina(symbol="ZSD")
+print(futures_foreign_detail_sina_df)
 ```
 
 数据示例
 
 ```
-        0                               1  ...       4                       5
-0    交易品种                伦敦锌(CFD差价合约并非期货)  ...    报价单位                    美元/吨
-1  最小变动价位       电话交易：0.5美元/吨 电子盘：0.25美元/吨  ...  合约交割月份  LME三个月期货合约是连续合约，每日都有交割
-2    交易时间  LME Select北京时间（夏令时）08:00-02:00  ...    交割地点                     NaN
-3    交易代码                             ZSD  ...    附加信息                     NaN
+      item                           value
+0     交易品种                伦敦锌(CFD差价合约并非期货)
+1     交易单位                           每手25吨
+2     报价单位                            美元/吨
+3   最小变动价位       电话交易：0.5美元/吨 电子盘：0.25美元/吨
+4   涨跌停板幅度                          无涨跌停限制
+5   合约交割月份          LME三个月期货合约是连续合约，每日都有交割
+6     交易时间  LME Select北京时间（夏令时）08:00-02:00
+7     交割品级                      LME规定的交割品级
+8     交割地点                             NaN
+9     交易代码                             ZSD
+10   上市交易所                         伦敦金属交易所
+11    附加信息                             NaN
 ```
 
 (futures_settlement_price_sgx)=
@@ -3803,6 +5311,58 @@ print(futures_display_main_sina_df)
 62    TS0    cffex    2年期国债期货连续
 ```
 
+(futures_display_main_sina)=
+### 主力连续合约品种一览表
+
+接口：futures_display_main_sina
+
+目标地址：https://finance.sina.com.cn/futuremarket/index.shtml
+
+描述：新浪财经-主力连续合约的品种一览表，symbol 列可作为 futures_main_sina 的 symbol 参数
+
+限量：单次返回所有主力连续合约的品种
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称       | 类型  | 描述   |
+|----------|-----|------|
+| symbol   | str | 合约代码 |
+| exchange | str | 交易所  |
+| name     | str | 品种名称 |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_display_main_sina_df = ak.futures_display_main_sina()
+print(futures_display_main_sina_df)
+```
+
+数据示例
+
+```
+   symbol exchange   name
+0      V0      dce  PVC连续
+1      P0      dce  棕榈油连续
+2      B0      dce   豆二连续
+3      M0      dce   豆粕连续
+4      I0      dce  铁矿石连续
+..    ...      ...    ...
+78    SI0     gfex  工业硅连续
+79    LC0     gfex  碳酸锂连续
+80    PS0     gfex  多晶硅连续
+81    PT0     gfex    铂连续
+82    PD0     gfex    钯连续
+[83 rows x 3 columns]
+```
+
 (futures_contract_detail)=
 ## 期货合约详情-新浪
 
@@ -3953,7 +5513,7 @@ print(futures_contract_detail_df)
 
 | 名称     | 类型  | 描述                                                                              |
 |--------|-----|---------------------------------------------------------------------------------|
-| symbol | str | symbol='v2602F'；请参考东方财富的期货品种标识：https://quote.eastmoney.com/center/futures.html |
+| symbol | str | symbol="v2701F"；请参考东方财富的期货品种标识：https://quote.eastmoney.com/center/futures.html |
 
 输出参数
 
@@ -3967,29 +5527,29 @@ print(futures_contract_detail_df)
 ```python
 import akshare as ak
 
-futures_contract_detail_em_df = ak.futures_contract_detail_em(symbol="v2603F")
+futures_contract_detail_em_df = ak.futures_contract_detail_em(symbol="v2701F")
 print(futures_contract_detail_em_df)
 ```
 
 数据示例
 
 ```
-       item                                              value
-0      交易品种                                               聚氯乙烯
-1    最小变动价位                                               5元/吨
-2      交易时间  上午 09:00-10:15 10:30-11:30 下午 13:30-15:00 夜间 2...
-3      交割品级  质量标准符合《悬浮法通用型聚氯乙烯树脂（GB/T 5761-2006）》规定的SG5型一等品...
-4      交割方式                                               实物交割
-5      交易单位                                               5吨/手
-6    涨跌停板幅度                                       上一交易日结算价的±4%
-7     最后交易日                                        合约月份第10个交易日
-8   最低交易保证金                                投机买卖20.0%，套保买卖20.0%
-9      交易代码                                                  V
-10     报价单位                                           元(人民币/吨)
-11   合约交割月份                                            1---12月
-12    最后交割日                                       最后交易日后第3个交易日
-13    交易手续费                                  开平仓1元/手，短线开平仓1元/手
-14    上市交易所                                            大连商品交易所
+       item                                         value
+0      报价单位                                      元(人民币)/吨
+1    合约交割月份                   1,2,3,4,5,6,7,8,9,10,11,12月
+2       idx                                       8810103
+3      交割方式                                          现金交割
+4      交割品级                                             -
+5      交易单位                                          5吨/手
+6      交易时间  上午9:00-11:30,下午13:30-15:00,下午21:00-23:00(夜盘)
+7     上市交易所                                       大连商品交易所
+8      交易代码                                        V合约月份F
+9      交易品种                                           PVC
+10  最初交易保证金                                       合约价值的5%
+11   跌涨停板幅度                                   上一交易日结算价的4%
+12    最后交割日                                        同最后交易日
+13    最后交易日                              合约月份前一个月的最后1个交易日
+14   最小变动价格                                          1元/吨
 ```
 
 ## 中证商品指数
@@ -4034,19 +5594,20 @@ print(futures_index_ccidx_df)
 数据示例
 
 ```
-     日期        指数代码      收盘点位  结算点位   涨跌   涨跌幅
-0    2021-02-18  100001.CCI  1421.18  1414.30  45.82  3.35
-1    2021-02-19  100001.CCI  1420.86  1419.17   4.87  0.34
-2    2021-02-22  100001.CCI  1439.96  1437.49  18.32  1.29
-3    2021-02-23  100001.CCI  1447.08  1445.75   8.26  0.57
-4    2021-02-24  100001.CCI  1449.70  1443.34  -2.41 -0.17
+             日期        指数代码     收盘点位     结算点位     涨跌   涨跌幅
+0    2022-11-25  100001.CCI  1712.52  1702.66   5.04  0.30
+1    2022-11-28  100001.CCI  1693.66  1698.57  -4.09 -0.24
+2    2022-11-29  100001.CCI  1723.03  1718.26  19.69  1.16
+3    2022-11-30  100001.CCI  1723.46  1722.35   4.09  0.24
+4    2022-12-01  100001.CCI  1736.10  1736.47  14.12  0.82
 ..          ...         ...      ...      ...    ...   ...
-960  2025-02-06  100001.CCI  1965.37  1958.64   3.38  0.17
-961  2025-02-07  100001.CCI  1977.99  1972.23  13.59  0.69
-962  2025-02-10  100001.CCI  1984.26  1979.65   7.42  0.38
-963  2025-02-11  100001.CCI  1981.76  1985.65   6.00  0.30
-964  2025-02-12  100001.CCI  1986.45  1981.82  -3.83 -0.19
-[965 rows x 6 columns]
+963  2026-11-18  100001.CCI  2048.43  2071.25 -18.01 -0.86
+964  2026-11-19  100001.CCI  2036.39  2033.90 -37.35 -1.80
+965  2026-11-20  100001.CCI  2004.00  2018.90 -15.00 -0.74
+966  2026-11-23  100001.CCI  2004.16  1995.57 -23.33 -1.16
+967  2026-11-24  100001.CCI  2000.80  2007.71  12.14  0.61
+
+[968 rows x 6 columns]
 ```
 
 (futures_spot_stock)=
@@ -4312,10 +5873,10 @@ print(futures_hog_supply_df)
 [90 rows x 2 columns]
 ```
 
-(index_hog_spot_price)=
+(futures_hog_spot_price)=
 ## 生猪市场价格指数
 
-接口：index_hog_spot_price
+接口：futures_hog_spot_price
 
 目标地址：https://hqb.nxin.com/pigindex/index.shtml
 
@@ -4347,8 +5908,8 @@ print(futures_hog_supply_df)
 ```python
 import akshare as ak
 
-index_hog_spot_price_df = ak.index_hog_spot_price()
-print(index_hog_spot_price_df)
+futures_hog_spot_price_df = ak.futures_hog_spot_price()
+print(futures_hog_spot_price_df)
 ```
 
 数据示例
@@ -4418,4 +5979,270 @@ print(futures_news_shmet_df)
 998 2024-03-21 11:39:32+08:00  【电工合金：2023年净利润1.36亿元，同比增19.98%】近日，电工合金发布2023年年...
 999 2024-03-21 12:10:40+08:00  【SHMET铜现货报价】上海金属网讯：截止11:30分，上海金属网1#电解铜报72700-7...
 [1000 rows x 2 columns]
+```
+
+## CFTC 持仓报告与 CME 成交量
+
+(futures_cftc_currency_noncommercial_holding_js)=
+### 外汇类非商业持仓报告
+
+接口：futures_cftc_currency_noncommercial_holding_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_cftc_nc_report
+
+描述：美国商品期货交易委员会CFTC外汇类非商业持仓报告，数据区间从 19830107-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称      | 类型      | 描述 |
+|---------|---------|----|
+| 日期      | str     | -  |
+| 美元-多头仓位 | float64 | -  |
+| ...     | ...     | -  |
+| 澳元-净仓位  | float64 | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_cftc_currency_noncommercial_holding_js_df = ak.futures_cftc_currency_noncommercial_holding_js()
+print(futures_cftc_currency_noncommercial_holding_js_df)
+```
+
+数据示例
+
+```
+              日期   美元-多头仓位   美元-空头仓位  ...  澳元-多头仓位   澳元-空头仓位    澳元-净仓位
+0     1986-01-15       0.0       0.0  ...      0.0       0.0       0.0
+1     1986-01-31       0.0       0.0  ...      0.0       0.0       0.0
+2     1986-02-14       0.0       0.0  ...      0.0       0.0       0.0
+3     1986-02-28       0.0       0.0  ...      0.0       0.0       0.0
+4     1986-03-14       0.0       0.0  ...      0.0       0.0       0.0
+          ...       ...       ...  ...      ...       ...       ...
+1802  2024-02-27  577840.0  509268.0  ...  49640.0  128816.0  -79176.0
+1803  2024-03-05  608135.0  540058.0  ...  53966.0  138709.0  -84743.0
+1804  2024-03-12  581059.0  517852.0  ...  41591.0  132431.0  -90840.0
+1805  2024-03-19  632995.0  528809.0  ...  38207.0  145745.0 -107538.0
+1806  2024-03-26  656753.0  513199.0  ...  34438.0  139890.0 -105452.0
+[1807 rows x 28 columns]
+```
+
+(futures_cftc_commodity_noncommercial_holding_js)=
+### 商品类非商业持仓报告
+
+接口：futures_cftc_commodity_noncommercial_holding_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_cftc_c_report
+
+描述：美国商品期货交易委员会CFTC商品类非商业持仓报告，数据区间从 19830107-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称        | 类型      | 描述 |
+|-----------|---------|----|
+| 日期        | str     | -  |
+| 纽约原油-多头仓位 | float64 | -  |
+| ...       | ...     | -  |
+| 玉米-净仓位    | float64 | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_cftc_commodity_noncommercial_holding_js_df = ak.futures_cftc_commodity_noncommercial_holding_js()
+print(futures_cftc_commodity_noncommercial_holding_js_df)
+```
+
+数据示例
+
+```
+            日期  纽约原油-多头仓位  纽约原油-空头仓位  ...   玉米-多头仓位   玉米-空头仓位    玉米-净仓位
+0     1986-01-15        0.0        0.0  ...   45615.0   16565.0   29050.0
+1     1986-01-31        0.0        0.0  ...   32135.0   34145.0   -2010.0
+2     1986-02-14        0.0        0.0  ...   14030.0   50275.0  -36245.0
+3     1986-02-28        0.0        0.0  ...   17735.0   59835.0  -42100.0
+4     1986-03-14        0.0        0.0  ...   18725.0   58090.0  -39365.0
+          ...        ...        ...  ...       ...       ...       ...
+1802  2024-02-27   353996.0   129206.0  ...  295676.0  528280.0 -232604.0
+1803  2024-03-05   342161.0   103649.0  ...  291829.0  522716.0 -230887.0
+1804  2024-03-12   329318.0    95530.0  ...  297244.0  486274.0 -189030.0
+1805  2024-03-19   366016.0    88259.0  ...  294129.0  469642.0 -175513.0
+1806  2024-03-26   376903.0    98876.0  ...  293932.0  471953.0 -178021.0
+[1807 rows x 37 columns]
+```
+
+(futures_cftc_currency_commercial_holding_js)=
+### 外汇类商业持仓报告
+
+接口：futures_cftc_currency_commercial_holding_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_cftc_merchant_currency
+
+描述：美国商品期货交易委员会CFTC外汇类商业持仓报告，数据区间从 19860115-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称      | 类型      | 描述 |
+|---------|---------|----|
+| 日期      | str     | -  |
+| 美元-多头仓位 | float64 | -  |
+| ...     | ...     | -  |
+| 澳元-净仓位  | float64 | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_cftc_currency_commercial_holding_js_df = ak.futures_cftc_currency_commercial_holding_js()
+print(futures_cftc_currency_commercial_holding_js_df)
+```
+
+数据示例
+
+```
+           日期    美元-多头仓位    美元-空头仓位  ...   澳元-多头仓位  澳元-空头仓位    澳元-净仓位
+0     1986-01-15        0.0        0.0  ...       0.0      0.0       0.0
+1     1986-01-31        0.0        0.0  ...       0.0      0.0       0.0
+2     1986-02-14        0.0        0.0  ...       0.0      0.0       0.0
+3     1986-02-28        0.0        0.0  ...       0.0      0.0       0.0
+4     1986-03-14        0.0        0.0  ...       0.0      0.0       0.0
+          ...        ...        ...  ...       ...      ...       ...
+1802  2024-02-27   919724.0   975823.0  ...  129292.0  39515.0   89777.0
+1803  2024-03-05   969755.0  1022287.0  ...  151903.0  56158.0   95745.0
+1804  2024-03-12  1024121.0  1063261.0  ...  151731.0  54053.0   97678.0
+1805  2024-03-19   945525.0  1044421.0  ...  158919.0  42857.0  116062.0
+1806  2024-03-26   887615.0  1034843.0  ...  162079.0  44539.0  117540.0
+[1807 rows x 28 columns]
+```
+
+(futures_cftc_commodity_commercial_holding_js)=
+### 商品类商业持仓报告
+
+接口：futures_cftc_commodity_commercial_holding_js
+
+目标地址：https://datacenter.jin10.com/reportType/dc_cftc_merchant_goods
+
+描述：美国商品期货交易委员会 CFTC 商品类商业持仓报告，数据区间从 19860115-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称        | 类型      | 描述 |
+|-----------|---------|----|
+| 日期        | str     | -  |
+| 纽约原油-多头仓位 | float64 | -  |
+| ...       | ...     | -  |
+| 玉米-净仓位    | float64 | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_cftc_commodity_commercial_holding_js_df = ak.futures_cftc_commodity_commercial_holding_js()
+print(futures_cftc_commodity_commercial_holding_js_df)
+```
+
+数据示例
+
+```
+      日期  纽约原油-多头仓位  纽约原油-空头仓位  ...   玉米-多头仓位   玉米-空头仓位    玉米-净仓位
+0     1986-01-15        0.0        0.0  ...  307790.0  307815.0     -25.0
+1     1986-01-31        0.0        0.0  ...  323200.0  247390.0   75810.0
+2     1986-02-14        0.0        0.0  ...  303885.0  205150.0   98735.0
+3     1986-02-28        0.0        0.0  ...  288625.0  204725.0   83900.0
+4     1986-03-14        0.0        0.0  ...  276865.0  220480.0   56385.0
+          ...        ...        ...  ...       ...       ...       ...
+1802  2024-02-27   584071.0   832325.0  ...  670777.0  420149.0  250628.0
+1803  2024-03-05   555705.0   827360.0  ...  646676.0  407215.0  239461.0
+1804  2024-03-12   600736.0   865790.0  ...  658122.0  459072.0  199050.0
+1805  2024-03-19   568958.0   877361.0  ...  683677.0  500187.0  183490.0
+1806  2024-03-26   592280.0   907819.0  ...  697082.0  502483.0  194599.0
+[1807 rows x 37 columns]
+```
+
+(futures_cme_metal_volume_js)=
+### 贵金属
+
+接口：futures_cme_metal_volume_js
+
+目标地址：https://datacenter.jin10.com/org
+
+描述：CME-贵金属，数据区间从 20180405-至今
+
+限量：单次返回所有历史数据
+
+输入参数
+
+| 名称 | 类型 | 描述 |
+|----|----|----|
+| -  | -  | -  |
+
+输出参数
+
+| 名称  | 类型      | 描述 |
+|-----|---------|----|
+| 日期  | str     | -  |
+| 品种  | str     | -  |
+| 成交量 | float64 | -  |
+
+接口示例
+
+```python
+import akshare as ak
+
+futures_cme_metal_volume_js_df = ak.futures_cme_metal_volume_js()
+print(futures_cme_metal_volume_js_df)
+```
+
+数据示例
+
+```
+               日期     品种     成交量
+0      2018-04-05   铜-看跌     597
+1      2018-04-05  黄金-期货  288119
+2      2018-04-05  黄金-期权   54434
+3      2018-04-05  黄金-看涨   36821
+4      2018-04-05  黄金-看跌   17613
+           ...    ...     ...
+30184  2024-04-04   铜-看跌    5704
+30185  2024-04-04   铜-看涨   17858
+30186  2024-04-04   铜-期权   23562
+30187  2024-04-04  铂金-看涨    1077
+30188  2024-04-04  黄金-期货  245856
+[30189 rows x 3 columns]
 ```

@@ -7,10 +7,10 @@ http://webapi.cninfo.com.cn/#/thematicStatistics?name=%E6%8A%95%E8%B5%84%E8%AF%8
 """
 
 import pandas as pd
-import requests
 import py_mini_racer
 
 from akshare.datasets import get_ths_js
+from akshare.utils import http
 
 
 def _get_file_content_ths(file: str = "cninfo.js") -> str:
@@ -28,7 +28,7 @@ def _get_file_content_ths(file: str = "cninfo.js") -> str:
 
 
 def stock_industry_pe_ratio_cninfo(
-    symbol: str = "证监会行业分类", date: str = "20210910"
+    symbol: str = "证监会行业分类", date: str = "20261113"
 ) -> pd.DataFrame:
     """
     巨潮资讯-数据中心-行业分析-行业市盈率
@@ -66,7 +66,7 @@ def stock_industry_pe_ratio_cninfo(
         "Chrome/93.0.4577.63 Safari/537.36",
         "X-Requested-With": "XMLHttpRequest",
     }
-    r = requests.post(url, params=params, headers=headers)
+    r = http.post(url, params=params, headers=headers)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["records"])
     temp_df.columns = [

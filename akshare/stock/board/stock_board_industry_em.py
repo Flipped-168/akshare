@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 # -*- coding:utf-8 -*-
 """
-Date: 2025/3/10 19:30
+Date: 2026/10/28 18:00
 Desc: 东方财富-沪深板块-行业板块
 https://quote.eastmoney.com/center/boardlist.html#industry_board
 """
@@ -10,8 +10,8 @@ import re
 from functools import lru_cache
 
 import pandas as pd
-import requests
 
+from akshare.utils import http
 from akshare.utils.func import fetch_paginated_data
 
 
@@ -39,50 +39,23 @@ def __stock_board_industry_name_em() -> pd.DataFrame:
         "f140,f141,f207,f208,f209,f222",
     }
     temp_df = fetch_paginated_data(url, params)
-    temp_df.columns = [
-        "排名",
-        "-",
-        "最新价",
-        "涨跌幅",
-        "涨跌额",
-        "-",
-        "_",
-        "-",
-        "换手率",
-        "-",
-        "-",
-        "-",
-        "板块代码",
-        "-",
-        "板块名称",
-        "-",
-        "-",
-        "-",
-        "-",
-        "总市值",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "上涨家数",
-        "下跌家数",
-        "-",
-        "-",
-        "-",
-        "领涨股票",
-        "-",
-        "-",
-        "领涨股票-涨跌幅",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "排名",
+            "f2": "最新价",
+            "f3": "涨跌幅",
+            "f4": "涨跌额",
+            "f8": "换手率",
+            "f12": "板块代码",
+            "f14": "板块名称",
+            "f20": "总市值",
+            "f104": "上涨家数",
+            "f105": "下跌家数",
+            "f128": "领涨股票",
+            "f136": "领涨股票-涨跌幅",
+            "f140": "领涨股票-代码",
+        },
+    )
     temp_df = temp_df[
         [
             "排名",
@@ -97,6 +70,7 @@ def __stock_board_industry_name_em() -> pd.DataFrame:
             "下跌家数",
             "领涨股票",
             "领涨股票-涨跌幅",
+            "领涨股票-代码",
         ]
     ]
     temp_df["最新价"] = pd.to_numeric(temp_df["最新价"], errors="coerce")
@@ -135,50 +109,23 @@ def stock_board_industry_name_em() -> pd.DataFrame:
         "f140,f141,f207,f208,f209,f222",
     }
     temp_df = fetch_paginated_data(url, params)
-    temp_df.columns = [
-        "排名",
-        "-",
-        "最新价",
-        "涨跌幅",
-        "涨跌额",
-        "-",
-        "_",
-        "-",
-        "换手率",
-        "-",
-        "-",
-        "-",
-        "板块代码",
-        "-",
-        "板块名称",
-        "-",
-        "-",
-        "-",
-        "-",
-        "总市值",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-        "上涨家数",
-        "下跌家数",
-        "-",
-        "-",
-        "-",
-        "领涨股票",
-        "-",
-        "-",
-        "领涨股票-涨跌幅",
-        "-",
-        "-",
-        "-",
-        "-",
-        "-",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "排名",
+            "f2": "最新价",
+            "f3": "涨跌幅",
+            "f4": "涨跌额",
+            "f8": "换手率",
+            "f12": "板块代码",
+            "f14": "板块名称",
+            "f20": "总市值",
+            "f104": "上涨家数",
+            "f105": "下跌家数",
+            "f128": "领涨股票",
+            "f136": "领涨股票-涨跌幅",
+            "f140": "领涨股票-代码",
+        },
+    )
     temp_df = temp_df[
         [
             "排名",
@@ -193,6 +140,7 @@ def stock_board_industry_name_em() -> pd.DataFrame:
             "下跌家数",
             "领涨股票",
             "领涨股票-涨跌幅",
+            "领涨股票-代码",
         ]
     ]
     temp_df["最新价"] = pd.to_numeric(temp_df["最新价"], errors="coerce")
@@ -243,11 +191,11 @@ def stock_board_industry_spot_em(symbol: str = "小金属") -> pd.DataFrame:
         fltt="1",
         secid=f"90.{em_code}",
     )
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_dict = r.json()
     result = pd.DataFrame.from_dict(data_dict["data"], orient="index")
-    result.rename(field_map, inplace=True)
-    result.reset_index(inplace=True)
+    result = result.rename(field_map)
+    result = result.reset_index()
     result.columns = ["item", "value"]
     result["value"] = pd.to_numeric(result["value"], errors="coerce")
 
@@ -304,7 +252,7 @@ def stock_board_industry_hist_em(
         "smplmt": "10000",
         "lmt": "1000000",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame([item.split(",") for item in data_json["data"]["klines"]])
     temp_df.columns = [
@@ -375,7 +323,7 @@ def stock_board_industry_hist_min_em(
             "ndays": "1",
             "secid": f"90.{em_code}",
         }
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(
             [item.split(",") for item in data_json["data"]["trends"]]
@@ -412,7 +360,7 @@ def stock_board_industry_hist_min_em(
             "smplmt": "10000",
             "lmt": "1000000",
         }
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(
             [item.split(",") for item in data_json["data"]["klines"]]

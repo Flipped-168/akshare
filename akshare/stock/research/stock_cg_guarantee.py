@@ -7,10 +7,10 @@ https://webapi.cninfo.com.cn/#/thematicStatistics
 """
 
 import pandas as pd
-import requests
 import py_mini_racer
 
 from akshare.datasets import get_ths_js
+from akshare.utils import http
 
 
 def _get_file_content_ths(file: str = "cninfo.js") -> str:
@@ -28,7 +28,7 @@ def _get_file_content_ths(file: str = "cninfo.js") -> str:
 
 
 def stock_cg_guarantee_cninfo(
-    symbol: str = "全部", start_date: str = "20180630", end_date: str = "20210927"
+    symbol: str = "全部", start_date: str = "20251108", end_date: str = "20261113"
 ) -> pd.DataFrame:
     """
     巨潮资讯-数据中心-专题统计-公司治理-对外担保
@@ -75,7 +75,7 @@ def stock_cg_guarantee_cninfo(
         "edate": "-".join([end_date[:4], end_date[4:6], end_date[6:]]),
         "market": symbol_map[symbol],
     }
-    r = requests.post(url, headers=headers, params=params)
+    r = http.post(url, headers=headers, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["records"])
     temp_df.columns = [

@@ -1,11 +1,15 @@
 # 接口检索
 
-AKShare 目前提供 1000 余个数据接口，靠翻阅文档逐个查找并不高效，尤其是在
+AKShare 目前提供近 1000 个数据接口，靠翻阅文档逐个查找并不高效，尤其是在
 由大模型（LLM）驱动的程序中，需要先从一句自然语言描述定位到可调用的接口名，
 再去查它的参数与返回字段。
 
-为此 AKShare 内置了一层接口检索能力，提供 `ak.search`、`ak.interface_info`
-和 `ak.list_categories` 三个函数。
+为此 AKShare 内置了一层接口检索能力，提供 `ak.search`、`ak.interface_info`、
+`ak.list_categories` 和 `ak.renamed_info` 四个函数。
+
+```{tip}
+如果是在 Claude、Cursor 等 AI 助手中使用，可以直接接入 AKTools 的 MCP 服务，助手会自己检索接口、查看参数并取回数据，详见 [AI 助手（MCP）](mcp.md)。
+```
 
 这一层**完全离线**：接口元数据在构建时从本项目的文档与导出表生成，随安装包一起
 分发 (`akshare/data/interfaces.json`)，调用时不会发起任何网络请求，也不需要
@@ -50,12 +54,12 @@ print(search_df)
 数据示例
 
 ```
-                      接口名    类目                                                       描述  有无文档   匹配分
-0             bond_cb_jsl  bond  集思录可转债实时数据，包含行情数据（涨跌幅，成交量和换手率等）及可转债基本信息（转股价，溢价率和到期收益率等）  True  27.0
-1      bond_zh_hs_cov_min  bond                                           东方财富网-可转债-分时行情  True  20.0
-2  bond_zh_hs_cov_pre_min  bond                                      东方财富网-可转债-分时行情-盘前分时  True  20.0
-3     bond_cov_comparison  bond                                   东方财富网-行情中心-债券市场-可转债比价表  True  17.0
-4        fund_etf_spot_em  fund                                            东方财富-ETF 实时行情  True  17.0
+                     接口名    类目                                                       描述  有无文档   匹配分
+0  bond_cb_realtime_sina  bond                                             新浪财经-沪深可转债数据  True  34.5
+1            bond_cb_jsl  bond  集思录可转债实时数据，包含行情数据（涨跌幅，成交量和换手率等）及可转债基本信息（转股价，溢价率和到期收益率等）  True  28.5
+2        bond_cb_info_em  bond                                    东方财富网-数据中心-新股数据-可转债详情  True  15.0
+3        bond_cb_list_em  bond                                 东方财富网-数据中心-新股数据-可转债数据一览表  True  15.0
+4       bond_cb_list_ths  bond                                             同花顺-数据中心-可转债  True  15.0
 ```
 
 接口示例-限定类目
@@ -70,12 +74,12 @@ print(search_df)
 数据示例-限定类目
 
 ```
-                           接口名    类目                                描述  有无文档   匹配分
-0        fund_etf_category_ths  fund              同花顺理财-基金数据-每日净值-实时行情  True  10.5
-1        fund_etf_fund_info_em  fund   东方财富网站-天天基金网-基金数据-场内交易基金-历史净值数据  True  10.5
-2            fund_etf_spot_ths  fund          同花顺理财-基金数据-每日净值-ETF-实时行情  True  10.5
-3  fund_financial_fund_info_em  fund  东方财富网站-天天基金网-基金数据-理财型基金收益-历史净值明细  True  10.5
-4      fund_money_fund_info_em  fund       东方财富网-天天基金网-基金数据-货币型基金-历史净值  True  10.5
+                          接口名    类目                                描述  有无文档   匹配分
+0       fund_etf_category_ths  fund              同花顺理财-基金数据-每日净值-实时行情  True  10.5
+1           fund_etf_spot_ths  fund          同花顺理财-基金数据-每日净值-ETF-实时行情  True  10.5
+2   fund_exchange_nav_hist_em  fund   东方财富网站-天天基金网-基金数据-场内交易基金-历史净值数据  True  10.5
+3  fund_financial_nav_hist_em  fund  东方财富网站-天天基金网-基金数据-理财型基金收益-历史净值明细  True  10.5
+4    fund_money_yield_hist_em  fund       东方财富网-天天基金网-基金数据-货币型基金-历史净值  True  10.5
 ```
 
 ## 接口元数据
@@ -108,6 +112,8 @@ print(search_df)
 | params      | list | 输入参数列表，每项含 name/type/desc 三个键            |
 | outputs    | list | 输出字段列表，每项含 name/type/desc 三个键            |
 | example    | str  | 调用示例代码，未收录时为 None                        |
+| alternatives | list | 来自其他数据源的同类接口名，如 stock_zh_a_hist_em 的同类接口为 stock_zh_a_hist_sina（新浪财经）与 stock_zh_a_hist_tx（腾讯）；人工维护，没有登记时为空列表。同类接口的参数写法与返回列通常不同，调用前请查看各自的说明 |
+| rate_limit | str  | 访问限制：请求东方财富 push2 行情服务器的接口为 "eastmoney_push2"，频繁访问会被临时限流（见{ref}`常见问题 <faq-eastmoney-ratelimit>`），其他接口为 None |
 
 接口示例
 
@@ -139,6 +145,8 @@ print(interface_info_dict)
   "params": [
     {"desc": "-", "name": "-", "type": "-"}
   ],
+  "alternatives": [],
+  "rate_limit": null,
   "url": "https://www.bjets.com.cn/article/jyxx/"
 }
 ```
@@ -156,7 +164,7 @@ except Exception as e:
 ```
 
 ```
-未知接口 stock_zh_a_hisr，最接近的候选: stock_zh_a_daily、stock_zh_a_hist、stock_zh_a_hist_min_em
+未知接口 stock_zh_a_hisr，最接近的候选: stock_zh_a_gdhs、stock_zh_a_hist_tx、stock_zh_a_hist_em
 ```
 
 ## 类目列表
@@ -193,39 +201,83 @@ print(list_categories_df)
 
 ```
                类目  接口数
-0     alternative   34
-1            bank    1
-2            bond   44
-3        calendar    1
-4          crypto    3
-5        currency    5
-6          energy    8
-7            fund   91
-8         futures   84
-9              fx   11
-10      high_freq    1
-11          index   94
-12      indicator    3
-13  interest_rate   14
-14          macro  215
-15      migration    2
-16            nlp    1
-17         option   46
-18           qdii    3
-19       research    7
-20           spot   15
-21          stock  398
+0     alternative   31
+1            bond   44
+2        calendar    1
+3          crypto    3
+4          energy    7
+5            fund   97
+6         futures   88
+7              fx   16
+8           index   76
+9   interest_rate    7
+10          macro  139
+11         option   46
+12       research    8
+13           spot   16
+14          stock  395
 ```
+
+## 旧接口名查询
+
+接口：renamed_info
+
+描述：查询一个已更名或已移除的旧接口名的去向。接口改名后旧名称不再保留，调用旧名称时报错信息里已经带有同样的提示，本函数以数据的形式返回，便于程序处理
+
+限量：单次返回一个名称的去向
+
+输入参数
+
+| 名称   | 类型  | 描述                   |
+|------|-----|----------------------|
+| name | str | name="stock_zh_a_hist" |
+
+输出参数
+
+| 名称       | 类型  | 描述                                   |
+|----------|-----|--------------------------------------|
+| name     | str | 传入的名称                                |
+| status   | str | renamed 表示已更名，removed 表示已移除          |
+| new_name | str | 现在的接口名；只在已更名时返回，多次改名的直接给出最终名称      |
+| version  | str | 更名或移除的版本                             |
+| url      | str | 接口更名一览表的地址；已移除时为该版本更新日志的地址，其中写有原因与替代接口 |
+
+不是已知的旧接口名（包括现有的接口名）时返回 None。
+
+接口示例
+
+```python
+import akshare as ak
+
+renamed_info_dict = ak.renamed_info("stock_zh_a_hist")
+print(renamed_info_dict)
+```
+
+数据示例
+
+```
+{'name': 'stock_zh_a_hist', 'status': 'renamed', 'new_name': 'stock_zh_a_hist_em', 'version': '1.20.46', 'url': 'https://akshare.akfamily.xyz/changelog.html#changelog-rename'}
+```
+
+用旧接口名调用 `ak.search` 时，它现在的名称排在结果的第一位，例如 `ak.search("stock_zh_a_hist")` 的第一条是 stock_zh_a_hist_em。
 
 ## 能力边界
 
 为免误用，这里说明这一层能做什么，不能做什么。
 
 **这是关键词匹配，不是语义检索。** 匹配基于接口名，描述，类目与输出字段名上的
-子串比对，并对未打空格的查询做二元组降级召回。它不理解同义词，也不做语义推理：
-查询“历史行情”能匹配到描述中写有“历史行情”的接口，但匹配不到描述写作“历史数据”
-的接口，即使两者说的是同一件事。因此建议一次查询多试几个说法，或用
-`ak.list_categories()` 配合 `category` 参数缩小范围。
+子串比对，并对未打空格的查询做二元组降级召回。它不做语义推理，只认得一份内置的
+常用同义词：“日线”与“日频”“历史行情”，“分时”与“分钟”，“实时”与接口名中的
+spot，以及“A股”“港股”“美股”“期货”“基金”“指数”等品种与接口名中的 zh_a、hk、us、
+futures、fund、index 等片段，因此查询“期货 日线”能找到描述写作“日频数据”的
+futures_zh_daily_sina。不在这份同义词里的说法仍然只做字面匹配：查询“历史行情”
+匹配不到描述写作“历史数据”的接口。证券名称（如“贵州茅台”）不是接口的属性，
+请用数据类型来检索。建议一次查询多试几个说法，或用 `ak.list_categories()` 配合
+`category` 参数缩小范围。
+
+**同一类数据常有多个数据源。** `ak.interface_info` 返回的 `alternatives` 列出了
+人工登记的同类接口，某个数据源被限流或无法访问时可以改用；目前主要覆盖东方财富
+行情类接口（见 `rate_limit` 字段）在新浪财经、腾讯、同花顺的对应接口。
 
 **传入完整接口名时该接口一定排在第一位。** 这是本层最可靠的用法——半记得一个
 接口名时，用它确认全名并取回参数说明。尾随的逗号，顿号等标点不影响这一保证。

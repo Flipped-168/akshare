@@ -20,7 +20,7 @@
 
 感谢[和讯财经网站](http://www.hexun.com)提供的相关数据；
 
-感谢[Oxford-Man Institute网站](https://realized.oxford-man.ox.ac.uk)提供的相关数据；
+感谢[Oxford-Man Institute](https://oxford-man.ox.ac.uk/research/realized-library/)曾经提供的 Realized Library 数据（该数据库已停止提供）；
 
 感谢[DACHENG-XIU网站](https://dachxiu.chicagobooth.edu)提供的相关数据；
 
@@ -65,8 +65,6 @@
 感谢[中国国家发展和改革委员会网站](http://jgjc.ndrc.gov.cn)提供的相关数据；
 
 感谢[思知网站](https://www.ownthink.com/)提供的相关数据；
-
-感谢[Currencyscoop 网站](https://currencyscoop.com/)提供的相关数据；
 
 感谢[新加坡交易所](https://www.sgx.com/zh-hans/research-education/derivatives)提供的相关数据；
 

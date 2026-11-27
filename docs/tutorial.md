@@ -4,13 +4,17 @@
 
 ## 安装
 
-AKShare 支持 Python 3.11 及以上版本，推荐 Python 3.13。在命令行中运行：
+AKShare 支持 Python 3.11.5 及以上版本，推荐 Python 3.13。在命令行中运行：
 
 ```
 pip install akshare --upgrade
 ```
 
 推荐使用 uv 创建独立的虚拟环境后再安装，详见 [AKShare uv 环境配置](uv.md)；其他安装方式见 [AKShare 安装指导](installation.md)。
+
+```{tip}
+不想写代码？通过 AKTools 的 MCP 服务，可以在 Claude、Cursor 等 AI 助手中直接用自然语言获取 AKShare 数据，详见 [AI 助手（MCP）](mcp.md)。
+```
 
 ```{tip}
 数据源网站经常改版，AKShare 会随之修复接口。遇到接口报错时，请先升级到最新版本再重试。
@@ -72,7 +76,7 @@ import akshare as ak
 print(ak.search("可转债 实时行情", limit=5))
 
 # 查看单个接口的输入参数、输出字段与调用示例
-print(ak.interface_info("bond_zh_hs_cov_min"))
+print(ak.interface_info("bond_cb_hist_min_em"))
 
 # 列出全部类目，可用于缩小检索范围
 print(ak.list_categories())
@@ -94,5 +98,6 @@ AKShare 从各网站实时采集数据，接口报错大多与数据源有关，
 ## 下一步
 
 - [AKShare 数据字典](data/index.rst)：全部接口的详细说明
-- [AKShare 策略回测](backtest.md)：结合 AKQuant、Backtrader 等框架的回测案例
+- [AKShare 策略回测](backtest.md)：结合 AKQuant 框架的回测案例
+- [AI 助手（MCP）](mcp.md)：在 Claude、Cursor 等 AI 助手中用自然语言获取数据
 - [AKShare HTTP API（AKTools）](aktools.md)：在 Python 以外的语言中使用 AKShare

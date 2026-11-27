@@ -14,7 +14,7 @@ Desc: 东方财富网-数据中心-特色数据-股权质押
 import math
 
 import pandas as pd
-import requests
+from akshare.utils import http
 from akshare.utils.tqdm import get_tqdm
 
 
@@ -37,27 +37,29 @@ def stock_gpzy_profile_em() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     for page in range(1, total_page + 1):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.columns = [
-        "交易日期",
-        "质押总股数",
-        "质押总市值",
-        "沪深300指数",
-        "涨跌幅",
-        "A股质押总比例",
-        "质押公司数量",
-        "质押笔数",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "TRADE_DATE": "交易日期",
+            "TOTAL_PLEDGED_SHARES": "质押总股数",
+            "PLEDGE_MARKET_VALUE": "质押总市值",
+            "CSI_300_INDEX": "沪深300指数",
+            "CSI_300_CHG": "涨跌幅",
+            "PM_RATIO": "A股质押总比例",
+            "PLEDGE_CO_NUM": "质押公司数量",
+            "DAILY_STATISTICS": "质押笔数",
+        }
+    )
     big_df = big_df[
         [
             "交易日期",
@@ -80,8 +82,8 @@ def stock_gpzy_profile_em() -> pd.DataFrame:
     big_df["涨跌幅"] = pd.to_numeric(big_df["涨跌幅"], errors="coerce")
     big_df["A股质押总比例"] = big_df["A股质押总比例"] / 100
     big_df["A股质押总比例"] = pd.to_numeric(big_df["A股质押总比例"], errors="coerce")
-    big_df.sort_values(["交易日期"], inplace=True)
-    big_df.reset_index(inplace=True, drop=True)
+    big_df = big_df.sort_values(["交易日期"])
+    big_df = big_df.reset_index(drop=True)
     return big_df
 
 
@@ -108,37 +110,37 @@ def stock_gpzy_pledge_ratio_em(date: str = "20240906") -> pd.DataFrame:
         "client": "WEB",
         "filter": f"(TRADE_DATE='{trade_date}')",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = data_json["result"]["pages"]
     big_df = pd.DataFrame()
     tqdm = get_tqdm()
     for page in tqdm(range(1, total_page + 1), leave=False):
         params.update({"pageNumber": page})
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
 
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "-",
-        "股票代码",
-        "股票简称",
-        "交易日期",
-        "质押比例",
-        "质押股数",
-        "质押笔数",
-        "无限售股质押数",
-        "限售股质押数",
-        "质押市值",
-        "所属行业",
-        "近一年涨跌幅",
-        "所属行业代码",
-        "-",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "SECURITY_CODE": "股票代码",
+            "SECURITY_NAME_ABBR": "股票简称",
+            "TRADE_DATE": "交易日期",
+            "PLEDGE_RATIO": "质押比例",
+            "REPURCHASE_BALANCE": "质押股数",
+            "PLEDGE_DEAL_NUM": "质押笔数",
+            "REPURCHASE_UNLIMITED_BALANCE": "无限售股质押数",
+            "REPURCHASE_LIMITED_BALANCE": "限售股质押数",
+            "PLEDGE_MARKET_CAP": "质押市值",
+            "INDUSTRY": "所属行业",
+            "Y1_CLOSE_ADJCHRATE": "近一年涨跌幅",
+            "INDUSTRY_CODE": "所属行业代码",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -186,7 +188,7 @@ def _get_page_num_gpzy_market_pledge_ratio_detail(filter: str = None) -> int:
         "client": "WEB",
         "filter": filter,
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     total_page = math.ceil(int(data_json["result"]["count"]) / 500)
     return total_page
@@ -215,56 +217,31 @@ def _stock_gpzy_pledge_ratio_detail_em(filter: str = None) -> pd.DataFrame:
             "client": "WEB",
             "filter": filter,
         }
-        r = requests.get(url, params=params)
+        r = http.get(url, params=params)
         data_json = r.json()
         temp_df = pd.DataFrame(data_json["result"]["data"])
         big_df = pd.concat(objs=[big_df, temp_df], ignore_index=True)
-    big_df.reset_index(inplace=True)
+    big_df = big_df.reset_index()
     big_df["index"] = big_df.index + 1
-    big_df.columns = [
-        "序号",
-        "股票简称",
-        "_",
-        "股票代码",
-        "股东名称",
-        "_",
-        "_",
-        "_",
-        "公告日期",
-        "质押机构",
-        "质押股份数量",
-        "占所持股份比例",
-        "占总股本比例",
-        "质押日收盘价",
-        "质押开始日期",
-        "质押结束日期",
-        "状态",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "预估平仓线",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "最新价",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-        "_",
-    ]
+    big_df = big_df.rename(
+        columns={
+            "index": "序号",
+            "SECURITY_NAME_ABBR": "股票简称",
+            "SECURITY_CODE": "股票代码",
+            "HOLDER_NAME": "股东名称",
+            "NOTICE_DATE": "公告日期",
+            "PF_ORG": "质押机构",
+            "PF_NUM": "质押股份数量",
+            "PF_HOLD_RATIO": "占所持股份比例",
+            "PF_TSR": "占总股本比例",
+            "CLOSE_FORWARD_ADJPRICE": "质押日收盘价",
+            "PF_START_DATE": "质押开始日期",
+            "ACTUAL_UNFREEZE_DATE": "质押结束日期",
+            "UNFREEZE_STATE": "状态",
+            "OPENLINE": "预估平仓线",
+            "CLOSE_PRICE": "最新价",
+        }
+    )
     big_df = big_df[
         [
             "序号",
@@ -302,10 +279,24 @@ def _stock_gpzy_pledge_ratio_detail_em(filter: str = None) -> pd.DataFrame:
 
 
 def stock_gpzy_pledge_ratio_detail_em() -> pd.DataFrame:
+    """
+    东方财富网-数据中心-特色数据-股权质押-重要股东股权质押明细
+    https://data.eastmoney.com/gpzy/pledgeDetail.aspx
+    :return: 重要股东股权质押明细
+    :rtype: pandas.DataFrame
+    """
     return _stock_gpzy_pledge_ratio_detail_em()
 
 
 def stock_gpzy_individual_pledge_ratio_detail_em(symbol: str) -> pd.DataFrame:
+    """
+    东方财富网-数据中心-特色数据-股权质押-指定股票的重要股东股权质押明细
+    https://data.eastmoney.com/gpzy/pledgeDetail.aspx
+    :param symbol: 股票代码，如 603132
+    :type symbol: str
+    :return: 指定股票的重要股东股权质押明细
+    :rtype: pandas.DataFrame
+    """
     return _stock_gpzy_pledge_ratio_detail_em(filter=f'(SECURITY_CODE="{symbol}")')
 
 
@@ -327,30 +318,26 @@ def stock_gpzy_distribute_statistics_company_em() -> pd.DataFrame:
         "quoteColumns": "",
         "source": "WEB",
         "client": "WEB",
-        "filter": '(PFORG_TYPE="证券")',
+        # 2026-11 东方财富把机构类型由“证券”改为“证券Ⅱ”（末尾为罗马数字 Ⅱ），按旧值筛选返回空
+        "filter": '(PFORG_TYPE="证券Ⅱ")',
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
-    temp_df.columns = [
-        "序号",
-        "_",
-        "_",
-        "_",
-        "_",
-        "质押机构",
-        "_",
-        "质押公司数量",
-        "质押笔数",
-        "质押数量",
-        "未达预警线比例",
-        "达到预警线未达平仓线比例",
-        "达到平仓线比例",
-        "_",
-        "_",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "序号",
+            "SECURITY_NAME_ABBR": "质押机构",
+            "ORG_NUM": "质押公司数量",
+            "PLEDGE_DEAL_NUM": "质押笔数",
+            "PLEDGE_NUM": "质押数量",
+            "WARNING_STATE_1_RATE": "未达预警线比例",
+            "WARNING_STATE_2_RATE": "达到预警线未达平仓线比例",
+            "WARNING_STATE_3_RATE": "达到平仓线比例",
+        }
+    )
     temp_df = temp_df[
         [
             "序号",
@@ -396,30 +383,26 @@ def stock_gpzy_distribute_statistics_bank_em() -> pd.DataFrame:
         "quoteColumns": "",
         "source": "WEB",
         "client": "WEB",
-        "filter": '(PFORG_TYPE="银行")',
+        # 2026-11 东方财富把机构类型由“银行”改为“银行Ⅱ”（末尾为罗马数字 Ⅱ），按旧值筛选返回空
+        "filter": '(PFORG_TYPE="银行Ⅱ")',
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
-    temp_df.columns = [
-        "序号",
-        "_",
-        "_",
-        "_",
-        "_",
-        "质押机构",
-        "_",
-        "质押公司数量",
-        "质押笔数",
-        "质押数量",
-        "未达预警线比例",
-        "达到预警线未达平仓线比例",
-        "达到平仓线比例",
-        "_",
-        "_",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "序号",
+            "SECURITY_NAME_ABBR": "质押机构",
+            "ORG_NUM": "质押公司数量",
+            "PLEDGE_DEAL_NUM": "质押笔数",
+            "PLEDGE_NUM": "质押数量",
+            "WARNING_STATE_1_RATE": "未达预警线比例",
+            "WARNING_STATE_2_RATE": "达到预警线未达平仓线比例",
+            "WARNING_STATE_3_RATE": "达到平仓线比例",
+        }
+    )
     temp_df = temp_df[
         [
             "序号",
@@ -466,22 +449,23 @@ def stock_gpzy_industry_data_em() -> pd.DataFrame:
         "source": "WEB",
         "client": "WEB",
     }
-    r = requests.get(url, params=params)
+    r = http.get(url, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["result"]["data"])
-    temp_df.reset_index(inplace=True)
+    temp_df = temp_df.reset_index()
     temp_df["index"] = temp_df.index + 1
-    temp_df.columns = [
-        "序号",
-        "-",
-        "行业",
-        "统计时间",
-        "平均质押比例",
-        "公司家数",
-        "质押总笔数",
-        "质押总股本",
-        "最新质押市值",
-    ]
+    temp_df = temp_df.rename(
+        columns={
+            "index": "序号",
+            "INDUSTRY": "行业",
+            "TRADE_DATE": "统计时间",
+            "AVERAGE_PLEDGE_RATIO": "平均质押比例",
+            "ORG_NUM": "公司家数",
+            "PLEDGE_TOTAL_NUM": "质押总笔数",
+            "TOTAL_PLEDGE_SHARES": "质押总股本",
+            "PLEDGE_TOTAL_MARKETCAP": "最新质押市值",
+        }
+    )
     temp_df = temp_df[
         [
             "序号",

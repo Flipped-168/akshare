@@ -13,9 +13,9 @@ import datetime
 
 import pandas as pd
 import py_mini_racer
-import requests
 
 from akshare.datasets import get_ths_js
+from akshare.utils import http
 
 
 def _get_file_content_cninfo(file: str = "cninfo.js") -> str:
@@ -72,7 +72,7 @@ def stock_hold_control_cninfo(symbol: str = "全部") -> pd.DataFrame:
     params = {
         "ctype": symbol_map[symbol],
     }
-    r = requests.get(url, headers=headers, params=params)
+    r = http.get(url, headers=headers, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["records"])
     temp_df.columns = [
@@ -143,7 +143,7 @@ def stock_hold_management_detail_cninfo(symbol: str = "增持") -> pd.DataFrame:
         "edate": current_date,
         "varytype": symbol_map[symbol],
     }
-    r = requests.post(url, headers=headers, params=params)
+    r = http.post(url, headers=headers, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["records"])
     temp_df.columns = [
@@ -195,7 +195,7 @@ def stock_hold_management_detail_cninfo(symbol: str = "增持") -> pd.DataFrame:
     return temp_df
 
 
-def stock_hold_change_cninfo(symbol: str = "全部") -> pd.DataFrame:
+def stock_share_change_all_cninfo(symbol: str = "全部") -> pd.DataFrame:
     """
     巨潮资讯-数据中心-专题统计-股东股本-股本变动
     https://webapi.cninfo.com.cn/#/thematicStatistics
@@ -236,7 +236,7 @@ def stock_hold_change_cninfo(symbol: str = "全部") -> pd.DataFrame:
     params = {
         "market": symbol_map[symbol],
     }
-    r = requests.get(url, headers=headers, params=params)
+    r = http.get(url, headers=headers, params=params)
     data_json = r.json()
     temp_df = pd.DataFrame(data_json["records"])
     temp_df.columns = [
@@ -283,5 +283,5 @@ if __name__ == "__main__":
     )
     print(stock_hold_management_detail_cninfo_df)
 
-    stock_hold_change_cninfo_df = stock_hold_change_cninfo(symbol="全部")
-    print(stock_hold_change_cninfo_df)
+    stock_share_change_all_cninfo_df = stock_share_change_all_cninfo(symbol="全部")
+    print(stock_share_change_all_cninfo_df)
