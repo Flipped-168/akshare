@@ -8,6 +8,26 @@ tocdepth: 2
 
 ## 1.20.x
 
+(v1-20-81)=
+### 1.20.81 feat: add stock_gpzy_pledge_ratio_chinaclear
+
+1. 新增 stock_gpzy_pledge_ratio_chinaclear 接口，直接取中国结算（中登）每周公布的股票质押比例，覆盖全部 A 股，含质押笔数、无限售与有限售股份质押数量、A 股总股本和质押比例。数据自 2018-03-09 起，每个自然周只公布最后一个交易日的数据；date 为空时自动取最近一个有数据的日期，传入的日期没有数据（如周中）时抛出 InvalidParameterError 并说明原因
+2. 数据源为 biz.chinaclear.cn 导出的 Excel，与网页翻页逐条读取相比只需一次请求；导出接口只认 2026.12.11 这种点分格式，写成 20261211 会返回只有表头的空模板，接口内部完成转换
+3. 接口名按命名规范以数据源 chinaclear 结尾，不沿用此前建议的 _cninfo 后缀：本库的 _cninfo 专指巨潮资讯，中登的数据来自 chinaclear.cn，混用会误导使用者（#7528）
+
+(v1-20-80)=
+### 1.20.80 fix: fund_reits returns all REITs, futures_roll_yield honours the given contracts
+
+1. fund_reits_spot_em 改为逐页获取：东方财富的 REITs 列表已增至 103 只，而此前的请求写死 pz=100，只返回第一页的 100 只，少 3 只。现在返回全部 REITs，序号连续（#7516，感谢 @adityajai119）
+2. 同一问题的另一处：内部的代码与市场对照表此前也只取第一页，对不在第一页的代码调用 fund_reits_hist_em、fund_reits_hist_min_em 时会在查找市场标识处抛出 KeyError，现在这些代码都能取到历史行情
+3. futures_roll_yield 同时指定 symbol1 和 symbol2 时，原先这两个合约会被持仓量最大的两个合约覆盖，例如 symbol1="RB2705"、symbol2="RB2710" 实际返回的是 RB2703 与 RB2705 之间的展期收益率。现在只要两个合约都给出就按它们计算，文档所述的“通过 symbol1 和 symbol2 自定义某两个合约”与实际行为一致；不指定这两个参数时仍取持仓量最大的两个合约（#7515，感谢 @adityajai119）
+
+(v1-20-79)=
+### 1.20.79 docs: note that 99qh stopped updating the apple and PTA inventory
+
+1. 文档说明 futures_inventory_99 的苹果、PTA 两个品种上游已停更：99 期货网的行情页照常运行，但苹果的库存记录停在 2026-05-29（1977 条）、PTA 停在 2025-11-19，接口返回的就是上游现有的全部记录。已核对 99 期货网页自身服务端渲染的数据与本接口逐条一致，带 startDate="2026-06-01" 请求上游同样返回 0 条；同期豆一、棕榈油等品种都能取到最新交易日，东财的 futures_inventory_em 苹果数据也停在同一天且库存全为 0，郑商所仓单日报里查不到苹果，属上游不再维护该品种数据，不是本接口的解析或分页问题
+2. 仅为文档说明，接口代码与返回结果均未改动，避免加上运行时告警后在 `-W error`、批量调用等场景下反而打断用户
+
 (v1-20-78)=
 ### 1.20.78 fix: stop returning partial or duplicated data when the upstream fails
 
