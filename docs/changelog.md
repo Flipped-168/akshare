@@ -8,6 +8,51 @@ tocdepth: 2
 
 ## 1.20.x
 
+(v1-20-94)=
+### 1.20.94 fix: fix futures_spot_price_daily interface
+
+1. 修复 futures_spot_price_daily 在 start_date 大于 end_date 时因循环不执行而隐式返回 None 的问题：参数校验改为抛出 ValueError，并在无数据时返回空表，保证返回类型始终为 DataFrame
+
+(v1-20-93)=
+### 1.20.93 feat: add new zhenqi air quality interfaces
+
+1. 新增 alternative_air_city_list_zhenqi（真气网城市列表，含拼音、省份及是否为 168 重点城市）、alternative_air_quality_point_zhenqi（全国监测点实时空气质量）、alternative_air_quality_realtime_zhenqi（全国城市实时空气质量）、alternative_air_quality_forecast_zhenqi（全国城市未来六天空气质量预报）四个接口，数据来自真气网新版站点
+2. alternative_air_quality_watch_point_zhenqi 在监测点接口无数据时返回空表，不再因缺少 rows 键抛 KeyError
+
+(v1-20-92)=
+### 1.20.92 fix: read zhenqi encryption keys from the legacy history page
+
+1. 真气网首页已改版为新版 Next.js 页面，不再内联加密密钥 `akb33`～`akb48`，导致 alternative_air_quality_hist_zhenqi 抛出 `DataParsingError`；现在改为优先从旧版 `/history` 页面读取密钥，取不到时再回退到首页，并补充离线测试
+
+(v1-20-91)=
+### 1.20.91 fix: guard remaining empty results and validate symbols in SSE and Baidu interfaces
+
+1. 百度股市通估值接口（stock_zh_valuation_baidu、stock_hk_valuation_baidu、stock_us_valuation_baidu）在无效代码或无效指标导致上游不返回 chartInfo 时，不再抛 `KeyError` 或 `TypeError`，改为返回带 `date`、`value` 两列的空表
+2. stock_info_sh_name_code、stock_info_sh_delist 传入不支持的 symbol 时抛出明确的 `InvalidParameterError`，上游 `result` 为空时返回带标准列名的空表
+3. option_current_day_sse、stock_sgt_reference_exchange_rate_sse、stock_sgt_settlement_exchange_rate_sse、stock_summary_sse 在上游 `result` 为空时返回带标准列名的空表
+
+(v1-20-90)=
+### 1.20.90 fix: return empty DataFrames with standard columns when upstream result is empty
+
+1. 东方财富数据中心接口在上游返回 `result` 为 `null` 或缺少 `result` 键时，不再抛 `TypeError: 'NoneType' object is not subscriptable`、`KeyError` 或 `ValueError: No objects to concatenate`，统一返回带标准列名的空表。涉及分页接口的 `pages`/`data` 取值和单次查询接口的 `data` 取值，覆盖 stock_dzjy_em、stock_lhb_em、stock_gdfx_em、stock_gpzy_em、stock_fund_hold、stock_yzxdr_em、stock_fhps_em、stock_gsrl_em、stock_restricted_em、stock_report_em、stock_comment_em、stock_profile_em、stock_zh_comparison_em、stock_analyst_em、stock_hold_control_em、stock_profit_forecast_em、stock_qsjy_em、stock_zdhtmx_em、stock_value_em、stock_sy_em、stock_account_em、stock_hsgt_em、stock_margin_em、stock_gddh_em、stock_gdzjc_em、stock_dxsyl_em、stock_ipo_declare、stock_ipo_review、stock_ipo_tutor、stock_register_em、stock_repurchase_em、stock_tfp_em、stock_zf_pg、stock_hk_comparison_em、stock_hk_dividend_payout_em 等
+2. 东方财富宏观接口（macro_china、macro_australia、macro_canada、macro_china_hk、macro_germany、macro_japan、macro_swiss、macro_uk、macro_usa）在 `result` 为空时返回带标准列名的空表
+3. 东方财富其他类目接口一并处理：bond_cb_info_em、bond_cb_value_analysis_em、bond_cb_list_em、bond_zh_us_yield_em、energy_oil_hist、index_sox_em、interest_rate_lpr_em、interest_rate_interbank_em、option_lhb_em、futures_comex_em、futures_inventory_em
+4. stock_financial_us_report_em 与 stock_financial_us_analysis_indicator_em 对无效美股代码抛出明确的 `InvalidParameterError`，不再抛 `IndexError`；stock_financial_hk_report_em 对无效港股代码抛出 `APIError`；stock_analyst_rank_em 对上游返回 HTTP 204 空响应时返回空表
+5. 新浪期权接口（option_finance_sina 的 option_sse_list_sina、option_sse_expire_day_sina、option_sse_min_sina，option_commodity_sina 的 option_commodity_contract_table_sina）在 `result` 为空时返回带标准列名的空表；bond_gb_zh_sina、bond_gb_us_sina、index_global_hist_sina、index_commodity_price_sina、option_commodity_contract_sina、option_commodity_contract_table_sina 和 interest_rate_interbank_em 传入不支持的参数时抛出明确的 `InvalidParameterError`
+6. 上交所、深交所接口（option_daily_stats_sse、option_risk_indicator_sse、stock_margin_sse、stock_margin_detail_sse、stock_margin_ratio_pa、fund_etf_scale_sse、stock_summary_szse、stock_deal_daily_sse、stock_share_hold_change_sse、stock_share_hold_change_szse、stock_info_sz_change_name）在查询日期无数据时返回带标准列名的空表，不再抛 `KeyError` 或列数不匹配的 `ValueError`
+7. stock_news_em 无搜索结果时返回带标准列名的空表
+
+(v1-20-89)=
+### 1.20.89 fix: research_yz_rv overnight return, empty-data pagination, futures invalid symbol and index_stock_cons overlap
+
+1. **research_yz_rv 的隔夜收益修正后数值会变大。** 原先 `np.divide(data["Open"][1:], data["Close"][: len(data) - 1])` 因 pandas Series 按索引对齐，切片错位失效，实际算成了 `ln(O_t / C_t)`，导致隔夜波动率 `Vo` 恒等于 `Vc`、跳空没有进入 Yang-Zhang 估计；现在改用 `Close.shift(1)` 计算 `oi = ln(O_t / C_{t-1})`，与文档公式一致。同时不再原地修改调用方传入的 DataFrame，并移除进程级的 `warnings.filterwarnings("ignore")`（#7531，感谢 @amalsaidov）
+2. fund_exchange_nav_hist_em 在查询范围内没有净值（`TotalCount=0` 或 `LSJZList` 为空）时不再因 `pd.concat` 空列表抛 `ValueError`，改为返回空表，列类型与有数据时一致；fund_money_yield_hist_em、fund_financial_nav_hist_em、fund_graded_nav_hist_em 三个同源接口一并处理（#7532，感谢 @chengzuopeng）
+3. 其他上游返回空数据时会因 `pd.concat` 空列表报错的接口一并修复：stock_yjbb_em、stock_fund_flow_individual_rank_em、stock_fund_flow_sector_rank_em、stock_hsgt_hist_em、stock_hsgt_individual_em（含两个内部持股函数）、stock_esg_zd_sina、futures_spot_price_daily 以及 futures_inventory_99 的品种映射，无数据时返回带标准列名的空表
+4. futures_zh_daily_sina 传入无效合约代码（如 `XX0`、空字符串或逗号分隔的多个合约）时抛出明确的 `ValueError` 提示检查合约代码，不再抛晦涩的 `KeyError`；响应格式异常时也给出同样的提示。docstring 的 `symbol` 说明改为单个合约，与文档一致；同模块的 futures_zh_min_sina 存在同样问题，一并处理并修正 docstring（#7530，感谢 @scar164）
+5. index_stock_cons 发现新浪分页重叠时按品种代码去重（保留首次出现、不改变顺序），并通过 `warnings.warn` 提示该接口仍可能缺少部分成份股、完整名单请改用 `ak.index_stock_cons_csindex()`；同时改为按列名选取成份股三列，文档与 `interfaces.json` 同步更新
+6. `docs/mcp.md` 与 `llms.txt` 同步 AKTools 0.1.15 的推荐信息说明（`recommendation` 字段与 `AKTOOLS_NOTICE_TEXT` / `AKTOOLS_NOTICE_URL` 环境变量）（#7534）
+7. CI 的 macOS 测试矩阵只保留 Python 3.11 与 3.15，Ubuntu 与 Windows 仍覆盖 3.11～3.15 全量版本；仓库规则集的必需检查同步改为 `test (macos-latest, 3.15)`（#7535）
+
 (v1-20-88)=
 ### 1.20.88 docs: sync stale category lists in llms.txt and search docs
 
